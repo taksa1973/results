@@ -1,5 +1,5 @@
 {
-  "ts": "2026-11-29T15:15:53.467571+00:00",
+  "ts": "2026-11-30T18:38:47.800116+00:00",
   "findings": {
     "Borrow A Boat Turkey": {
       "url": "https://www.borrowaboat.com/en-us/c/turkey/",
@@ -13,13 +13,13 @@
   },
   "errors": {
     "Sailo Turkey catamarans": "http_403",
+    "Navigare Yachting Turkey": "http_403",
     "Rotaneta Gocek catamaran": "http_502",
     "Rotaneta home": "http_502",
     "Yachtico Turkey catamarans": "http_403",
     "Yachtico Turkey all sailing": "http_403",
     "Yachtico Turkey full catalog": "http_403",
     "Yacht-Rent Turkey": "http_403",
-    "Gulet Bookers (home, Bodrum-based)": "http_522",
     "GuletYacht.net": "http_403"
   }
 }
