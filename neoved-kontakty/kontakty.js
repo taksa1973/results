@@ -24,7 +24,8 @@
 
   // Ключ JavaScript API Яндекс Карт (бесплатный: developer.tech.yandex.ru → «JavaScript API и HTTP Геокодер»,
   // в ограничениях ключа — HTTP Referer neoved.io). Пустой — на месте карты прежний виджет-iframe с рекламой.
-  var KEY = '';
+  // Ключ браузерный, его и так видно в коде страницы; чужие сайты с ним получают 403 (ограничение по Referer).
+  var KEY = 'af2ec9fc-7ff0-4155-9177-3b18dcdaaa25';
   var POINT = [55.763371, 37.601412];   // офис: Москва, Большая Бронная, 23, стр. 1 (координаты организации в Яндексе)
   var WIDGET = 'https://yandex.ru/map-widget/v1/org/neoved_/175160083981/?indoorLevel=1&ll=37.601412%2C55.763372&z=17';
 
