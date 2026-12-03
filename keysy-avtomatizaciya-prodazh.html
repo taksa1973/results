@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Кейсы: автоматизация продаж и аналитика</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-anim');
+</script>
+<style>
+  :root{
+    --x-bg:#000; --x-paper:#121212; --x-sub:#1A1A1A; --x-line:#262626; --x-line2:#3A3A3A;
+    --x-ink:#F5F5F5; --x-head:#FFF; --x-muted:#C4C4C8; --x-label:#8E8E93;
+    --x-red:#9B1C1C; --x-red-h:#B42323; --x-red-text:#E05252; --x-red-bg:#241010; --x-red-line:#4D1B1B;
+    --x-track:#1F1F1F;
+    --r:16px; --maxw:1080px;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--x-bg);color:var(--x-ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--x-red-text)}
+  a:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+  .skip{position:absolute;left:-9999px;top:8px;background:#fff;color:#000;padding:10px 14px;border-radius:8px;z-index:200}
+  .skip:focus{left:8px}
+
+  nav.topnav{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--x-line)}
+  .topnav-inner{max-width:var(--maxw);margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .topnav-inner::-webkit-scrollbar{display:none}
+  .topnav a{flex:0 0 auto;color:var(--x-muted);text-decoration:none;font-size:14px;font-weight:500;padding:14px 12px;border-bottom:2px solid transparent;min-height:48px;display:flex;align-items:center}
+  .topnav a:hover{color:#fff}
+  .topnav a.active{color:#fff;border-bottom-color:var(--x-red-text)}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  section{padding:56px 0 8px;scroll-margin-top:56px}
+  .eyebrow{color:var(--x-red-text);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+  h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;letter-spacing:-.03em;margin:0 0 18px;color:var(--x-head);font-weight:800}
+  h1 span{color:var(--x-red-text)}
+  h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;color:var(--x-head);display:flex;align-items:center;gap:14px}
+  .num{flex:0 0 auto;width:34px;height:34px;border-radius:8px;background:#fff;color:#000;font-size:17px;font-weight:800;display:grid;place-items:center}
+  h3{font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--x-head)}
+  .lead{color:var(--x-muted);font-size:18px;max-width:780px;margin:0 0 22px}
+  .sub{color:var(--x-muted);margin:0 0 22px;max-width:780px}
+  p{margin:0 0 12px}
+
+  header.hero{padding-top:64px;padding-bottom:24px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+  .pill{font-size:14px;padding:7px 12px;border-radius:999px;background:var(--x-sub);border:1px solid var(--x-line2);color:var(--x-ink)}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .tile{background:var(--x-paper);border:1px solid var(--x-line);border-radius:var(--r);padding:20px}
+  .tile b{display:block;font-size:34px;line-height:1.1;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .tile span{color:var(--x-muted);font-size:14px}
+  @media (max-width:860px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+  .card{background:var(--x-paper);border:1px solid var(--x-line);border-radius:var(--r);padding:22px;margin:0 0 14px;transition:box-shadow .2s ease,transform .2s ease}
+  .card:hover{box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+  .grid2>*,.grid3>*{min-width:0}
+  .card ul{margin:0;padding-left:20px}
+  .card li{margin:0 0 6px}
+  .lbl{color:var(--x-label);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+
+  ol.steps{list-style:none;counter-reset:s;padding:0;margin:0 0 14px;display:grid;gap:10px}
+  ol.steps li{counter-increment:s;background:var(--x-paper);border:1px solid var(--x-line);border-radius:12px;padding:14px 16px 14px 56px;position:relative}
+  ol.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:7px;background:#fff;color:#000;font-weight:800;display:grid;place-items:center;font-size:14px}
+  ol.steps b{color:#fff}
+
+  .note{background:var(--x-red-bg);border:1px solid var(--x-red-line);border-radius:12px;padding:14px 16px;color:var(--x-ink);margin:0 0 14px}
+  .note b{color:var(--x-red-text)}
+
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--x-line);border-radius:12px;margin:0 0 14px}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+  th,td{padding:11px 14px;text-align:left;border-top:1px solid var(--x-line);vertical-align:top}
+  thead th{background:#1F1F1F;color:#fff;font-weight:600;border-top:0}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.hl td{background:var(--x-red-bg)}
+
+  /* график */
+  .chart{background:var(--x-paper);border:1px solid var(--x-line);border-radius:var(--r);padding:22px 22px 16px;margin:0 0 14px}
+  .chart-title{color:#fff;font-weight:600;margin:0 0 4px}
+  .chart-sub{color:var(--x-label);font-size:14px;margin:0 0 18px}
+  .plot{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:240px;border-bottom:1px solid var(--x-line2);padding:0 4px}
+  .col{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;cursor:default;outline:none}
+  .bar{display:block;width:min(56px,70%);background:var(--x-red-text);border-radius:4px 4px 0 0;min-height:2px;transform-origin:bottom}
+  .col.pre .bar{background:#5A5A5F}
+  .col .val{position:absolute;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+  .col .tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#fff;color:#000;font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease;z-index:5}
+  .col:hover .tip,.col:focus .tip{opacity:1}
+  .col:nth-child(-n+2) .tip{left:0;transform:none}
+  .col:nth-child(5) .tip,.col:nth-child(6) .tip{left:auto;right:0;transform:none}
+  .col:hover .bar,.col:focus .bar{filter:brightness(1.15)}
+  .launch{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed #fff;pointer-events:none}
+  .launch span{position:absolute;top:-2px;left:6px;font-size:12px;color:#fff;white-space:nowrap;background:var(--x-paper);padding:0 4px}
+  .xlabels{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:8px 4px 0;color:var(--x-label);font-size:13px;text-align:center;line-height:1.3}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 0;color:var(--x-muted);font-size:13px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  @media (max-width:560px){.plot{height:200px;gap:6px}.xlabels{gap:6px;font-size:12px}.col .val{font-size:12px}}
+
+  .src{color:var(--x-label);font-size:14px}
+  footer{border-top:1px solid var(--x-line);margin-top:56px;padding:28px 0 60px;color:var(--x-label);font-size:14px}
+
+  .reveal{opacity:1}
+  .js-anim .reveal{opacity:0;transform:translateY(16px)}
+  .js-anim .reveal.shown{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<nav class="topnav" aria-label="Разделы">
+  <div class="topnav-inner">
+    <a href="#start">Начало</a>
+    <a href="#sla">Контроль SLA</a>
+    <a href="#audit">Аудит CRM</a>
+    <a href="#ai">AI в продажах</a>
+    <a href="#ekonomika">Решения с расчётом</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero wrap" id="start">
+  <p class="eyebrow">Примеры работы · обезличено</p>
+  <h1>Автоматизация продаж <span>и аналитика</span></h1>
+  <p class="lead">Реальные задачи, которые я сделал в финтех-компании: от постановки до результата в цифрах. Название компании, имена сотрудников, номера сделок и внутренние ссылки убраны.</p>
+  <div class="pills">
+    <span class="pill">CRM, API, вебхуки</span>
+    <span class="pill">Node.js, Python</span>
+    <span class="pill">DeepSeek</span>
+  </div>
+  <div class="tiles">
+    <div class="tile reveal"><b>в 2,3 раза</b><span>меньше опозданий с ответом клиентам на 100 входящих сообщений</span></div>
+    <div class="tile reveal"><b>92</b><span>нарушения регламента нашёл пилот за две недели</span></div>
+    <div class="tile reveal"><b>17</b><span>мер по итогам аудита CRM с оценкой трудозатрат</span></div>
+    <div class="tile reveal"><b>$0,002</b><span>стоит разбор одной сделки моделью AI</span></div>
+  </div>
+</header>
+
+<section class="wrap" id="sla">
+  <h2><span class="num">1</span>Автоматический контроль SLA отдела продаж</h2>
+  <p class="sub">Регламент скорости ответа существовал, но нарушения фиксировали вручную, со скриншотами. Задача: чтобы каждое нарушение фиксировалось само, без участия руководителя.</p>
+
+  <div class="grid2">
+    <div class="card reveal">
+      <p class="lbl">Регламент</p>
+      <ul>
+        <li>Переписка (Telegram, WhatsApp, чат сайта, почта): ответ за 30 рабочих минут.</li>
+        <li>Заявка с сайта: 30 рабочих минут.</li>
+        <li>Пропущенный звонок: перезвон за 5 минут.</li>
+        <li>Видеовстреча с клиентом: штраф за каждую минуту опоздания.</li>
+        <li>Рабочее время: пн–пт с 8 до 18 по Москве.</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <p class="lbl">Что сделал сам</p>
+      <ul>
+        <li>Разобрал регламент и ленту событий CRM, собрал шесть спорных вопросов и получил по ним решения руководителя.</li>
+        <li>Спроектировал и написал сервис, автотесты и выгрузку штрафов в таблицу.</li>
+        <li>Запустил сначала в режиме журнала, потом в боевом, и довёл исключения по итогам первой недели.</li>
+        <li>Подрядчиков не было.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Как устроено</h3>
+  <ol class="steps">
+    <li class="reveal"><b>Каждые 2 минуты</b> сервис читает ленту событий CRM: входящие и исходящие сообщения, письма, звонки, новые заявки.</li>
+    <li class="reveal"><b>Таймер ответа</b> идёт по каждой беседе только в рабочее время, выходные не считаются.</li>
+    <li class="reveal"><b>Исключения</b> по решениям руководителя: автоответ бота (узнаётся по тексту), «спасибо» клиента в ответ на прощание менеджера, групповые чаты, служебные сообщения, кнопка «Не требует ответа».</li>
+    <li class="reveal"><b>Нарушение</b> записывается в сделку: примечание с расчётом и флажок, по которому руководитель фильтрует сделки.</li>
+    <li class="reveal"><b>Штраф</b> сам попадает в таблицу на лист нужного сотрудника.</li>
+    <li class="reveal"><b>Защита</b>: раз в час сервис сверяет свои отметки. Снять нарушение можно только командой руководителя с указанием причины.</li>
+  </ol>
+
+  <div class="chart reveal" role="figure" aria-labelledby="ch-title" aria-describedby="ch-sub">
+    <p class="chart-title" id="ch-title">Опоздания с ответом в переписке на 100 входящих сообщений, по неделям</p>
+    <p class="chart-sub" id="ch-sub">Обе части посчитаны по одним и тем же правилам, прогоном истории только на чтение. До запуска сотрудники отметок не видели.</p>
+    <div class="plot" id="plot"></div>
+    <div class="xlabels" id="xlabels"></div>
+    <div class="legend"><span><i style="background:#5A5A5F"></i>до запуска</span><span><i style="background:#E05252"></i>после запуска</span></div>
+  </div>
+
+  <div class="tbl-wrap reveal">
+    <table>
+      <thead><tr><th>Период</th><th class="n">Нарушений</th><th class="n">В рабочий день</th><th class="n">Входящих сообщений</th><th class="n">Опозданий в переписке на 100 входящих</th></tr></thead>
+      <tbody>
+        <tr><td>27 октября — 13 ноября, до запуска</td><td class="n">88</td><td class="n">6,3</td><td class="n">707</td><td class="n">10,3</td></tr>
+        <tr><td>16–22 ноября, первая боевая неделя</td><td class="n">46</td><td class="n">—</td><td class="n">249</td><td class="n">14,1</td></tr>
+        <tr class="hl"><td>23 ноября — 2 декабря</td><td class="n">38</td><td class="n">4,8</td><td class="n">661</td><td class="n">4,4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note reveal"><b>Как читать.</b> В первую боевую неделю нарушений было больше: сотрудники привыкали к правилам, плюс были два ложных срабатывания. Через две недели опозданий на 100 входящих стало в 2,3 раза меньше, чем до запуска. Это сравнение по времени, а не эксперимент: на скорость ответа могли повлиять и другие факторы.</div>
+
+  <h3>Препятствия</h3>
+  <div class="grid2">
+    <div class="card reveal"><p class="lbl">Автоответ бота</p>CRM не отдаёт текст сообщений в ленте событий, поэтому автоответ не отличить от ответа менеджера. Сначала отличал по времени, это дало два ложных штрафа. Подключил вебхуки сообщений, теперь автоответ узнаётся по тексту. Ложные штрафы снял с пояснением в сделке.</div>
+    <div class="card reveal"><p class="lbl">Исключение для прощаний</p>Оказалось слишком широким: под ним пряталось недовольство клиентов. Сузили его до одного случая: клиент отвечает на прощание менеджера.</div>
+    <div class="card reveal"><p class="lbl">Таблица штрафов</p>Листы переименовывали, и запись падала. Перевёл привязку на внутренний номер листа. Даты в старых ручных строках были числами, поэтому формат даты ставлю только на новые строки.</div>
+    <div class="card reveal"><p class="lbl">Что не сделали</p>Скриншоты нарушений в таблицу: для них нужен отдельный вход робота в CRM и хранилище файлов. Решили обойтись ссылкой на сделку с примечанием.</div>
+  </div>
+</section>
+
+<section class="wrap" id="audit">
+  <h2><span class="num">2</span>Аудит CRM по API</h2>
+  <p class="sub">Нужно было понять, что в CRM улучшать в первую очередь. Стандартные отчёты показывают срез на сегодня, но не показывают, на каком этапе отваливаются сделки. Выгрузил по API все сделки, контакты, задачи, звонки и историю смены этапов, построил накопительную воронку за полгода и проверил интеграции и поля. Срок: один день.</p>
+
+  <div class="tiles">
+    <div class="tile reveal"><b>5%</b><span>сделок, взятых в работу, доходят до квалификации. Главная потеря воронки</span></div>
+    <div class="tile reveal"><b>~36%</b><span>входящих звонков за 90 дней пропущены, почти все в рабочее время</span></div>
+    <div class="tile reveal"><b>85%</b><span>отказов без указанной причины</span></div>
+    <div class="tile reveal"><b>1 200+</b><span>просроченных задач</span></div>
+  </div>
+  <p class="sub" style="margin-top:18px">Ещё нашёл три интеграции, которыми давно не пользуются (две из них до сих пор получают данные клиентов), и дубли полей. По итогам предложил 17 мер. У каждой указаны польза, объём работы, деньги и что нужно от руководителя. Первые пять не требуют денег и новых сервисов:</p>
+
+  <div class="tbl-wrap reveal">
+    <table>
+      <thead><tr><th>Мера</th><th>Польза</th><th class="n">Работа</th><th>Нужно от руководителя</th></tr></thead>
+      <tbody>
+        <tr><td>Уведомление о пропущенном звонке и ждущем клиенте до штрафа, а не после</td><td>высокая</td><td class="n">3–4 ч</td><td>куда слать уведомления</td></tr>
+        <tr><td>Не закрывать сделку в «Отказ» без причины</td><td>высокая</td><td class="n">1–2 ч</td><td>список причин</td></tr>
+        <tr><td>Отключить неиспользуемые интеграции</td><td>средняя</td><td class="n">30 мин</td><td>доступ администратора</td></tr>
+        <tr><td>Разобрать старые заявки и просроченные задачи</td><td>высокая</td><td class="n">3–4 ч</td><td>порог в днях и правило переноса</td></tr>
+        <tr><td>Утренний дайджест менеджерам и вечерняя сводка руководителю</td><td>высокая</td><td class="n">4–6 ч</td><td>что показывать</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note reveal"><b>Почему сначала эти.</b> Пока в воронках лежат тысячи мёртвых сделок и задач, любой отчёт и любое правило тонут в шуме. Остальные меры (автопереходы этапов, квалификация ботом, автозаполнение карточки из разговора) запускаются поверх чистой базы.</div>
+</section>
+
+<section class="wrap" id="ai">
+  <h2><span class="num">3</span>Пилот: AI двигает сделки по этапам</h2>
+  <p class="sub">Сделки по этапам разбирали вручную через ChatGPT. Нужно было понять, можно ли поручить это AI автоматически и что для этого нужно.</p>
+
+  <div class="grid3">
+    <div class="card reveal"><p class="lbl">Как применил</p>30 свежих сделок с расшифровками и итогами звонков. Для каждой собрал историю и черновые критерии этапов, отправил в DeepSeek. Ответ в строгом формате: этап, уверенность, причина с цитатой.</div>
+    <div class="card reveal"><p class="lbl">Как проверил</p>Сравнил ответ модели с тем, где сделка реально стоит у менеджера. Совпало 10 из 30, из девяти отказов модель узнала семь. Все четыре предложения вернуть сделку назад оказались ошибочными: разговор шёл в Telegram, а его нет в истории CRM.</div>
+    <div class="card reveal"><p class="lbl">Черновики клиентам</p>В двух черновиках модель поставила восклицания вопреки запрету, в одном приписала менеджеру обещание, которого не было. Вывод: тексты клиентам только после кнопки «Отправить» у менеджера.</div>
+  </div>
+
+  <h3>Предохранители, которые заложил до запуска</h3>
+  <ol class="steps">
+    <li class="reveal">Сделка двигается <b>только вперёд</b> и не дальше этапа проверки клиента.</li>
+    <li class="reveal"><b>Отказ</b> модель не ставит сама: создаёт задачу менеджеру.</li>
+    <li class="reveal"><b>Порог уверенности 0,75</b>. Сделку, которую менеджер двигал руками последние 48 часов, модель не трогает.</li>
+    <li class="reveal">У каждого перехода <b>примечание с причиной и цитатой</b>, чтобы любое решение можно было проверить.</li>
+    <li class="reveal">Первые одна-две недели <b>только журнал</b>, без изменений в CRM.</li>
+  </ol>
+  <div class="note reveal"><b>Итог.</b> Пилот стоил $0,06, примерно $0,002 за разбор сделки. Главный результат: модели не дали двигать сделки вслепую. Запуск ждёт, пока руководитель продаж утвердит критерии этапов.</div>
+</section>
+
+<section class="wrap" id="ekonomika">
+  <h2><span class="num">4</span>Решения с расчётом</h2>
+  <p class="sub">Две задачи, где решение принималось по экономике, а не по ощущению.</p>
+
+  <div class="grid2">
+    <div class="card reveal">
+      <h3>Итог звонка текстом в сделке</h3>
+      <p>Задача без ТЗ: «итог звонка текстом вместо TXT-файла». Выяснил, что файл делает штатная интеграция телефонии, распознавание стоит 0,65 ₽ за минуту, около 180 ₽ в месяц. Звонки за месяц: 101, из них 81 отвеченный, 271 минута.</p>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table style="min-width:0">
+          <thead><tr><th>Вариант</th><th>Деньги</th><th>Решение</th></tr></thead>
+          <tbody>
+            <tr><td>Сменить распознавание</td><td>экономия 8–130 ₽ в месяц, окупится от 5 000 мин в месяц</td><td>нет</td></tr>
+            <tr><td>Включить «краткий пересказ» в интеграции</td><td>0 ₽</td><td>сделали сразу</td></tr>
+            <tr class="hl"><td>Свой сервис: полный текст и AI-итог в сделке</td><td>около 10 ч работы, 4–22 ₽ в месяц</td><td>сделали, работает</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3>Мессенджеры на базовом тарифе</h3>
+      <p>Своя инициатива. На базовом тарифе провайдера мессенджеров нет только готовой интеграции с CRM, а её заменяет наш собственный канал чатов, который уже работает.</p>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table style="min-width:0">
+          <thead><tr><th>Три номера, год</th><th class="n">Стоимость</th></tr></thead>
+          <tbody>
+            <tr><td>Полный тариф с готовой интеграцией</td><td class="n">48 600 ₽</td></tr>
+            <tr class="hl"><td>Базовый тариф и свой канал</td><td class="n">19 800 ₽</td></tr>
+            <tr><td>Экономия</td><td class="n">28 800 ₽ · 59%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">План перехода: бесплатный тест, затем месяц, затем год. Решение о переходе ещё не принято.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">Обезличено: без названия компании, имён сотрудников и клиентов, номеров сделок и внутренних ссылок. Подробности расскажу на встрече.</footer>
+
+<script>
+(function(){
+  // данные графика: неделя, опоздания в переписке, входящие сообщения
+  var D=[
+    {w:'27 окт – 1 ноя',note:'неполная',v:11,m:61,pre:true},
+    {w:'2–8 ноя',v:29,m:172,pre:true},
+    {w:'9–15 ноя',v:33,m:474,pre:true},
+    {w:'16–22 ноя',note:'запуск',v:35,m:249},
+    {w:'23–29 ноя',v:19,m:374},
+    {w:'30 ноя – 3 дек',v:10,m:287}
+  ];
+  var plot=document.getElementById('plot'), xl=document.getElementById('xlabels');
+  var rates=D.map(function(d){return d.v/d.m*100}), max=20;
+  D.forEach(function(d,i){
+    var r=rates[i], h=Math.max(1,r/max*100);
+    var c=document.createElement('div'); c.className='col'+(d.pre?' pre':''); c.tabIndex=0;
+    var txt=r.toFixed(1).replace('.',',');
+    c.setAttribute('aria-label',d.w+': '+txt+' опозданий на 100 входящих ('+d.v+' из '+d.m+')');
+    c.innerHTML='<span class="bar" style="height:'+h+'%"></span><span class="val" style="bottom:calc('+h+'% + 6px)">'+txt+'</span><span class="tip">'+d.w+'<br><b>'+txt+'</b> на 100 входящих<br>'+d.v+' опозданий из '+d.m+' сообщений</span>';
+    plot.appendChild(c);
+    var l=document.createElement('div'); l.innerHTML=d.w+(d.note?'<br>'+d.note:''); xl.appendChild(l);
+  });
+  // отметка запуска между 3-й и 4-й неделей
+  var mark=document.createElement('div'); mark.className='launch'; mark.style.left='50%'; mark.innerHTML='<span>запуск 16 ноября</span>'; plot.appendChild(mark);
+
+  var links=[].slice.call(document.querySelectorAll('.topnav a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('active')});var a=map[e.target.id];if(a){a.classList.add('active');a.scrollIntoView({block:'nearest',inline:'nearest'})}}})},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+  }
+  if(document.documentElement.classList.contains('js-anim')){
+    var show=function(el){el.classList.add('shown')};
+    window.__revealFallback=function(){
+      if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);o.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll('.reveal:not(.shown)').forEach(function(el){o.observe(el)})}
+      else document.querySelectorAll('.reveal').forEach(show);
+    };
+    setTimeout(function(){document.querySelectorAll('.reveal:not(.shown)').forEach(show)},3000);
+  }
+})();
+</script>
+<script type="module">
+  if (document.documentElement.classList.contains('js-anim')) {
+    try {
+      const { animate, inView, stagger } = await import('https://cdn.jsdelivr.net/npm/motion@11/+esm');
+      const target = (arg) => (arg && arg.target) || arg;
+      inView('.reveal', (arg) => {
+        const el = target(arg);
+        if (!el || !el.classList || el.classList.contains('shown')) return;
+        el.classList.add('shown');
+        animate(el, { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, ease: [0.22, 1, 0.36, 1] });
+      }, { amount: 0.08 });
+      inView('#plot', (arg) => {
+        animate('#plot .bar', { scaleY: [0, 1] }, { duration: 0.6, delay: stagger(0.06), ease: [0.22, 1, 0.36, 1] });
+      }, { amount: 0.4 });
+    } catch (e) {
+      window.__revealFallback && window.__revealFallback();
+    }
+  }
+</script>
+</body>
+</html>
