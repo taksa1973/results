@@ -109,7 +109,7 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
   <h1>Новый head-скрипт для Tilda. <span>Сервер готов — осталось заменить код в Tilda</span></h1>
   <p class="lead">Скрипт дописывает к сообщению в Telegram или WhatsApp метку места на странице: подвал, «Контакты», калькулятор, виджет или CTA. Воркер amo-source читает её и заполняет поле сделки «Точка входа в TG/WA/iM».</p>
   <div class="tiles">
-    <div class="tile key reveal"><b>1 замена</b><small>старый блок скрипта в «HTML-код внутрь HEAD» → новый, затем «Опубликовать все страницы»</small></div>
+    <div class="tile key reveal"><b>1 копирование</b><small>весь HEAD целиком: выделить всё в поле Tilda → вставить → «Опубликовать все страницы»</small></div>
     <div class="tile reveal"><b>5 меток</b><small>footer, contacts, calculator, widget, cta — как в столбце «Тех. значение» инструкции</small></div>
     <div class="tile reveal"><b>999415</b><small>поле сделки «Точка входа в TG/WA/iM»; amo-source на сервере уже его заполняет</small></div>
     <div class="tile reveal"><b>WhatsApp</b><small>кнопка на «Контактах» теряла текст сообщения — новый скрипт ведёт её прямо на номер</small></div>
@@ -117,11 +117,146 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
 </header>
 
 <section id="kod">
-  <h2><span class="num">1</span>Код</h2>
-  <p class="muted">Строки в обратных апострофах, обычных кавычек в коде нет: при копировании автозамена не превратит их в «ёлочки» и не сломает скрипт.</p>
+  <h2><span class="num">1</span>Весь HEAD целиком</h2>
+  <p class="muted">Это всё поле «HTML-код для вставки внутрь HEAD»: то, что там стоит сейчас, без старого скрипта с <code>knopka</code>, новый скрипт — в конце. Сверено с опубликованным сайтом. Копировать только кнопкой: она переносит код символ в символ, кавычки не испортятся.</p>
   <div class="code reveal">
-    <div class="code-bar"><span>HTML-код внутрь HEAD · 171 строк</span><button type="button" id="copy-code" aria-label="Скопировать код скрипта целиком">Скопировать код</button></div>
-    <pre id="code" tabindex="0" aria-label="Код скрипта">&lt;script&gt;
+    <div class="code-bar"><span>HTML-код внутрь HEAD · 306 строк</span><button type="button" id="copy-code" aria-label="Скопировать весь HEAD-код">Скопировать весь HEAD</button></div>
+    <pre id="code" tabindex="0" aria-label="Код скрипта">&lt;!-- Тест 23.09.2026. Показываем страницу сразу, не дожидаясь скриптов Тильды (у неё .t-records {opacity:0}).
+     Лента блога (страница 180702609) исключена: посты Потоков раскладываются скриптом на глазах (CLS 0,4 на ПК).
+     Под калькулятор резервируем место, пока он не отрисовался: иначе его появление сдвигает всё ниже.
+     Откат — удалить этот блок. --&gt;
+&lt;style&gt;
+.t-records:not([data-tilda-page-id="180702609"]){opacity:1!important;transition:none!important}
+#neocalc-wrapper:empty{min-height:660px}
+@media (max-width:1160px){#neocalc-wrapper:empty{min-height:1310px}}
+&lt;/style&gt;
+&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "Organization",
+    "FinancialService"
+  ],
+  "@id": "https://neoved.io/#organization",
+  "name": "neoved",
+  "alternateName": "нэовэд",
+  "url": "https://neoved.io/",
+  "logo": "https://static.tildacdn.one/tild3530-3962-4732-b238-653764313036/logo.svg",
+  "description": "Криптобанковская инфраструктура для малого и среднего бизнеса: международные платежи, операции с криптовалютой для юрлиц и бизнес-карты.",
+  "sameAs": [
+    "https://www.linkedin.com/company/neoved/",
+    "https://t.me/neoved",
+    "https://www.facebook.com/neoved"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+74951084875",
+    "email": "hello@neoved.io",
+    "contactType": "Customer service",
+    "availableLanguage": "Russian",
+    "areaServed": [
+      "RU",
+      {
+        "@type": "Place",
+        "name": "СНГ",
+        "sameAs": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B4%D1%80%D1%83%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%BE_%D0%9D%D0%B5%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D1%8B%D1%85_%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2"
+      }
+    ]
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ул. Большая Бронная, д. 23, стр. 1",
+    "addressLocality": "Москва",
+    "postalCode": "123104",
+    "addressCountry": "RU"
+  },
+  "telephone": "+74951084875",
+  "image": "https://static.tildacdn.com/tild6531-6262-4933-a163-353638376537/badge.png"
+}
+&lt;/script&gt;
+&lt;script src="https://hooks.neoved.io/amo/amo-booking/widget.js" defer&gt;&lt;/script&gt;
+
+&lt;script&gt;
+/* neoved: аналитика бегунка комиссии и калькулятора (Яндекс.Метрика 100267256) */
+(function () {
+  var C = 100267256;
+  function goal(name, params) { try { ym(C, 'reachGoal', name, params || {}); } catch (e) {} }
+  function txt(sel) { var el = document.querySelector(sel); return el ? el.textContent.trim() : ''; }
+
+  // 1) Бегунок в блоке комиссий (только там, где он есть)
+  function initSlider() {
+    var s = document.querySelector('.nv5-est__range');
+    if (!s || s.dataset.ymBound) return;
+    s.dataset.ymBound = '1';
+    var started = false, t;
+    s.addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        var p = { crypto_calc: {
+          page: location.pathname,
+          amount: (document.getElementById('nv5-amount') || {}).value || '',
+          rate: txt('.nv5-est__rate'),
+          fee: txt('.nv5-est__fee')
+        }};
+        if (!started) { started = true; goal('crypto_slider_start', p); }
+        goal('crypto_slider_change', p);
+      }, 800);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSlider);
+  else initSlider();
+  window.addEventListener('load', initSlider);
+
+  // 2) Калькулятор: начали / бросили / рассчитали
+  var cStarted = false, cSubmitted = false, lastField = '';
+  function fieldName(el) {
+    return el ? (el.id || el.getAttribute('aria-label') || el.getAttribute('name') ||
+           (el.textContent || '').trim().slice(0, 30)) : '';
+  }
+  function inCalc(el) { return el &amp;&amp; el.closest &amp;&amp; el.closest('.form-size-container'); }
+  function mark(el) {
+    lastField = fieldName(el) || lastField;
+    if (!cStarted) {
+      cStarted = true;
+      goal('crypto_calc_start', { crypto_calc: { page: location.pathname, first_field: lastField } });
+    }
+  }
+  document.addEventListener('focusin', function (e) { if (inCalc(e.target)) mark(e.target); }, true);
+  document.addEventListener('input',   function (e) { if (inCalc(e.target)) mark(e.target); }, true);
+
+  function sendAbandon() {
+    if (cStarted &amp;&amp; !cSubmitted) {
+      cStarted = false;
+      goal('crypto_calc_abandon', { crypto_calc: { page: location.pathname, last_field: lastField } });
+    }
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') sendAbandon(); });
+  window.addEventListener('pagehide', sendAbandon);
+
+  // 3) Клики по кнопкам (делегирование)
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('a,button');
+    if (!el) return;
+    var t = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    var p = { crypto_calc: { page: location.pathname } };
+
+    if (el.classList.contains('nv5-btn') &amp;&amp; el.getAttribute('href') === '#calculator') {
+      goal('crypto_calc_cta_click', p);
+    } else if (t === 'рассчитать') {
+      cSubmitted = true;
+      goal('crypto_calc_submit', p);
+    } else if (t.indexOf('зафиксировать') === 0) {
+      goal('crypto_calc_lock_discount', p);
+    } else if (t.indexOf('перейти в telegram') === 0) {
+      goal('crypto_calc_telegram', p);
+    } else if (inCalc(el)) {
+      mark(el);
+    }
+  }, true);
+})();
+&lt;/script&gt;
+
+&lt;script&gt;
 // neoved: метка страницы и точки входа в сообщениях Telegram / WhatsApp. Без внешних скриптов.
 // Для вставки в Tilda: строки в обратных апострофах, обычных кавычек нет (при копировании их портит автозамена).
 (function () {
@@ -299,10 +434,10 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
 <section id="vstavit">
   <h2><span class="num">2</span>Как вставить</h2>
   <div class="flow">
+    <div class="step reveal"><h3>Скопировать</h3><p>Кнопка «Скопировать весь HEAD» выше.</p></div>
     <div class="step reveal"><h3>Открыть HEAD</h3><p>Tilda → «Настройки сайта» → «Ещё» → «HTML-код для вставки внутрь HEAD» → «Редактировать код».</p></div>
-    <div class="step reveal"><h3>Найти старый блок</h3><p>Ctrl+F → <code>knopka</code>. Это блок <code>&lt;script&gt;</code> с <code>prefix: 'Здравствуйте! Моя заявка: '</code>. Выделить его от <code>&lt;script&gt;</code> до <code>&lt;/script&gt;</code> включительно.</p></div>
-    <div class="step reveal"><h3>Заменить</h3><p>Вставить скопированный код вместо выделенного. Именно вместо, а не рядом: два скрипта будут переписывать одну и ту же ссылку.</p></div>
-    <div class="step reveal"><h3>Опубликовать</h3><p>«Сохранить» → «Опубликовать все страницы». Остальное в HEAD (widget.js, Метрика, разметка) не трогать.</p></div>
+    <div class="step reveal"><h3>Заменить всё</h3><p>Ctrl+A (на Mac — Cmd+A), затем Ctrl+V (Cmd+V). В поле должен остаться только вставленный код.</p></div>
+    <div class="step reveal"><h3>Опубликовать</h3><p>«Сохранить» → «Опубликовать все страницы».</p></div>
   </div>
   <div class="plain"><b>После публикации</b> — напиши, проверю все страницы из sitemap: на каждой должен стоять новый скрипт, без старого и без ошибок в консоли. Tilda публикует страницы пачками, часть может уехать со старым кодом — такие опубликую повторно.</div>
 </section>
@@ -408,7 +543,7 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
   var btn=document.getElementById('copy-code');
   btn.addEventListener('click',function(){
     var text=document.getElementById('code').textContent;
-    var ok=function(){btn.textContent='Скопировано';btn.classList.add('done');setTimeout(function(){btn.textContent='Скопировать код';btn.classList.remove('done')},1800)};
+    var ok=function(){btn.textContent='Скопировано';btn.classList.add('done');setTimeout(function(){btn.textContent='Скопировать весь HEAD';btn.classList.remove('done')},1800)};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,function(){fallback(text);ok()})}else{fallback(text);ok()}
   });
   function fallback(text){var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()}
