@@ -118,14 +118,10 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
 
 <section id="kod">
   <h2><span class="num">1</span>Весь HEAD целиком</h2>
-  <p class="muted">Это всё поле «HTML-код для вставки внутрь HEAD»: то, что там стоит сейчас, без старого скрипта с <code>knopka</code>, новый скрипт — в конце. Сверено с опубликованным сайтом. Копировать только кнопкой: она переносит код символ в символ, кавычки не испортятся.</p>
+  <p class="muted">Это всё поле «HTML-код для вставки внутрь HEAD»: то, что там стоит сейчас, без старого скрипта с <code>knopka</code> и без текстовой заметки-комментария; новый скрипт — в конце. Остальной код сверен с опубликованным сайтом. Копировать только кнопкой: она переносит код символ в символ, кавычки не испортятся.</p>
   <div class="code reveal">
-    <div class="code-bar"><span>HTML-код внутрь HEAD · 306 строк</span><button type="button" id="copy-code" aria-label="Скопировать весь HEAD-код">Скопировать весь HEAD</button></div>
-    <pre id="code" tabindex="0" aria-label="Код скрипта">&lt;!-- Тест 23.09.2026. Показываем страницу сразу, не дожидаясь скриптов Тильды (у неё .t-records {opacity:0}).
-     Лента блога (страница 180702609) исключена: посты Потоков раскладываются скриптом на глазах (CLS 0,4 на ПК).
-     Под калькулятор резервируем место, пока он не отрисовался: иначе его появление сдвигает всё ниже.
-     Откат — удалить этот блок. --&gt;
-&lt;style&gt;
+    <div class="code-bar"><span>HTML-код внутрь HEAD · 302 строк</span><button type="button" id="copy-code" aria-label="Скопировать весь HEAD-код">Скопировать весь HEAD</button></div>
+    <pre id="code" tabindex="0" aria-label="Код скрипта">&lt;style&gt;
 .t-records:not([data-tilda-page-id="180702609"]){opacity:1!important;transition:none!important}
 #neocalc-wrapper:empty{min-height:660px}
 @media (max-width:1160px){#neocalc-wrapper:empty{min-height:1310px}}
