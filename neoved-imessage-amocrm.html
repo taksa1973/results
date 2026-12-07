@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iMessage в amoCRM: подключение через Mac — neoved</title>
+<title>iMessage в amoCRM: работает на сервере, Mac нужен один раз — neoved</title>
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
-<meta name="description" content="Как подключить iMessage к amoCRM neoved: Mac с Messages и BlueBubbles, сделка и переписка в чате карточки, ответ менеджера уходит в iMessage.">
+<meta name="description" content="Как подключить iMessage к amoCRM neoved: iMessage работает на сервере neoved, Mac нужен один раз, чтобы снять его данные и подписать вход в Apple ID. Сделка и переписка в чате карточки, ответ менеджера уходит в iMessage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js-anim')</script>
@@ -87,8 +87,6 @@ p.muted{color:var(--muted)}
 .mstep.key{border-color:var(--red-bd);background:linear-gradient(180deg,#160B0B,var(--card) 55%)}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#2A2A2A;color:#fff;box-shadow:inset 0 0 0 1px #5A5A5F;margin-left:6px;vertical-align:2px}
 .pill.warn{background:var(--red-bg);color:var(--red-t);box-shadow:inset 0 0 0 1px var(--red-bd)}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#fff;color:#000;font-weight:700;font-size:14px;transition:background .15s ease,color .15s ease;margin-top:8px}
-.btn:hover{background:var(--red);color:#fff;text-decoration:none}
 ol.src{color:var(--muted);font-size:14px;padding-left:20px}
 ol.src li{margin:6px 0}
 footer{padding:40px 0 60px;color:var(--label);font-size:13px}
@@ -105,10 +103,11 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
   <div class="topnav-inner">
     <a href="#shema">Схема</a>
     <a href="#nuzhno">Что нужно</a>
-    <a href="#mac">Настройка Mac</a>
-    <a href="#amocrm">Связь с amoCRM</a>
+    <a href="#server">Сервер</a>
+    <a href="#mac">Mac один раз</a>
     <a href="#proverka">Проверка</a>
     <a href="#umeet">Что умеет</a>
+    <a href="#riski">Риски</a>
     <a href="#granicy">Ограничения</a>
     <a href="#istochniki">Источники</a>
   </div>
@@ -117,13 +116,13 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
 <main class="wrap" id="main">
 <header class="hero">
   <div class="eyebrow">neoved · amoCRM · iMessage</div>
-  <h1>iMessage в amoCRM. <span>Интеграция написана — нужен Mac под рабочим Apple ID</span></h1>
-  <p class="lead">Клиент пишет в iMessage, и в amoCRM появляется сделка с перепиской в чате карточки, как у Telegram и WhatsApp. Менеджер отвечает там же, и ответ уходит клиенту в iMessage. iMessage живёт только на технике Apple, поэтому посредником работает Mac с программой BlueBubbles.</p>
+  <h1>iMessage в amoCRM. <span>Работает на нашем сервере, Mac нужен один раз</span></h1>
+  <p class="lead">Клиент пишет в iMessage, и в amoCRM появляется сделка с перепиской в чате карточки, как у Telegram и WhatsApp. Менеджер отвечает там же, и ответ уходит клиенту в iMessage. Сам iMessage работает на сервере neoved, рядом с остальными интеграциями amoCRM. Mac понадобится только при подключении: снять его данные и подтвердить вход в Apple ID.</p>
   <div class="tiles">
-    <div class="tile key reveal"><b>1 Mac</b><small>любой с macOS Sierra и новее, включён круглосуточно. Mac mini — лучший вариант</small></div>
-    <div class="tile reveal"><b>0 ₽</b><small>BlueBubbles и его туннель Cloudflare бесплатные, подписок нет</small></div>
+    <div class="tile key reveal"><b>1 раз</b><small>Mac нужен при подключении, примерно на 10–15 минут. Потом — только если Apple попросит войти заново</small></div>
+    <div class="tile reveal"><b>0 ₽</b><small>движок с открытым кодом на нашем сервере. Без туннелей, подписок и Mac, включённого круглосуточно</small></div>
     <div class="tile reveal"><b>imessage_sales</b><small>тег новой сделки, источник бесед «iMessage», «Продажи клиентам» → «Новая заявка»</small></div>
-    <div class="tile reveal"><b>5 минут</b><small>как часто сервер проверяет Mac и сам подтягивает сообщения, если что-то потерялось</small></div>
+    <div class="tile reveal"><b>1 минута</b><small>как часто сервер проверяет связь с Apple и сам подтягивает пропущенное. Новые сообщения приходят сразу</small></div>
   </div>
 </header>
 
@@ -132,26 +131,27 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
   <div class="flow-label">Клиент пишет</div>
   <div class="flow">
     <div class="step reveal"><h3>iPhone клиента</h3><p>Пишет на рабочий Apple ID или номер neoved обычным iMessage.</p></div>
-    <div class="step reveal"><h3>Mac neoved</h3><p>Messages принимает сообщение, BlueBubbles сразу передаёт его на наш сервер.</p></div>
-    <div class="step reveal"><h3>Сервер neoved</h3><p>Находит клиента по номеру или почте. Новому заводит контакт и сделку.</p></div>
+    <div class="step reveal"><h3>Серверы Apple</h3><p>Доставляют сообщение на все устройства этого Apple ID, в том числе на наш сервер.</p></div>
+    <div class="step reveal"><h3>Сервер neoved</h3><p>Движок iMessage принимает сообщение. Сервер находит клиента по номеру или почте, новому заводит контакт и сделку.</p></div>
     <div class="step reveal"><h3>amoCRM</h3><p>Сообщение, фото и файлы — в чате карточки. Источник «iMessage».</p></div>
   </div>
   <div class="flow-label">Менеджер отвечает</div>
   <div class="flow">
     <div class="step reveal"><h3>Чат карточки</h3><p>Менеджер пишет текст или прикладывает файл, как в Telegram.</p></div>
-    <div class="step reveal"><h3>Сервер neoved</h3><p>Принимает ответ из канала чатов amoCRM и передаёт его на Mac.</p></div>
-    <div class="step reveal"><h3>Mac neoved</h3><p>BlueBubbles отправляет iMessage от имени рабочего Apple ID.</p></div>
+    <div class="step reveal"><h3>Сервер neoved</h3><p>Принимает ответ из канала чатов amoCRM и передаёт его движку iMessage.</p></div>
+    <div class="step reveal"><h3>Серверы Apple</h3><p>Движок отправляет iMessage от имени рабочего Apple ID.</p></div>
     <div class="step reveal"><h3>Статус</h3><p>В чате появляются отметки «доставлено» и «прочитано», ошибка видна красным.</p></div>
   </div>
 
   <div class="grid2" style="margin-top:16px">
-    <div class="card reveal">
-      <h3>Почему не Apple Messages for Business</h3>
-      <p class="muted">Официальный бизнес-чат Apple по <a href="https://register.apple.com/resources/messages/messaging-documentation/faq">FAQ Apple</a> работает только через одобренного Apple провайдера сообщений (Messaging Service Provider). Напрямую к нашей CRM его не подключить, нужен посредник, а это отдельный договор и проверка Apple.</p>
+    <div class="card key reveal">
+      <h3>Зачем всё-таки Mac, хоть и один раз</h3>
+      <p class="muted">Apple пускает в iMessage только свои устройства. Движок представляется тем Mac, с которого сняты данные: модель, серийный номер, идентификаторы оборудования. Это первое.</p>
+      <p class="muted">Второе — вход в Apple ID. С 13 октября 2026 года Apple отклоняет вход, если подтверждение выпустил не настоящий Mac (так пишут разработчики движка). Поэтому, пока идёт вход, Mac каждые 3 секунды присылает серверу свежее подтверждение. Сообщения через Mac не ходят.</p>
     </div>
     <div class="card reveal">
-      <h3>Почему не готовый виджет</h3>
-      <p class="muted">Готовой интеграции iMessage для amoCRM поиск не нашёл. У обычного Apple ID нет API для сообщений, поэтому любой такой мост держится на Mac. Наш код стоит на нашем сервере, рядом с остальными воркерами amoCRM, и переписка не проходит через чужие сервисы, кроме туннеля до Mac.</p>
+      <h3>Почему не Apple Messages for Business и не готовый виджет</h3>
+      <p class="muted">Официальный бизнес-чат Apple по <a href="https://register.apple.com/resources/messages/messaging-documentation/faq">FAQ Apple</a> подключается только через одобренного Apple провайдера сообщений: отдельный договор и проверка Apple. Готовой интеграции iMessage для amoCRM поиск не нашёл. Остаётся неофициальный клиент iMessage — <a href="https://github.com/thescruggs/imessage-linux">imessage-linux</a> с открытым кодом. Он работает на нашем сервере, и переписка не проходит через чужие сервисы.</p>
     </div>
   </div>
 </section>
@@ -162,69 +162,56 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
     <table class="tbl">
       <thead><tr><th>Что</th><th>Зачем и какое</th></tr></thead>
       <tbody>
-        <tr><td class="k">Рабочий Apple ID</td><td class="m">Отдельный, на компанию, не личный. Клиенты пишут на его почту, а если к нему привязан номер — и на номер.</td></tr>
-        <tr><td class="k">Mac</td><td class="m">Любой с macOS Sierra и новее (так в <a href="https://docs.bluebubbles.app/server">документации BlueBubbles</a>), который можно не выключать. Встроенный туннель Cloudflare в BlueBubbles помечен «macOS 15+», на более старых системах есть Zrok (macOS 14) и Ngrok (macOS 11+).</td></tr>
-        <tr><td class="k">Интернет у Mac</td><td class="m">Постоянный. Mac сам открывает туннель наружу, пробрасывать порты на роутере не нужно.</td></tr>
-        <tr><td class="k">iPhone с номером <span class="pill">по желанию</span></td><td class="m">Нужен, только если клиенты будут писать на номер телефона, а не на почту Apple ID. Номер добавляется в тот же Apple ID на iPhone: Настройки → Сообщения → Отправка/приём. После этого сообщения на номер приходят и на Mac.</td></tr>
-        <tr><td class="k"><a href="https://bluebubbles.app/">BlueBubbles Server</a></td><td class="m">Бесплатная программа с открытым кодом. Держит Messages на Mac и связывает его с сервером. <a href="https://github.com/BlueBubblesApp/bluebubbles-server/releases">Скачать последний релиз</a>.</td></tr>
+        <tr><td class="k">Рабочий Apple ID</td><td class="m">Отдельный, на компанию, не личный: неофициальный клиент — риск для аккаунта (см. «Риски»). Клиенты пишут на его почту, а если к нему привязан номер — и на номер.</td></tr>
+        <tr><td class="k">Mac на время подключения</td><td class="m">Intel или Apple Silicon, обычная учётная запись — так в <a href="https://github.com/thescruggs/imessage-linux/blob/054ead0c55ccd35cf94e0ba865f82f51d5ed077e/README.md">README движка</a>. Минимальная версия macOS там не названа. Нужен «Терминал» и интернет. Если Apple позже попросит войти заново, понадобится <b>этот же</b> Mac.</td></tr>
+        <tr><td class="k">iPhone с номером <span class="pill">по желанию</span></td><td class="m">Нужен, только если клиенты будут писать на номер телефона, а не на почту Apple ID. Номер добавляется в тот же Apple ID на iPhone: Настройки → Сообщения → Отправка/приём. Номер к аккаунту привязывает только iPhone.</td></tr>
+        <tr><td class="k">Сервер neoved</td><td class="m">Уже есть. Движок встаёт отдельным контейнером рядом с интеграциями amoCRM и наружу не открывается.</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="plain reveal"><b>Что не нужно:</b> отключать защиту macOS (SIP) и включать Private API BlueBubbles. Отправка идёт штатным AppleScript, Private API нужен только для реакций, «печатает…» и прочих мелочей, которых в CRM нет.</div>
+  <div class="plain reveal"><b>Что не нужно:</b> держать Mac включённым круглосуточно, ставить на него программы, настраивать туннели и проброс портов, платить за сервисы.</div>
+</section>
+
+<section id="server">
+  <h2><span class="num">3</span>Подготовка сервера</h2>
+  <div class="steps">
+    <div class="mstep reveal"><div>
+      <h3>Собрать движок</h3>
+      <p>Один раз на компьютере с WSL (Ubuntu 24.04 — та же система, что на сервере). Скрипт ставит инструменты сборки, скачивает исходники движка на проверенной версии и собирает. Первый раз — 15–30 минут, в конце строка «ГОТОВО». Команда — в чате.</p>
+    </div></div>
+    <div class="mstep reveal"><div>
+      <h3>Выложить</h3>
+      <p>Одна команда, она тоже в чате. Сначала прогоняет 67 проверок кода без сети, потом кладёт движок и интеграцию на сервер, делает резервные копии затронутых файлов и сверяет их с проверенными версиями. Если на сервере кто-то менял файлы в обход — останавливается. В конце показывает, что сервер видит движок.</p>
+    </div></div>
+  </div>
+  <div class="note reveal"><b>Цифровая воронка.</b> В триггере «При создании беседы … → Добавить теги whatsapp_sales» источник «iMessage» <b>не отмечать</b>. Тег <code>imessage_sales</code> сервер ставит сам, отдельный триггер не нужен.</div>
 </section>
 
 <section id="mac">
-  <h2><span class="num">3</span>Настройка Mac</h2>
+  <h2><span class="num">4</span>Подключение через Mac</h2>
+  <p class="muted">Ссылка на страницу настройки — в чате, на открытую страницу не выкладывается: в ней ключ доступа. Страницу удобно открыть прямо на этом Mac.</p>
   <div class="steps">
-    <div class="mstep reveal"><div>
-      <h3>Войти в Messages рабочим Apple ID</h3>
-      <p>Открыть «Сообщения» → Настройки → iMessage → войти. В списке «Ваши адреса для сообщений» отметить почту Apple ID и номер, если он привязан.</p>
-    </div></div>
-    <div class="mstep reveal"><div>
-      <h3>Сделать так, чтобы Mac не засыпал и сам поднимался</h3>
-      <ul>
-        <li>Системные настройки → Энергосбережение (на ноутбуке — Аккумулятор → Параметры): запретить автоматический сон, включить запуск после сбоя питания, если такой пункт есть.</li>
-        <li>Пользователи и группы → автоматический вход в эту учётную запись: после перезагрузки Messages и BlueBubbles должны запуститься без человека.</li>
-      </ul>
-    </div></div>
-    <div class="mstep reveal"><div>
-      <h3>Поставить BlueBubbles Server</h3>
-      <p><a href="https://github.com/BlueBubblesApp/bluebubbles-server/releases">Скачать .dmg последнего релиза</a>, перетащить в «Программы», открыть. Мастер первого запуска попросит доступы. <b>Full Disk Access</b> обязателен: без него сервер не видит новые сообщения. <b>Accessibility</b> мастер называет необязательным. Если при первой отправке macOS спросит, можно ли BlueBubbles управлять «Сообщениями», — разрешить.</p>
-    </div></div>
     <div class="mstep key reveal"><div>
-      <h3>Пароль и туннель</h3>
+      <h3>Команда в «Терминале»</h3>
       <ul>
-        <li><b>Server Password</b> — придумать длинный пароль. Он понадобится на шаге связи с amoCRM.</li>
-        <li><b>Proxy Setup</b> — <b>Cloudflare</b>: бесплатно и без регистрации, в списке помечен «macOS 15+». На macOS 14 — Zrok, на macOS 11–13 — Ngrok: нужен бесплатный аккаунт <a href="https://ngrok.com/">ngrok</a>. По <a href="https://ngrok.com/pricing">ngrok.com/pricing</a> бесплатный тариф — до 1 ГБ трафика и 20 тыс. HTTP-запросов, а проверка раз в 5 минут даёт около 17 тыс. запросов за 30 дней. На Ngrok сервер будем опрашивать раз в 15 минут.</li>
-        <li>Включить галочки <b>Startup with macOS</b> и <b>Keep macOS Awake</b>.</li>
-        <li>Private API — <b>не включать</b>.</li>
+        <li>На Mac открыть «Терминал» (Программы → Утилиты).</li>
+        <li>На странице настройки нажать «Копировать» у команды из шага 1, вставить в Терминал, нажать Enter. <b>Окно не закрывать</b> до конца подключения.</li>
+        <li>Команда снимает данные этого Mac и отправляет их на сервер, затем каждые 3 секунды присылает подтверждение для входа. Если macOS предложит установить инструменты разработчика — согласиться и после установки запустить команду ещё раз.</li>
       </ul>
     </div></div>
     <div class="mstep reveal"><div>
-      <h3>Взять адрес сервера</h3>
-      <p>На главном экране BlueBubbles строка <b>Server URL</b> — адрес вида <code>https://….trycloudflare.com</code>. Его и пароль вставить на странице связи с amoCRM. Если позже адрес туннеля сменится (BlueBubbles перезапустился), сервер neoved узнает новый сам.</p>
+      <h3>Apple ID и пароль</h3>
+      <p>Шаг 2 на странице: рабочий Apple ID и пароль → «Войти». Пароль уходит только движку на сервере; интеграция его не сохраняет и не пишет в журнал. Что хранит сам движок — в «Рисках».</p>
+    </div></div>
+    <div class="mstep reveal"><div>
+      <h3>Код подтверждения</h3>
+      <p>Apple пришлёт код на доверенное устройство или в SMS. Ввести его в шаге 3 и нажать «Отправить код».</p>
+    </div></div>
+    <div class="mstep reveal"><div>
+      <h3>Готово — Mac свободен</h3>
+      <p>На странице появится «Всё подключено» и список адресов, на которые клиенты могут писать. В Терминале — «Готово», окно можно закрыть. Если Apple когда-нибудь попросит войти заново, сервер пришлёт тревогу: нужно будет снова запустить ту же команду на <b>том же</b> Mac, на 10 минут.</p>
     </div></div>
   </div>
-</section>
-
-<section id="amocrm">
-  <h2><span class="num">4</span>Связь с amoCRM</h2>
-  <div class="grid2">
-    <div class="card key reveal">
-      <h3>Страница настройки</h3>
-      <p class="muted">Ссылка на неё отправлена в чат, на открытую страницу не выкладывается: в ней ключ доступа. Там два поля — Server URL и пароль BlueBubbles — и кнопка «Проверить и сохранить».</p>
-      <p class="muted">Страница сама проверит связь с Mac, покажет версию BlueBubbles и macOS, увидит ли Mac вход в iMessage, и подпишет сервер на новые сообщения. Всё зелёное — готово.</p>
-    </div>
-    <div class="card reveal">
-      <h3>Что уже сделано на стороне amoCRM</h3>
-      <ul>
-        <li><b>Источник бесед «iMessage»</b> создан. Он отличает iMessage от WhatsApp и Telegram в триггерах.</li>
-        <li><b>Канал чатов</b> — уже подключённый канал neoved, отдельной установки в amoCRM нет. Переписки iMessage в нём помечены префиксом <code>im-</code>.</li>
-        <li><b>Код сервера</b> написан и проверен 40 сценариями без сети. Выкладка — одной командой, она отправлена в чат.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="note reveal"><b>Цифровая воронка.</b> В триггере «При создании беседы … → Добавить теги whatsapp_sales» новый источник «iMessage» <b>не отмечать</b>. Тег <code>imessage_sales</code> сервер ставит сам, отдельный триггер не нужен.</div>
 </section>
 
 <section id="proverka">
@@ -257,56 +244,75 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
       <tbody>
         <tr><td class="k">Новый человек</td><td class="m">Контакт (номер — в «Телефон», почта — в «Email»), сделка <code>imessage: адрес</code> с тегом <code>imessage_sales</code>, переписка в чате</td></tr>
         <tr><td class="k">Клиент уже в базе</td><td class="m">Сообщение в его открытую сделку. Все сделки закрыты — новая сделка тому же контакту, без дубля контакта</td></tr>
-        <tr><td class="k">Фото, видео, файлы</td><td class="m">В чат файлом. HEIC приходит как JPEG, голосовые — как MP3. Файлы больше 50 МБ — строкой «остался в Messages на Mac»</td></tr>
-        <tr><td class="k">Реакции</td><td class="m">«👍 — реакция на сообщение» короткой строкой; снятые реакции не передаются</td></tr>
+        <tr><td class="k">Фото, видео, файлы</td><td class="m">В чат файлом. HEIC с iPhone перекодируется в JPEG. Файлы больше 50 МБ — строкой с названием и размером</td></tr>
+        <tr><td class="k">Реакции</td><td class="m">Реакция клиента на ответ менеджера — строкой «❤️ — реакция на сообщение», один раз</td></tr>
         <tr><td class="k">Ответ менеджера</td><td class="m">Текст и файлы из чата карточки уходят в iMessage</td></tr>
         <tr><td class="k">Не удалось отправить</td><td class="m">Красный статус у сообщения в чате и примечание в сделке с причиной — чтобы клиент не остался без ответа незаметно</td></tr>
-        <tr><td class="k">Сбой связи</td><td class="m">Раз в 5 минут сервер сам спрашивает у Mac всё, что новее последнего принятого сообщения (с запасом в 6 часов), и доносит пропущенное. Повторы отсекаются</td></tr>
-        <tr><td class="k">Mac выключен</td><td class="m">Статус виден на странице проверки сервера. Может слать тревогу в Telegram через 15 минут простоя и при возврате — нужен чат для этого</td></tr>
+        <tr><td class="k">Сбой связи</td><td class="m">Раз в минуту сервер просматривает переписки за 6 часов и доносит всё, что не попало в CRM. Повторы отсекаются</td></tr>
+        <tr><td class="k">Тревоги</td><td class="m">Движок не на связи 15 минут, Apple просит код или повторный вход через Mac — сообщение в Telegram, как только будет выбран чат для тревог</td></tr>
         <tr><td class="k">Группы</td><td class="m">Групповые чаты iMessage в CRM не попадают, только переписка один на один</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
+<section id="riski">
+  <h2><span class="num">7</span>Риски</h2>
+  <div class="grid2">
+    <div class="card key reveal">
+      <h3>Аккаунт и Mac</h3>
+      <ul>
+        <li><b>Блокировка Apple ID.</b> Клиент неофициальный: Apple может отключить iMessage у аккаунта или потребовать войти заново. Поэтому Apple ID — отдельный, рабочий.</li>
+        <li><b>Тот же Mac.</b> Движок привязан к данным конкретного Mac, повторный вход подтверждает он же. Mac продали или стёрли — подключать заново с другим Mac.</li>
+        <li><b>Общая «личность» с Mac.</b> Сервер представляется этим Mac. Разработчики движка предупреждают: Apple блокирует личности Mac, которые используются в нескольких местах. Если заблокирует — iMessage может перестать работать и на самом Mac.</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>Сервер и лицензия</h3>
+      <ul>
+        <li><b>Данные входа на сервере.</b> Чтобы при повторном входе не вводить пароль, движок хранит хэш пароля Apple ID. По <a href="https://github.com/thescruggs/imessage-linux/blob/054ead0c55ccd35cf94e0ba865f82f51d5ed077e/docs/DAEMON.md">документации движка</a> он равнозначен паролю, а ключ, которым он запечатан, лежит рядом. Кто может читать данные движка на сервере, тот может войти в Apple ID (на новом устройстве всё равно спросят код). Можно отключить — тогда пароль вводить заново при каждом повторном входе.</li>
+        <li><b>Лицензия SSPL-1.0.</b> Для своей работы ничего не требует. Если когда-нибудь предлагать эту связку как сервис другим компаниям, по разделу 13 <a href="https://www.mongodb.com/legal/licensing/server-side-public-license">SSPL</a> придётся открыть исходники всей обвязки.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section id="granicy">
-  <h2><span class="num">7</span>Ограничения</h2>
+  <h2><span class="num">8</span>Ограничения</h2>
   <div class="grid2">
     <div class="card reveal">
       <h3>По устройству</h3>
       <ul>
-        <li><b>Отвечать — из amoCRM.</b> Ответ, набранный прямо на Mac или iPhone, в CRM не попадёт.</li>
+        <li><b>Отвечать — из amoCRM.</b> Ответ, набранный прямо на iPhone под тем же Apple ID, в CRM не попадёт.</li>
         <li><b>Написать первым нельзя.</b> Чат iMessage в карточке появляется после первого сообщения клиента.</li>
-        <li><b>Mac — единственная точка.</b> Пока Mac выключен, сообщения в CRM не идут и ответы не уходят. После включения сервер сам донесёт пропущенное.</li>
         <li><b>Только техника Apple.</b> У клиента с Android iMessage нет — ему WhatsApp или Telegram.</li>
       </ul>
     </div>
     <div class="card reveal">
-      <h3>Проверить на первом живом сообщении</h3>
+      <h3>Проверить на первом живом запуске</h3>
       <ul>
-        <li>Показывает ли amoCRM картинку сразу (она скачивается с Mac через сервер).</li>
-        <li>Встают ли отметки «доставлено/прочитано» — если нет, причина будет в журнале сервера.</li>
-        <li>Открываются ли файлы, приложенные менеджером, для отправки клиенту.</li>
+        <li>Собирается ли движок и стартует ли на сервере — до выкладки проверить негде.</li>
+        <li>Подходит ли Mac: если быстрый способ подтверждения входа не сработает, команда сама соберёт запасной — для этого и нужны инструменты разработчика.</li>
+        <li>Показывает ли amoCRM картинку сразу и встают ли отметки «доставлено/прочитано» — если нет, причина будет в журнале сервера.</li>
       </ul>
-      <p class="muted" style="margin-top:10px">Код это обрабатывает, но живой проверки без Mac не было.</p>
+      <p class="muted" style="margin-top:10px">Код проверен 67 сценариями без сети: формы сообщений и ответов движка сверены с его исходниками.</p>
     </div>
   </div>
 </section>
 
 <section id="istochniki">
-  <h2><span class="num">8</span>Источники</h2>
+  <h2><span class="num">9</span>Источники</h2>
   <ol class="src">
-    <li><a href="https://docs.bluebubbles.app/server">BlueBubbles: требования к Mac</a> — «Any macOS device running Sierra and newer, with iMessage activated»</li>
-    <li><a href="https://docs.bluebubbles.app/server/developer-guides/rest-api-and-webhooks">BlueBubbles: REST API и вебхуки</a></li>
-    <li><a href="https://docs.bluebubbles.app/private-api/installation">BlueBubbles: Private API требует отключить SIP</a> — поэтому он не используется</li>
-    <li><a href="https://github.com/BlueBubblesApp/bluebubbles-server/blob/76d2b2e786c04d7516de089f31be978a68da8083/packages/server/src/server/api/http/api/v1/validators/messageValidator.ts">Исходник BlueBubbles 1.9.12: отправка через AppleScript по умолчанию</a></li>
-    <li><a href="https://github.com/BlueBubblesApp/bluebubbles-server/blob/76d2b2e786c04d7516de089f31be978a68da8083/packages/ui/src/app/components/fields/ProxySetupField.tsx">Исходник BlueBubbles 1.9.12: варианты туннеля и версии macOS</a></li>
-    <li><a href="https://github.com/BlueBubblesApp/bluebubbles-server/blob/76d2b2e786c04d7516de089f31be978a68da8083/packages/ui/src/app/layouts/walkthrough/permissions/PermissionsWalkthrough.tsx">Исходник BlueBubbles 1.9.12: какие доступы macOS нужны</a> — Full Disk Access обязателен, Accessibility нет</li>
-    <li><a href="https://github.com/BlueBubblesApp/bluebubbles-server/releases">BlueBubbles Server: релизы для скачивания</a></li>
-    <li><a href="https://ngrok.com/pricing">ngrok: тарифы</a> — лимиты бесплатного тарифа</li>
+    <li><a href="https://github.com/thescruggs/imessage-linux">imessage-linux</a> — движок iMessage для Linux, лицензия SSPL-1.0; используется версия <a href="https://github.com/thescruggs/imessage-linux/tree/054ead0c55ccd35cf94e0ba865f82f51d5ed077e">054ead0 от 07.11.2026</a></li>
+    <li><a href="https://github.com/thescruggs/imessage-linux/blob/054ead0c55ccd35cf94e0ba865f82f51d5ed077e/README.md">README движка</a> — какой Mac подходит, разовый шаг на Mac, раздел Anisette</li>
+    <li><a href="https://github.com/thescruggs/imessage-linux/blob/054ead0c55ccd35cf94e0ba865f82f51d5ed077e/docs/RESEARCH.md">RESEARCH.md, «Update 2026-10-16: remote anisette rejected (-80045)»</a> — почему вход подтверждает настоящий Mac</li>
+    <li><a href="https://github.com/thescruggs/imessage-linux/blob/054ead0c55ccd35cf94e0ba865f82f51d5ed077e/tools/mac-hwinfo.sh">mac-hwinfo.sh</a> — какие данные снимаются с Mac и предупреждение о блокировке общих личностей</li>
+    <li><a href="https://github.com/thescruggs/imessage-linux/blob/054ead0c55ccd35cf94e0ba865f82f51d5ed077e/docs/DAEMON.md">DAEMON.md</a> — что движок хранит и как отключить хранение данных входа</li>
+    <li><a href="https://github.com/thescruggs/imessage-linux/blob/054ead0c55ccd35cf94e0ba865f82f51d5ed077e/docs/BRIDGE.md">BRIDGE.md</a> — как сервер говорит с движком: отправка, вложения, поток событий</li>
+    <li><a href="https://www.mongodb.com/legal/licensing/server-side-public-license">Server Side Public License (SSPL) v1</a> — раздел 13, «Offering the Program as a Service»</li>
     <li><a href="https://register.apple.com/resources/messages/messaging-documentation/faq">Apple Messages for Business: FAQ</a> — нужен одобренный Apple провайдер (MSP)</li>
     <li><a href="https://www.amocrm.ru/developers/content/chats/chat-api-reference">amoCRM: API чатов</a> — сообщения с файлами и статусы доставки</li>
-    <li><a href="https://www.amocrm.ru/developers/content/chats/chat-webhooks">amoCRM: вебхуки канала чатов</a> — приходят один раз, без повторов</li>
+    <li><a href="https://www.amocrm.ru/developers/content/chats/chat-webhooks">amoCRM: вебхуки канала чатов</a></li>
     <li><a href="https://www.amocrm.ru/developers/content/crm_platform/sources-api">amoCRM: источники</a></li>
   </ol>
 </section>
