@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>neoved — QR-коды для отзывов в Google и Яндекс Картах</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<script>document.documentElement.classList.add('js-anim')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;--card:#121212;--sub:#1A1A1A;--line:#262626;--line2:#3A3A3A;
+  --ink:#F5F5F5;--head:#FFF;--muted:#C4C4C8;--label:#8E8E93;
+  --red:#9B1C1C;--red-h:#B42323;--red-text:#E05252;--red-bg:#241010;--red-line:#4D1B1B;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--red-text);text-underline-offset:3px}
+a:hover{color:#F07A7A}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+code{font:500 .92em/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--sub);border:1px solid var(--line);padding:1px 6px;border-radius:6px;word-break:break-all}
+
+/* навигация */
+nav.topnav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topnav-inner::-webkit-scrollbar{display:none}
+.topnav a{flex:none;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:14px 12px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.topnav a:hover{color:#fff}
+.topnav a.active{color:#fff;border-bottom-color:var(--red-text)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0 8px;scroll-margin-top:56px}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.05;letter-spacing:-.03em;margin:0 0 18px;color:var(--head);font-weight:800}
+h1 span{color:var(--red-text)}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;color:var(--head);font-weight:700;display:flex;align-items:center;gap:14px}
+h2 .n{flex:none;width:34px;height:34px;border-radius:8px;background:#fff;color:#000;font-size:17px;font-weight:800;display:grid;place-items:center;letter-spacing:0}
+h3{font-size:19px;margin:0 0 8px;color:var(--head);font-weight:600;letter-spacing:-.01em}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0 0 28px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--red-text);margin-bottom:16px}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+.small{font-size:14px;color:var(--label)}
+
+/* шапка */
+header.hero{padding:64px 0 24px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.tile b{display:block;font-size:28px;line-height:1.1;color:#fff;letter-spacing:-.02em;margin-bottom:6px}
+.tile span{color:var(--muted);font-size:14px}
+@media (max-width:760px){.tiles{grid-template-columns:1fr}}
+
+/* QR-карточки */
+.qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.qr-grid{grid-template-columns:1fr}}
+.qr-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;transition:box-shadow .2s,transform .2s}
+.qr-card:hover{box-shadow:0 0 0 1px rgba(255,255,255,.18);transform:translateY(-2px)}
+@media (max-width:520px){.qr-card{grid-template-columns:1fr}}
+.qr-img{background:#fff;border-radius:14px;padding:6px;width:200px;aspect-ratio:1}
+.qr-img img{display:block;width:100%;height:100%}
+.qr-card h3{display:flex;align-items:center;gap:10px}
+.qr-card .tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--sub);border:1px solid var(--line2);color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;font:600 14px/1.2 Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line2);background:var(--sub);color:#fff;transition:background .2s,border-color .2s,transform .15s}
+.btn:hover{background:#242424;border-color:#5A5A5F;color:#fff}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:#fff;color:#000;border-color:#fff}
+.btn.primary:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn svg{width:16px;height:16px;flex:none}
+.link-row{grid-column:1/-1;display:flex;gap:8px;align-items:center;margin-top:-4px}
+.link-row code{flex:1;font-size:13px}
+.copy{flex:none;min-height:36px;padding:6px 12px;font-size:13px}
+.copy.ok{border-color:#5A5A5F;background:#2A2A2A}
+.zip{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.zip p{margin:0;flex:1;min-width:240px}
+
+/* таблицы */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+.tbl th{background:#1F1F1F;color:#fff;text-align:left;font-weight:600;padding:12px 16px}
+.tbl td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top;background:var(--card)}
+.tbl td:first-child{font-weight:600;color:#fff;white-space:nowrap}
+.tbl-wrap{overflow-x:auto;border-radius:16px}
+
+/* карточки-пункты */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:0 0 8px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:7px;background:#fff;color:#000;font-weight:800;font-size:14px;display:grid;place-items:center}
+.warn{background:var(--red-bg);border:1px solid var(--red-line);border-radius:18px;padding:20px 22px}
+.warn b{color:var(--red-text)}
+.quote{border-left:3px solid var(--red-text);padding:2px 0 2px 14px;color:var(--muted);font-size:15px;margin:10px 0}
+
+/* макет блока в стиле neoved.io */
+.mock-frame{border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.mock-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--sub);border-bottom:1px solid var(--line);font-size:13px;color:var(--label)}
+.seg{display:inline-flex;background:#000;border:1px solid var(--line2);border-radius:10px;padding:3px}
+.seg button{font:600 13px/1 Inter,sans-serif;color:var(--muted);background:none;border:0;padding:8px 12px;border-radius:7px;cursor:pointer;min-height:32px}
+.seg button[aria-pressed="true"]{background:#fff;color:#000}
+.nv{--nv-ink:#110000;--nv-red:#EE0000;background:#EEEEEE;color:var(--nv-ink);font-family:Onest,Inter,sans-serif;padding:56px 20px;display:flex;justify-content:center;transition:padding .3s}
+.nv-in{width:100%;max-width:800px;text-align:center}
+.nv h4{font-weight:500;font-size:clamp(30px,5vw,54px);line-height:1;letter-spacing:-.04em;margin:0 0 12px}
+.nv .nv-sub{font-size:17px;line-height:1.35;margin:0 auto 26px;max-width:560px;color:#3b3030}
+.nv-card{background:#fff;border-radius:30px;padding:36px 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.nv-col{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+.nv-logo{height:52px;max-width:100%;display:flex;align-items:center;justify-content:center}
+.nv-logo img{max-height:52px;max-width:100%;width:auto;height:auto;display:block}
+.nv-qr{width:150px;height:150px;display:block}
+.nv-hint{font-size:13px;line-height:1.3;color:#6b6060;margin-top:-6px}
+.nv-btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:255px;height:46px;border-radius:30px;font:500 16px/1 Onest,Inter,sans-serif;text-decoration:none;cursor:pointer}
+.nv-btn.red{background:var(--nv-red);color:#fff}
+.nv-btn.red:hover{background:#c90000;color:#fff}
+.nv-btn.gray{background:#EEEEEE;color:var(--nv-ink)}
+.nv-btn.gray:hover{background:#e2e2e2;color:var(--nv-ink)}
+.nv-frame{margin:0 auto;transition:max-width .35s ease}
+.mock-frame[data-view="phone"] .nv-frame{max-width:390px}
+.mock-frame[data-view="phone"] .nv{padding:40px 16px}
+.mock-frame[data-view="phone"] .nv-card{grid-template-columns:1fr;padding:26px 20px;gap:30px;border-radius:25px}
+.mock-frame[data-view="phone"] .nv-qr,.mock-frame[data-view="phone"] .nv-hint{display:none}
+.mock-frame[data-view="phone"] .nv h4{font-size:30px}
+.mock-frame[data-view="phone"] .nv-logo{height:40px}
+.mock-frame[data-view="phone"] .nv-logo img{max-height:40px}
+.mock-frame[data-view="phone"] .nv .nv-sub{font-size:15px}
+@media (max-width:640px){
+  .nv-card{grid-template-columns:1fr;padding:26px 20px;gap:30px;border-radius:25px}
+  .nv-qr,.nv-hint{display:none}
+  .nv-logo{height:40px}
+  .nv-logo img{max-height:40px}
+}
+
+/* тексты */
+.copy-var{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:12px}
+.copy-var .k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--label);margin-bottom:6px}
+.copy-var .t{font-size:20px;font-weight:600;color:#fff;line-height:1.3;margin-bottom:6px}
+
+footer{margin:80px 0 0;padding:28px 0 48px;border-top:1px solid var(--line)}
+footer ol{padding-left:20px;margin:0;color:var(--muted);font-size:14px}
+footer li{margin-bottom:6px;word-break:break-word}
+
+/* появление: контент виден по умолчанию, прячется только при работающем JS */
+.reveal{opacity:1}
+.js-anim .reveal{opacity:0;transform:translateY(18px)}
+.js-anim .reveal.shown{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.js-anim .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Разделы">
+  <div class="topnav-inner">
+    <a href="#qr">QR-коды</a>
+    <a href="#kuda">Куда ведут</a>
+    <a href="#blok">Блок на сайте</a>
+    <a href="#teksty">Тексты</a>
+    <a href="#pravila">Правила площадок</a>
+    <a href="#kabinety">Из кабинетов</a>
+    <a href="#proverka">Проверка</a>
+  </div>
+</nav>
+
+<main>
+<header class="hero wrap">
+  <div class="eyebrow">Для Димы · страница «Кейсы и отзывы»</div>
+  <h1>QR-коды для отзывов о neoved<br>в <span>Google</span> и <span>Яндекс</span> Картах</h1>
+  <p class="lead">Два готовых QR-кода ведут сразу на форму отзыва нашей карточки на картах. Ниже файлы для макета, ссылки для кнопок, пример блока и тексты. Задача: сделать на <a href="https://neoved.io/o-nas/keysy-i-otzyvy" target="_blank" rel="noopener">/o-nas/keysy-i-otzyvy</a> блок, который зовёт клиентов оставить отзыв.</p>
+  <div class="tiles">
+    <div class="tile reveal"><b>2 кода</b><span>Google Карты и Яндекс Карты, каждый ведёт в форму отзыва</span></div>
+    <div class="tile reveal"><b>SVG + PNG</b><span>вектор для макета и PNG ≈1200 px, всё одним ZIP</span></div>
+    <div class="tile reveal"><b>Проверено</b><span>все файлы распознаются сканером и открывают именно карточку neoved</span></div>
+  </div>
+</header>
+
+<section id="qr" class="wrap">
+  <h2><span class="n">1</span>QR-коды и файлы</h2>
+  <p class="lead">Цвет модулей <code>#110000</code>, как текст сайта. В SVG фон прозрачный, в PNG белый. Белое поле вокруг кода уже входит в файл, обрезать его не нужно.</p>
+
+  <div class="qr-grid">
+    <article class="qr-card reveal">
+      <div class="qr-img"><img src="neoved-qr-otzyvy/qr-otzyv-google.svg" alt="QR-код: отзыв о neoved в Google Картах" width="188" height="188"></div>
+      <div>
+        <h3>Google Карты <span class="tag">neoved</span></h3>
+        <p class="muted small">Карточка «neoved», Большая Бронная, 23 стр. 1</p>
+        <div class="btns">
+          <a class="btn primary" href="neoved-qr-otzyvy/qr-otzyv-google.svg" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M2.5 13.5h11"/></svg>SVG</a>
+          <a class="btn" href="neoved-qr-otzyvy/qr-otzyv-google.png" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M2.5 13.5h11"/></svg>PNG</a>
+        </div>
+      </div>
+      <div class="link-row"><code id="l-google">https://search.google.com/local/writereview?placeid=ChIJAV0CqmNLtUYRpZVnosd1WnI</code><button class="btn copy" type="button" data-copy="l-google">Копировать</button></div>
+    </article>
+
+    <article class="qr-card reveal">
+      <div class="qr-img"><img src="neoved-qr-otzyvy/qr-otzyv-yandex.svg" alt="QR-код: отзыв о «Нэовэд» в Яндекс Картах" width="188" height="188"></div>
+      <div>
+        <h3>Яндекс Карты <span class="tag">Нэовэд</span></h3>
+        <p class="muted small">Организация «Нэовэд», id 175160083981</p>
+        <div class="btns">
+          <a class="btn primary" href="neoved-qr-otzyvy/qr-otzyv-yandex.svg" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M2.5 13.5h11"/></svg>SVG</a>
+          <a class="btn" href="neoved-qr-otzyvy/qr-otzyv-yandex.png" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M2.5 13.5h11"/></svg>PNG</a>
+        </div>
+      </div>
+      <div class="link-row"><code id="l-yandex">https://yandex.ru/maps/org/175160083981/reviews/?add-review=true</code><button class="btn copy" type="button" data-copy="l-yandex">Копировать</button></div>
+    </article>
+  </div>
+
+  <div class="zip reveal">
+    <p><b>Всё одним архивом:</b> оба кода в SVG и PNG, варианты «под значок» и файл со ссылками.</p>
+    <a class="btn primary" href="neoved-qr-otzyvy/neoved-qr-otzyvy.zip" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M2.5 13.5h11"/></svg>Скачать ZIP</a>
+  </div>
+
+  <div class="cards" style="margin-top:16px">
+    <div class="card reveal">
+      <h3>Если нужен значок в центре</h3>
+      <p class="muted">Основные файлы рассчитаны на чистый код без вставок. Если хочешь логотип Google/Яндекса или neoved в центре, бери варианты с повышенной коррекцией ошибок (уровень H, код переживает потерю до 30 % модулей):</p>
+      <div class="btns">
+        <a class="btn" href="neoved-qr-otzyvy/qr-otzyv-google-pod-znachok.svg" download>Google, SVG под значок</a>
+        <a class="btn" href="neoved-qr-otzyvy/qr-otzyv-yandex-pod-znachok.svg" download>Яндекс, SVG под значок</a>
+      </div>
+      <p class="small" style="margin-top:12px">Значок не шире ~20 % стороны кода, на белой подложке, строго по центру. После вставки проверить телефоном.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Что с кодом делать нельзя</h3>
+      <ul class="muted">
+        <li>Делать светлые модули на тёмном фоне: инвертированный код читают не все камеры.</li>
+        <li>Красить в светлые или яркие цвета: нужен сильный контраст с фоном.</li>
+        <li>Обрезать белое поле, скруглять или растягивать модули, класть код на фото или градиент.</li>
+        <li>Делать меньше 120 px на десктопе. Рекомендую 140–160 px: на макете ниже 150.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="kuda" class="wrap">
+  <h2><span class="n">2</span>Куда ведут ссылки</h2>
+  <p class="lead">Обе ссылки открывают нашу карточку на картах сразу в режиме отзыва. Оставить отзыв можно только из аккаунта площадки: без входа сервис сначала попросит войти.</p>
+  <div class="tbl-wrap reveal">
+    <table class="tbl">
+      <thead><tr><th>Площадка</th><th>Что видит клиент</th><th>Как проверено</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Google</td>
+          <td>Вошёл в Google: сразу окно с оценкой и полем отзыва о neoved. Не вошёл: страница входа Google, после неё та же форма.</td>
+          <td class="muted">Place ID в ссылке открывает в Google Картах именно карточку neoved, ту же, что кнопка «Открыть профиль» на странице кейсов. Без входа ссылка ведёт на вход Google с возвратом в форму отзыва.</td>
+        </tr>
+        <tr>
+          <td>Яндекс</td>
+          <td>Карточка «Нэовэд» в Яндекс Картах на вкладке «Отзывы», поверх сразу окно отзыва. Не вошёл: в том же окне кнопка «Войти или создать аккаунт».</td>
+          <td class="muted">Открыто в браузере: с <code>add-review=true</code> окно отзыва появляется само, без этого параметра открывается только список отзывов.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:12px">Ссылки ведут прямо на карты, без нашего сервера в середине. Счётчика сканирований нет. Если понадобится считать переходы, можно пустить их через короткую ссылку на neoved.io, но тогда QR нужно будет перевыпустить.</p>
+</section>
+
+<section id="blok" class="wrap">
+  <h2><span class="n">3</span>Блок на странице кейсов и отзывов</h2>
+  <p class="lead">На странице уже есть блок «Профили и рейтинги» (<code>rec3647976801</code>): логотипы «Я Бизнес» и «Google Business» с кнопками «Открыть профиль». Предлагаю встроить QR в него, а не делать новый блок: призыв окажется рядом с профилями, где отзывы и лежат.</p>
+
+  <div class="mock-frame reveal" data-view="desktop">
+    <div class="mock-bar">
+      <span>Пример компоновки в стиле neoved.io: Onest, <code>#110000</code>, красная кнопка как «Консультация»</span>
+      <div class="seg" role="group" aria-label="Вид макета">
+        <button type="button" data-view="desktop" aria-pressed="true">Десктоп</button>
+        <button type="button" data-view="phone" aria-pressed="false">Телефон</button>
+      </div>
+    </div>
+    <div class="nv-frame">
+      <div class="nv">
+        <div class="nv-in">
+          <h4>Профили и рейтинги</h4>
+          <p class="nv-sub">Работали с нами? Расскажите, как прошла сделка: отзыв на картах помогает другим предпринимателям выбрать платёжного агента</p>
+          <div class="nv-card">
+            <div class="nv-col">
+              <div class="nv-logo"><img src="https://static.tildacdn.com/tild3739-6365-4364-a135-653435366234/ya.svg" alt="Яндекс Бизнес" height="52"></div>
+              <img class="nv-qr" src="neoved-qr-otzyvy/qr-otzyv-yandex.svg" alt="QR-код отзыва в Яндекс Картах" width="150" height="150">
+              <div class="nv-hint">Наведите камеру телефона</div>
+              <a class="nv-btn red" href="https://yandex.ru/maps/org/175160083981/reviews/?add-review=true" target="_blank" rel="noopener">Оставить отзыв</a>
+              <a class="nv-btn gray" href="https://yandex.ru/maps/org/neoved_/175160083981/" target="_blank" rel="noopener">Открыть профиль</a>
+            </div>
+            <div class="nv-col">
+              <div class="nv-logo"><img src="https://static.tildacdn.com/tild3638-3230-4430-a230-633939386538/go.svg" alt="Google Business" height="52"></div>
+              <img class="nv-qr" src="neoved-qr-otzyvy/qr-otzyv-google.svg" alt="QR-код отзыва в Google Картах" width="150" height="150">
+              <div class="nv-hint">Наведите камеру телефона</div>
+              <a class="nv-btn red" href="https://search.google.com/local/writereview?placeid=ChIJAV0CqmNLtUYRpZVnosd1WnI" target="_blank" rel="noopener">Оставить отзыв</a>
+              <a class="nv-btn gray" href="https://maps.app.goo.gl/PW7zwV4Cb1JzsKgD9" target="_blank" rel="noopener">Открыть профиль</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="small" style="margin-top:10px">Логотипы взяты с сайта (те же файлы, что в блоке сейчас). Макет — пример, финальную компоновку решаешь ты.</p>
+
+  <div class="cards" style="margin-top:18px">
+    <div class="card reveal">
+      <h3>Что важно в блоке</h3>
+      <ol class="steps">
+        <li><b>На десктопе</b> QR под каждым логотипом, 140–160 px, с подписью «Наведите камеру телефона».</li>
+        <li><b>На телефоне QR не нужен</b>: свой экран камерой не отсканируешь. На ширине до 640 px прячем коды и оставляем кнопку «Оставить отзыв»: она откроет приложение карт или браузер.</li>
+        <li><b>Кнопка «Оставить отзыв» есть везде</b>, и на десктопе тоже: по клику открывается та же форма, что и по QR.</li>
+        <li><b>Ссылки</b> в кнопках открывать в новой вкладке, чтобы клиент не уходил со страницы.</li>
+      </ol>
+    </div>
+    <div class="card reveal">
+      <h3>Если блок отдельный</h3>
+      <p class="muted">Если QR не хочется мешать с профилями, отдельный блок логично поставить сразу после «Отзывов без редакции» (после подписи «Личные данные скрываем…», перед формой заявки): человек только что прочитал чужие отзывы и готов оставить свой.</p>
+      <p class="muted">Попутно: «Открыть профиль» у Яндекса сейчас ведёт на <code>yandex.com</code>, где карты могут открыться на английском. Предлагаю заменить на <code>https://yandex.ru/maps/org/neoved_/175160083981/</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="teksty" class="wrap">
+  <h2><span class="n">4</span>Тексты для блока</h2>
+  <p class="lead">Без обещаний бонусов и без «поставьте пять звёзд»: обе площадки это запрещают (раздел 5). Просим честный отзыв о реальной сделке.</p>
+  <div class="copy-var reveal">
+    <div class="k">Вариант 1 · подзаголовок к «Профилям и рейтингам»</div>
+    <div class="t">Работали с нами? Расскажите, как прошла сделка</div>
+    <div class="muted">Отзыв на картах помогает другим предпринимателям выбрать платёжного агента. Наведите камеру телефона на QR-код или нажмите «Оставить отзыв».</div>
+  </div>
+  <div class="copy-var reveal">
+    <div class="k">Вариант 2 · отдельный блок</div>
+    <div class="t">Оставьте отзыв о neoved</div>
+    <div class="muted">Пара строк о вашей задаче и результате займёт минуту. Мы читаем каждый отзыв и отвечаем на него.</div>
+  </div>
+  <div class="copy-var reveal">
+    <div class="k">Подписи</div>
+    <div class="muted">Под QR: «Наведите камеру телефона» · Кнопка: «Оставить отзыв» · Вторая кнопка: «Открыть профиль»</div>
+  </div>
+</section>
+
+<section id="pravila" class="wrap">
+  <h2><span class="n">5</span>Правила площадок</h2>
+  <p class="lead">Просить отзывы можно и нужно. Нельзя платить за них и подталкивать к оценке.</p>
+  <div class="cards">
+    <div class="card reveal">
+      <h3>Google</h3>
+      <p class="quote">«Offering incentives, like free or discounted goods or services, to customers in exchange for reviews is considered fake engagement and is strictly prohibited.»</p>
+      <p class="quote">«…Discourage or prohibit negative reviews, or selectively solicit positive reviews from customers»: в списке запрещённого.</p>
+      <p class="muted small">Перевод: подарки и скидки за отзыв запрещены; нельзя просить отзыв только у довольных клиентов. Отзыв оставляют из аккаунта Google.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Яндекс</h3>
+      <p class="quote">«…не предлагайте деньги в обмен на отзывы»</p>
+      <p class="quote">«…не предлагайте скидки за положительные комментарии.»</p>
+      <p class="muted small">Отзыв, написанный за деньги без реального взаимодействия с компанией, Яндекс считает накрученным. Оставить отзыв можно из аккаунта Яндекса или через соцсети.</p>
+    </div>
+  </div>
+  <div class="warn reveal" style="margin-top:14px"><b>Итого для блока:</b> никаких «бонус за отзыв», «скидка за 5 звёзд», «оцените нас на пятёрку». Один и тот же нейтральный призыв для всех клиентов.</div>
+</section>
+
+<section id="kabinety" class="wrap">
+  <h2><span class="n">6</span>Официальные QR из кабинетов</h2>
+  <p class="lead">Сами площадки тоже выдают QR, но только владельцу или представителю карточки. Они ведут на те же формы отзыва. Наши коды можно ставить сразу. Официальные понадобятся, если захочется фирменное оформление площадки.</p>
+  <div class="cards">
+    <div class="card reveal">
+      <h3>Google Business Profile</h3>
+      <ol class="steps">
+        <li>На компьютере, войдя в аккаунт владельца, открыть профиль компании (поиск Google «my business»).</li>
+        <li>Отзывы → кнопка получения отзывов (в справке Google: «Read reviews» → «Get more reviews»).</li>
+        <li>Ссылка — кнопкой «Copy». QR — правой кнопкой мыши → «Сохранить картинку как…».</li>
+      </ol>
+      <p class="small">По справке Google, QR создаётся только в браузере на компьютере, с телефона нельзя. Сохраняется картинкой, вектора нет.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Яндекс Бизнес</h3>
+      <ol class="steps">
+        <li>Личный кабинет с ролью «Владелец» или «Представитель».</li>
+        <li>«О компании» → «Промоматериалы» → QR-код. По справке Яндекса, в нём ссылка на профиль организации в Картах и форму для оценок и отзывов.</li>
+        <li>Там же есть «Бейдж с рейтингом организации на сайт» — его можно поставить в тот же блок.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="proverka" class="wrap">
+  <h2><span class="n">7</span>Проверка после публикации</h2>
+  <div class="card reveal">
+    <ol class="steps">
+      <li>Открыть страницу на ноутбуке, навести камеру телефона на каждый QR: должна открыться наша карточка с окном отзыва (Google — «neoved», Яндекс — «Нэовэд»).</li>
+      <li>На телефоне нажать обе кнопки «Оставить отзыв»: открывается приложение карт или браузер с той же формой.</li>
+      <li>Проверить на iPhone и на Android: у кого-то не будет входа в Google или Яндекс, тогда площадка сначала попросит войти. Это нормально.</li>
+      <li>Отзыв для проверки не публиковать.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <h3>Источники</h3>
+  <ol>
+    <li>Google Business Profile Help — Create a Google link or QR code to request reviews: <a href="https://support.google.com/business/answer/16816815?hl=en" target="_blank" rel="noopener">support.google.com/business/answer/16816815</a></li>
+    <li>Google Business Profile Help — Tips to get more Google reviews: <a href="https://support.google.com/business/answer/7035772?hl=en" target="_blank" rel="noopener">support.google.com/business/answer/7035772</a></li>
+    <li>Google Maps — правила пользовательского контента (Fake engagement, Rating manipulation): <a href="https://support.google.com/contributionpolicy/answer/7400114" target="_blank" rel="noopener">support.google.com/contributionpolicy/answer/7400114</a></li>
+    <li>Яндекс Бизнес — где появится компания, ссылка и QR-код на профиль: <a href="https://yandex.ru/support/sprav/general/displaying.html" target="_blank" rel="noopener">yandex.ru/support/sprav/general/displaying.html</a></li>
+    <li>Яндекс Бизнес — как привлечь больше отзывов (промоматериалы, QR, бейдж, накрутка): <a href="https://yandex.ru/support/business-priority/ru/reviews/get-and-promote" target="_blank" rel="noopener">yandex.ru/support/business-priority/ru/reviews/get-and-promote</a></li>
+    <li>Правила публикации отзывов Яндекса: <a href="https://yandex.ru/support/reviews/ru/rules" target="_blank" rel="noopener">yandex.ru/support/reviews/ru/rules</a></li>
+  </ol>
+</footer>
+
+<script>
+// копирование ссылок
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.copy).textContent.trim();
+    var done = function () { b.textContent = 'Скопировано'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'Копировать'; b.classList.remove('ok'); }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () { fallback(t); done(); });
+    else { fallback(t); done(); }
+  });
+});
+function fallback(t) { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); }
+
+// переключатель вида макета
+var frame = document.querySelector('.mock-frame');
+document.querySelectorAll('.seg button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    frame.dataset.view = b.dataset.view;
+    document.querySelectorAll('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+  });
+});
+
+// подсветка пункта меню
+var links = Array.prototype.slice.call(document.querySelectorAll('.topnav a'));
+var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+function spy() {
+  var y = window.scrollY + 120, cur = -1;
+  secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+  links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+}
+window.addEventListener('scroll', spy, { passive: true }); spy();
+
+// запасной показ: если motion не загрузится, показываем всё через IntersectionObserver и по таймеру
+function showAll() { document.querySelectorAll('.reveal:not(.shown)').forEach(function (el) { el.classList.add('shown'); }); }
+window.__revealFallback = setTimeout(function () {
+  if (window.__motionOk) return;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal:not(.shown)').forEach(function (el) { io.observe(el); });
+  } else showAll();
+}, 1200);
+setTimeout(showAll, 3000);
+</script>
+<script type="module">
+import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11/+esm";
+window.__motionOk = true;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const target = (arg) => (arg && arg.target) || arg;
+inView('.reveal', (arg) => {
+  const el = target(arg);
+  el.classList.add('shown');
+  if (!reduce) animate(el, { opacity: [0, 1], y: [18, 0] }, { duration: 0.55, ease: [0.22, 1, 0.36, 1] });
+}, { margin: '0px 0px -8% 0px' });
+if (!reduce) animate('.hero h1, .hero .lead', { opacity: [0, 1], y: [14, 0] }, { duration: 0.6, delay: stagger(0.08), ease: [0.22, 1, 0.36, 1] });
+</script>
+</body>
+</html>
