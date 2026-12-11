@@ -704,10 +704,10 @@ const GOAL = 8;                     // реплик ученика до вопр
 let C = null;                       // текущий звонок
 
 function pickTargets(){
-  // слова в работе, которые чаще путает; если таких мало — добавляем новые
-  const inWork = CARDS.filter(c => { const x = S.cards[c.id]; return x && x.seen && !(x.rep >= 3 && x.iv >= 21) && c.pos !== 'function words'; })
+  // слова в работе, которые чаще путает; если таких мало — добавляем новые. Мат (rude) персонажам не даём
+  const inWork = CARDS.filter(c => { const x = S.cards[c.id]; return x && x.seen && !(x.rep >= 3 && x.iv >= 21) && c.pos !== 'function words' && !c.rude; })
     .sort((a, b) => (S.cards[b.id].miss || 0) - (S.cards[a.id].miss || 0));
-  const pool = inWork.slice(0, 12).concat(shuffle(CARDS.filter(c => !S.cards[c.id] && ['nouns', 'verbs', 'adjectives'].includes(c.pos))).slice(0, 6));
+  const pool = inWork.slice(0, 12).concat(shuffle(CARDS.filter(c => !S.cards[c.id] && !c.rude && ['nouns', 'verbs', 'adjectives'].includes(c.pos))).slice(0, 6));
   const pick = shuffle(pool.slice(0, 10)).slice(0, 3);
   return pick.map(c => ({ pt: c.pt, ru: c.ru.split(/[;,(]/)[0].trim() }));
 }

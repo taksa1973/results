@@ -12557,7 +12557,8 @@
   },
   "sources": [
    "extra9"
-  ]
+  ],
+  "note": "com fome — голодный: estou com fome — я хочу есть"
  },
  {
   "id": 608,
@@ -14143,7 +14144,8 @@
   },
   "sources": [
    "extra11"
-  ]
+  ],
+  "note": "mudado — изменённый, изменился: tudo tem mudado — всё меняется"
  },
  {
   "id": 691,
@@ -18601,5 +18603,818 @@
    "extra16"
   ],
   "note": "электрогитара — guitarra"
+ },
+ {
+  "id": 920,
+  "pt": "mesmo assim",
+  "en": "even so, anyway",
+  "ru": "всё равно, даже так",
+  "pos": "phrases",
+  "examples": [],
+  "imgQuery": "a man in a soaked T-shirt cheerfully jogging through pouring rain along a park path, drenched but smiling and still running",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "está chovendo, mas vou mesmo assim — идёт дождь, но я всё равно пойду"
+ },
+ {
+  "id": 921,
+  "pt": "sapo",
+  "en": "frog, toad",
+  "ru": "лягушка, жаба",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a bright green frog sitting on a floating lily pad in a pond, close-up at water level",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 922,
+  "pt": "sinto muito",
+  "en": "I'm really sorry",
+  "ru": "мне очень жаль",
+  "pos": "phrases",
+  "examples": [],
+  "imgQuery": "a person gently resting a hand on the shoulder of a grieving friend who sits with head bowed, a sympathetic sad expression",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "сочувствие (кто-то заболел, умер); за мелкую оплошность — desculpe"
+ },
+ {
+  "id": 923,
+  "pt": "dente",
+  "en": "tooth",
+  "ru": "зуб",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "one small white baby tooth held between a child's fingertips, extreme close-up against a soft plain background",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "fix": "в списке было «Denti»: по-португальски dente, мн. dentes"
+ },
+ {
+  "id": 924,
+  "pt": "fica bem",
+  "en": "take care",
+  "ru": "береги себя, счастливо (прощание)",
+  "pos": "phrases",
+  "examples": [],
+  "imgQuery": "two friends hugging goodbye at the open front door of a house, one of them holding a small suitcase, warm farewell moment",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "fix": "в списке было «Fica bom»: прощаются fica bem (букв. «будь в порядке»); fica bom — «смотрится хорошо, идёт тебе»"
+ },
+ {
+  "id": 925,
+  "pt": "verão",
+  "en": "summer",
+  "ru": "лето",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a child in sunglasses and a tank top eating a melting ice cream cone under a blazing summer sun, a field of sunflowers behind",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 926,
+  "pt": "diário",
+  "en": "diary; daily",
+  "ru": "дневник; ежедневный",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a closed brown leather diary with a small brass lock and a tiny key lying beside it on a bedside table",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "в списке пара была наоборот (diary — diário); ещё «ежедневный»: o pão diário — хлеб насущный"
+ },
+ {
+  "id": 927,
+  "pt": "vender",
+  "en": "to sell",
+  "ru": "продавать",
+  "pos": "verbs",
+  "examples": [],
+  "imgQuery": "a smiling fruit vendor behind his market stall handing a bag of oranges to a customer, seen from behind the stall",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "vendem — (они) продают: aqui vendem pão — здесь продают хлеб"
+ },
+ {
+  "id": 928,
+  "pt": "doce",
+  "en": "sweet; candy",
+  "ru": "сладкий; сладость",
+  "pos": "adjectives",
+  "examples": [],
+  "imgQuery": "a tray of round Brazilian brigadeiro chocolate truffles covered in chocolate sprinkles, each in a little paper cup",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "brigadeiro — самый бразильский doce"
+ },
+ {
+  "id": 929,
+  "pt": "quase lá",
+  "en": "almost there",
+  "ru": "почти у цели, почти получилось",
+  "pos": "phrases",
+  "examples": [],
+  "imgQuery": "an exhausted but determined marathon runner just two steps away from breaking the finish line ribbon",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 930,
+  "pt": "buscar",
+  "en": "to look for; to pick up",
+  "ru": "искать; заезжать за кем-то",
+  "pos": "verbs",
+  "examples": [],
+  "imgQuery": "a father crouching at a school gate with open arms as his little daughter runs to him with her backpack, picking her up after school",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "vou te buscar no aeroporto — я заберу тебя из аэропорта; искать ещё procurar"
+ },
+ {
+  "id": 931,
+  "pt": "testar",
+  "en": "to test, to try out",
+  "ru": "проверять, испытывать",
+  "pos": "verbs",
+  "examples": [],
+  "imgQuery": "a hand scribbling a test squiggle with a brand-new marker on a scrap of paper to check whether it writes",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 932,
+  "pt": "gentil",
+  "en": "kind, nice",
+  "ru": "добрый, любезный",
+  "pos": "adjectives",
+  "examples": [],
+  "imgQuery": "a kind young woman crouching to comfort a crying little boy who has dropped his ice cream, offering him a tissue",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "fix": "в списке было «gentil — cute»: gentil значит «добрый, вежливый»; милый, симпатичный — fofo / fofa"
+ },
+ {
+  "id": 933,
+  "pt": "sujo",
+  "en": "dirty",
+  "ru": "грязный",
+  "pos": "adjectives",
+  "examples": [],
+  "imgQuery": "a pair of white sneakers completely covered in wet brown mud standing on a clean doormat",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "fix": "в списке было «Sujur»: грязный — sujo / suja; пачкать — sujar"
+ },
+ {
+  "id": 934,
+  "pt": "suculento",
+  "en": "juicy",
+  "ru": "сочный",
+  "pos": "adjectives",
+  "examples": [],
+  "imgQuery": "an orange cut in half with juice dripping from the glistening pulp, extreme close-up",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "fix": "в списке было «Suculente»: suculento / suculenta"
+ },
+ {
+  "id": 935,
+  "pt": "rola",
+  "en": "dick (vulgar)",
+  "ru": "член (мат)",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": null,
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "грубое, только между своими; нейтрально — pênis",
+  "rude": true
+ },
+ {
+  "id": 936,
+  "pt": "buceta",
+  "en": "pussy (vulgar)",
+  "ru": "пизда (мат)",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": null,
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "очень грубое; нейтрально — vagina",
+  "rude": true
+ },
+ {
+  "id": 937,
+  "pt": "quinhentos",
+  "en": "five hundred",
+  "ru": "пятьсот",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a hotel corridor door with the room number 500 in large brass digits on it and no other text",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "fix": "в списке было «Quentes — 500»: quentes значит «горячие», а 500 — quinhentos"
+ },
+ {
+  "id": 938,
+  "pt": "devo",
+  "en": "I must",
+  "ru": "я должен",
+  "pos": "verbs",
+  "examples": [],
+  "imgQuery": "a man in a suit glancing at his wristwatch while running with a briefcase towards a train whose doors are about to close",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "от dever: eu devo, você deve; devo ir — мне надо идти"
+ },
+ {
+  "id": 939,
+  "pt": "passear",
+  "en": "to stroll, to go for a walk",
+  "ru": "гулять, прогуливаться",
+  "pos": "verbs",
+  "examples": [],
+  "imgQuery": "a woman leisurely strolling with a dog on a leash along a tree-lined park path covered with autumn leaves",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "passear com o cachorro — выгуливать собаку",
+  "fix": "в списке было «Pacere»: гулять — passear, прогулка — passeio"
+ },
+ {
+  "id": 940,
+  "pt": "seguinte",
+  "en": "here's the thing; next",
+  "ru": "короче, значит так (разг.); следующий",
+  "pos": "phrases",
+  "examples": [],
+  "imgQuery": "a man leaning forward over a café table, holding up one finger as he starts explaining something important to his attentive friend",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "é o seguinte: … — короче, дело такое: …; o dia seguinte — следующий день"
+ },
+ {
+  "id": 941,
+  "pt": "barata",
+  "en": "cockroach",
+  "ru": "таракан",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a brown cockroach on white kitchen floor tiles, close-up",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "ещё «дешёвая»: barato / barata"
+ },
+ {
+  "id": 942,
+  "pt": "perigoso",
+  "en": "dangerous",
+  "ru": "опасный",
+  "pos": "adjectives",
+  "examples": [],
+  "imgQuery": "a venomous snake rearing up with its mouth open and fangs bared, ready to strike",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 943,
+  "pt": "bigode",
+  "en": "moustache",
+  "ru": "усы",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a smiling man with a big thick curled handlebar moustache, close-up portrait",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "fix": "в списке было «Begode»: усы — bigode"
+ },
+ {
+  "id": 944,
+  "pt": "quanto custam?",
+  "en": "how much are they?",
+  "ru": "сколько стоят?",
+  "pos": "phrases",
+  "examples": [],
+  "imgQuery": "a customer in a shoe shop holding up a pair of sneakers and looking questioningly at the shop assistant, no price tags visible",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "про одну вещь — quanto custa?"
+ },
+ {
+  "id": 945,
+  "pt": "atriz",
+  "en": "actress",
+  "ru": "актриса",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "an actress in a period costume on a film set having her makeup touched up beside a large movie camera",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "актёр — ator"
+ },
+ {
+  "id": 946,
+  "pt": "ônibus",
+  "en": "bus",
+  "ru": "автобус",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a yellow city bus standing at a bus stop on a sunny street with passengers stepping aboard, no lettering on the bus",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 947,
+  "pt": "enfermeiro",
+  "en": "nurse (male)",
+  "ru": "медбрат",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a male nurse in blue scrubs measuring a seated patient's blood pressure with an arm cuff in a hospital room",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "медсестра — enfermeira"
+ },
+ {
+  "id": 948,
+  "pt": "madeira",
+  "en": "wood",
+  "ru": "дерево (материал), древесина",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a neat stack of freshly sawn wooden planks showing the wood grain and growth rings on their ends",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "дерево растущее — árvore"
+ },
+ {
+  "id": 949,
+  "pt": "broca",
+  "en": "drill bit",
+  "ru": "сверло",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a single steel twist drill bit with spiral flutes lying on a workbench, close-up",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "дрель — furadeira"
+ },
+ {
+  "id": 950,
+  "pt": "corte",
+  "en": "cut",
+  "ru": "порез; стрижка",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a fingertip with a small fresh cut and a tiny drop of blood, next to a kitchen knife on a cutting board",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "corte de cabelo — стрижка; cortar — резать"
+ },
+ {
+  "id": 951,
+  "pt": "pedaço",
+  "en": "piece",
+  "ru": "кусок",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a hand lifting one slice away from a whole pizza, the melted cheese stretching between the slice and the rest",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "um pedaço de bolo — кусок торта"
+ },
+ {
+  "id": 952,
+  "pt": "serra",
+  "en": "saw; mountain range",
+  "ru": "пила; горный хребет",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a hand saw cutting through a wooden plank on sawhorses, sawdust falling",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "Serra do Mar — горы вдоль побережья"
+ },
+ {
+  "id": 953,
+  "pt": "panela",
+  "en": "pot, pan",
+  "ru": "кастрюля",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a stainless steel cooking pot with a glass lid simmering on a gas stove flame",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "в списке пара была наоборот (pan — panela); сковорода — frigideira"
+ },
+ {
+  "id": 954,
+  "pt": "atum",
+  "en": "tuna",
+  "ru": "тунец",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a huge whole tuna fish lying on crushed ice at a fish market",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 955,
+  "pt": "filé",
+  "en": "fillet, steak",
+  "ru": "филе, стейк (вырезка)",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a thick grilled beef fillet steak with dark grill marks on a white plate",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "filé mignon — вырезка; стейк вообще — bife",
+  "fix": "в списке было «file»: пишется filé"
+ },
+ {
+  "id": 956,
+  "pt": "cebola",
+  "en": "onion",
+  "ru": "лук (репчатый)",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a whole brown onion and another onion cut in half showing its rings, on a wooden board",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 957,
+  "pt": "consulta",
+  "en": "appointment",
+  "ru": "приём (у врача), консультация",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a patient sitting across the desk from a doctor in a white coat in a clinic office, the doctor listening and taking notes",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "marcar uma consulta — записаться на приём"
+ },
+ {
+  "id": 958,
+  "pt": "escovar",
+  "en": "to brush",
+  "ru": "чистить щёткой",
+  "pos": "verbs",
+  "examples": [],
+  "imgQuery": "a person brushing their teeth with foam at the mouth in front of a bathroom mirror",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "escovar os dentes — чистить зубы; escova — щётка"
+ },
+ {
+  "id": 959,
+  "pt": "grosso",
+  "en": "thick; rude",
+  "ru": "толстый; грубый (о человеке)",
+  "pos": "adjectives",
+  "examples": [],
+  "imgQuery": "an extremely thick heavy book standing next to a very thin notebook on a plain table",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 960,
+  "pt": "cerveja",
+  "en": "beer",
+  "ru": "пиво",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a frosty glass of golden beer with a thick white foam head, condensation running down the glass",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 961,
+  "pt": "armário",
+  "en": "cupboard, closet",
+  "ru": "шкаф",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a white kitchen cupboard with both doors open, showing stacked plates and glasses on its shelves",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "платяной шкаф — ещё guarda-roupa"
+ },
+ {
+  "id": 962,
+  "pt": "lucro",
+  "en": "profit",
+  "ru": "прибыль",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a delighted small-business owner pumping her fist in front of a laptop showing a rising green bar chart",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 963,
+  "pt": "resposta",
+  "en": "answer",
+  "ru": "ответ",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a student in a classroom eagerly raising her hand high to answer the teacher's question",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "responder — отвечать; вопрос — pergunta"
+ },
+ {
+  "id": 964,
+  "pt": "doloroso",
+  "en": "painful",
+  "ru": "болезненный",
+  "pos": "adjectives",
+  "examples": [],
+  "imgQuery": "a barefoot man hopping on one leg and clutching his foot after stubbing his toe on a table leg, face twisted in pain",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 965,
+  "pt": "repouso",
+  "en": "rest",
+  "ru": "покой, постельный режим",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a sick man resting in bed under a blanket with a thermometer in his mouth, a glass of water on the nightstand",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "o médico mandou repouso — врач прописал покой; перерыв на работе — descanso"
+ },
+ {
+  "id": 966,
+  "pt": "possibilidade",
+  "en": "possibility",
+  "ru": "возможность",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a hiker standing at a fork in a forest path, looking at two trails leading off in different directions",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 967,
+  "pt": "estou confuso",
+  "en": "I'm confused",
+  "ru": "я запутался, не понимаю",
+  "pos": "phrases",
+  "examples": [],
+  "imgQuery": "a man scratching his head with a puzzled face, staring at a pile of disassembled furniture parts and screws on the floor",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "женщина скажет estou confusa"
+ },
+ {
+  "id": 968,
+  "pt": "de qualquer forma",
+  "en": "anyway, in any case",
+  "ru": "в любом случае, так или иначе",
+  "pos": "phrases",
+  "examples": [],
+  "imgQuery": "a relaxed man shrugging his shoulders with both palms turned up and an easy-going smile",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "то же — de qualquer jeito"
+ },
+ {
+  "id": 969,
+  "pt": "inundação",
+  "en": "flood",
+  "ru": "наводнение",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "aerial view of a river that has burst its banks, flooding a whole village so that only rooftops stick out of the brown water",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "подтопление улиц после ливня — alagamento"
+ },
+ {
+  "id": 970,
+  "pt": "terremoto",
+  "en": "earthquake",
+  "ru": "землетрясение",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a city street split by a wide earthquake fissure in the asphalt, with damaged buildings and fallen debris",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 971,
+  "pt": "ligar",
+  "en": "to turn on; to call",
+  "ru": "включать; звонить",
+  "pos": "verbs",
+  "examples": [],
+  "imgQuery": "a hand turning the knob of a gas stove as a ring of blue flame ignites on the burner",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "ligar a luz — включить свет; te ligo amanhã — позвоню тебе завтра"
+ },
+ {
+  "id": 972,
+  "pt": "desligar",
+  "en": "to turn off; to hang up",
+  "ru": "выключать; класть трубку",
+  "pos": "verbs",
+  "examples": [],
+  "imgQuery": "a hand pointing a remote control at a television as its screen goes black in a dim living room",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 973,
+  "pt": "movimento",
+  "en": "movement",
+  "ru": "движение",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "long-exposure photo of a dancer spinning, her flowing dress leaving blurred motion trails",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ]
+ },
+ {
+  "id": 974,
+  "pt": "com sede",
+  "en": "thirsty",
+  "ru": "хочется пить",
+  "pos": "phrases",
+  "examples": [],
+  "imgQuery": "a sweaty man under a blazing sun with dry lips, staring longingly at an empty water bottle",
+  "image": null,
+  "credit": null,
+  "sources": [
+   "extra17"
+  ],
+  "note": "estou com sede — я хочу пить; голодный — com fome"
  }
 ]

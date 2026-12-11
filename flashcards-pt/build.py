@@ -27,7 +27,7 @@ def main():
     html = open(TPL, encoding="utf-8").read()
 
     # в карточках оставляем только то, что нужно приложению
-    keep = ("id", "pt", "en", "ru", "pos", "examples", "image", "credit", "icon", "note")
+    keep = ("id", "pt", "en", "ru", "pos", "examples", "image", "credit", "icon", "note", "rude")
     slim = [{k: c[k] for k in keep if c.get(k) is not None} for c in cards]
 
     def inject(marker, value, s):
