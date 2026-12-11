@@ -39,6 +39,8 @@ def main():
     jobs, missing = [], []
     used = {}
     for c in cards:
+        if c.get("rude"):   # мат рисовать не нужно: карточка показывает слово
+            continue
         scene = extra.get(c["pt"]) or c.get("imgQuery")
         if not scene:
             missing.append(c["pt"]); continue

@@ -18612,8 +18612,13 @@
   "pos": "phrases",
   "examples": [],
   "imgQuery": "a man in a soaked T-shirt cheerfully jogging through pouring rain along a park path, drenched but smiling and still running",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/всё равно, даже так — mesmo assim.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18627,8 +18632,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a bright green frog sitting on a floating lily pad in a pond, close-up at water level",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/лягушка, жаба — sapo.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -18641,8 +18651,13 @@
   "pos": "phrases",
   "examples": [],
   "imgQuery": "a person gently resting a hand on the shoulder of a grieving friend who sits with head bowed, a sympathetic sad expression",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/мне очень жаль — sinto muito.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18656,8 +18671,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "one small white baby tooth held between a child's fingertips, extreme close-up against a soft plain background",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/зуб — dente.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18671,8 +18691,13 @@
   "pos": "phrases",
   "examples": [],
   "imgQuery": "two friends hugging goodbye at the open front door of a house, one of them holding a small suitcase, warm farewell moment",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/береги себя, счастливо — fica bem.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18686,8 +18711,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a child in sunglasses and a tank top eating a melting ice cream cone under a blazing summer sun, a field of sunflowers behind",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/лето — verão.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -18700,8 +18730,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a closed brown leather diary with a small brass lock and a tiny key lying beside it on a bedside table",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/дневник, ежедневный — diário.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18715,8 +18750,13 @@
   "pos": "verbs",
   "examples": [],
   "imgQuery": "a smiling fruit vendor behind his market stall handing a bag of oranges to a customer, seen from behind the stall",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/продавать — vender.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18730,8 +18770,13 @@
   "pos": "adjectives",
   "examples": [],
   "imgQuery": "a tray of round Brazilian brigadeiro chocolate truffles covered in chocolate sprinkles, each in a little paper cup",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/сладкий, сладость — doce.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18745,8 +18790,13 @@
   "pos": "phrases",
   "examples": [],
   "imgQuery": "an exhausted but determined marathon runner just two steps away from breaking the finish line ribbon",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/почти у цели, почти получилось — quase lá.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -18759,8 +18809,13 @@
   "pos": "verbs",
   "examples": [],
   "imgQuery": "a father crouching at a school gate with open arms as his little daughter runs to him with her backpack, picking her up after school",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/искать, заезжать за кем-то — buscar.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18774,8 +18829,13 @@
   "pos": "verbs",
   "examples": [],
   "imgQuery": "a hand scribbling a test squiggle with a brand-new marker on a scrap of paper to check whether it writes",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/проверять, испытывать — testar.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -18788,8 +18848,13 @@
   "pos": "adjectives",
   "examples": [],
   "imgQuery": "a kind young woman crouching to comfort a crying little boy who has dropped his ice cream, offering him a tissue",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/добрый, любезный — gentil.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18803,8 +18868,13 @@
   "pos": "adjectives",
   "examples": [],
   "imgQuery": "a pair of white sneakers completely covered in wet brown mud standing on a clean doormat",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/грязный — sujo.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18818,8 +18888,13 @@
   "pos": "adjectives",
   "examples": [],
   "imgQuery": "an orange cut in half with juice dripping from the glistening pulp, extreme close-up",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/сочный — suculento.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18864,9 +18939,14 @@
   "ru": "пятьсот",
   "pos": "nouns",
   "examples": [],
-  "imgQuery": "a hotel corridor door with the room number 500 in large brass digits on it and no other text",
-  "image": null,
-  "credit": null,
+  "imgQuery": "a close-up of a wooden front door with a brass house-number plaque showing exactly three digits: \"500\" (five, zero, zero), nothing else written",
+  "image": "cartoes-img/пятьсот — quinhentos.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18880,8 +18960,13 @@
   "pos": "verbs",
   "examples": [],
   "imgQuery": "a man in a suit glancing at his wristwatch while running with a briefcase towards a train whose doors are about to close",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/я должен — devo.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18895,8 +18980,13 @@
   "pos": "verbs",
   "examples": [],
   "imgQuery": "a woman leisurely strolling with a dog on a leash along a tree-lined park path covered with autumn leaves",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/гулять, прогуливаться — passear.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18911,8 +19001,13 @@
   "pos": "phrases",
   "examples": [],
   "imgQuery": "a man leaning forward over a café table, holding up one finger as he starts explaining something important to his attentive friend",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/короче, значит так — seguinte.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18926,8 +19021,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a brown cockroach on white kitchen floor tiles, close-up",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/таракан — barata.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18941,8 +19041,13 @@
   "pos": "adjectives",
   "examples": [],
   "imgQuery": "a venomous snake rearing up with its mouth open and fangs bared, ready to strike",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/опасный — perigoso.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -18955,8 +19060,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a smiling man with a big thick curled handlebar moustache, close-up portrait",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/усы — bigode.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18970,8 +19080,13 @@
   "pos": "phrases",
   "examples": [],
   "imgQuery": "a customer in a shoe shop holding up a pair of sneakers and looking questioningly at the shop assistant, no price tags visible",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/сколько стоят — quanto custam.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -18985,8 +19100,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "an actress in a period costume on a film set having her makeup touched up beside a large movie camera",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/актриса — atriz.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19000,8 +19120,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a yellow city bus standing at a bus stop on a sunny street with passengers stepping aboard, no lettering on the bus",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/автобус — ônibus.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -19014,8 +19139,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a male nurse in blue scrubs measuring a seated patient's blood pressure with an arm cuff in a hospital room",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/медбрат — enfermeiro.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19029,8 +19159,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a neat stack of freshly sawn wooden planks showing the wood grain and growth rings on their ends",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/дерево — madeira.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19044,8 +19179,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a single steel twist drill bit with spiral flutes lying on a workbench, close-up",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/сверло — broca.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19059,8 +19199,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a fingertip with a small fresh cut and a tiny drop of blood, next to a kitchen knife on a cutting board",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/порез, стрижка — corte.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19074,8 +19219,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a hand lifting one slice away from a whole pizza, the melted cheese stretching between the slice and the rest",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/кусок — pedaço.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19089,8 +19239,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a hand saw cutting through a wooden plank on sawhorses, sawdust falling",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/пила, горный хребет — serra.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19104,8 +19259,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a stainless steel cooking pot with a glass lid simmering on a gas stove flame",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/кастрюля — panela.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19119,8 +19279,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a huge whole tuna fish lying on crushed ice at a fish market",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/тунец — atum.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -19133,8 +19298,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a thick grilled beef fillet steak with dark grill marks on a white plate",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/филе, стейк — filé.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19149,8 +19319,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a whole brown onion and another onion cut in half showing its rings, on a wooden board",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/лук — cebola.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -19163,8 +19338,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a patient sitting across the desk from a doctor in a white coat in a clinic office, the doctor listening and taking notes",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/приём — consulta.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19177,9 +19357,14 @@
   "ru": "чистить щёткой",
   "pos": "verbs",
   "examples": [],
-  "imgQuery": "a person brushing their teeth with foam at the mouth in front of a bathroom mirror",
-  "image": null,
-  "credit": null,
+  "imgQuery": "close-up of a woman brushing her teeth with a blue toothbrush, white toothpaste foam on her lips, bathroom background",
+  "image": "cartoes-img/чистить щёткой — escovar.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19193,8 +19378,13 @@
   "pos": "adjectives",
   "examples": [],
   "imgQuery": "an extremely thick heavy book standing next to a very thin notebook on a plain table",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/толстый, грубый — grosso.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -19207,8 +19397,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a frosty glass of golden beer with a thick white foam head, condensation running down the glass",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/пиво — cerveja.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -19221,8 +19416,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a white kitchen cupboard with both doors open, showing stacked plates and glasses on its shelves",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/шкаф — armário.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19236,8 +19436,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a delighted small-business owner pumping her fist in front of a laptop showing a rising green bar chart",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/прибыль — lucro.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -19250,8 +19455,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a student in a classroom eagerly raising her hand high to answer the teacher's question",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/ответ — resposta.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19264,9 +19474,14 @@
   "ru": "болезненный",
   "pos": "adjectives",
   "examples": [],
-  "imgQuery": "a barefoot man hopping on one leg and clutching his foot after stubbing his toe on a table leg, face twisted in pain",
-  "image": null,
-  "credit": null,
+  "imgQuery": "a man sitting on the floor clutching his bare foot with both hands right after stubbing his toe on a wooden table leg, face twisted in pain",
+  "image": "cartoes-img/болезненный — doloroso.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -19279,8 +19494,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a sick man resting in bed under a blanket with a thermometer in his mouth, a glass of water on the nightstand",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/покой, постельный режим — repouso.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19293,9 +19513,14 @@
   "ru": "возможность",
   "pos": "nouns",
   "examples": [],
-  "imgQuery": "a hiker standing at a fork in a forest path, looking at two trails leading off in different directions",
-  "image": null,
-  "credit": null,
+  "imgQuery": "a hiker seen from behind standing exactly where a forest trail splits into two clearly separate paths, one curving left and one curving right",
+  "image": "cartoes-img/возможность — possibilidade.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -19308,8 +19533,13 @@
   "pos": "phrases",
   "examples": [],
   "imgQuery": "a man scratching his head with a puzzled face, staring at a pile of disassembled furniture parts and screws on the floor",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/я запутался, не понимаю — estou confuso.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19322,9 +19552,14 @@
   "ru": "в любом случае, так или иначе",
   "pos": "phrases",
   "examples": [],
-  "imgQuery": "a relaxed man shrugging his shoulders with both palms turned up and an easy-going smile",
-  "image": null,
-  "credit": null,
+  "imgQuery": "aerial drone view of green countryside where two completely different winding dirt roads, one from the left and one from the right, both lead to the same single small white house on top of a hill",
+  "image": "cartoes-img/в любом случае, так или иначе — de qualquer forma.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19338,8 +19573,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "aerial view of a river that has burst its banks, flooding a whole village so that only rooftops stick out of the brown water",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/наводнение — inundação.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19353,8 +19593,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "a city street split by a wide earthquake fissure in the asphalt, with damaged buildings and fallen debris",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/землетрясение — terremoto.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -19367,8 +19612,13 @@
   "pos": "verbs",
   "examples": [],
   "imgQuery": "a hand turning the knob of a gas stove as a ring of blue flame ignites on the burner",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/включать, звонить — ligar.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],
@@ -19382,8 +19632,13 @@
   "pos": "verbs",
   "examples": [],
   "imgQuery": "a hand pointing a remote control at a television as its screen goes black in a dim living room",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/выключать, класть трубку — desligar.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -19396,8 +19651,13 @@
   "pos": "nouns",
   "examples": [],
   "imgQuery": "long-exposure photo of a dancer spinning, her flowing dress leaving blurred motion trails",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/движение — movimento.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ]
@@ -19410,8 +19670,13 @@
   "pos": "phrases",
   "examples": [],
   "imgQuery": "a sweaty man under a blazing sun with dry lips, staring longingly at an empty water bottle",
-  "image": null,
-  "credit": null,
+  "image": "cartoes-img/хочется пить — com sede.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
   "sources": [
    "extra17"
   ],

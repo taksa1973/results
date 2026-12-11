@@ -887,7 +887,7 @@ function frontHTML(c){
   if(c.image){
     // подпись показываем только у заимствованных фото — там она обязательна
     // по лицензии. У своих сгенерированных она лишняя, о них сказано в подвале.
-    const borrowed = c.credit && c.credit.source && c.credit.source !== 'Grok Build';
+    const borrowed = c.credit && c.credit.source && c.credit.source !== 'Grok Build' && c.credit.license !== 'сгенерировано ИИ';
     const cr = borrowed
       ? `<div class="credit">${esc(c.credit.author||'')} · ${esc(c.credit.source)}${c.credit.license?' · '+esc(c.credit.license):''}</div>`
       : '';
