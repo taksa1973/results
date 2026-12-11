@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NDA с личным ассистентом</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="description" content="Соглашение о конфиденциальности и неразглашении с личным ассистентом по праву РФ: частная жизнь, здоровье, финансы, доступы и устройства, соцсети и ИИ-сервисы, запросы госорганов, возврат доступов, ответственность для ГПХ и трудового договора. Поля заполняются на странице, PDF для подписи.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var d = document.documentElement;
+  // ?dark — печать PDF в тёмном стиле серии
+  if (/[?&]dark\b/.test(location.search)) {
+    d.classList.add('print-dark');
+    var s = document.createElement('style');
+    s.textContent = '@page{background:#000}@page{@bottom-left{color:#8E8E93}@bottom-right{color:#8E8E93}}';
+    // после основного <style>, иначе его @page{background:#fff} перекроет тёмный фон полей
+    document.addEventListener('DOMContentLoaded', function(){ document.head.appendChild(s); });
+  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && !/[?&](dark|print)\b/.test(location.search)) d.classList.add('js-anim');
+  setTimeout(function(){
+    if (window.__motionOk) return;
+    document.querySelectorAll('.reveal').forEach(function(e){ e.style.opacity = 1; e.style.transform = 'none'; });
+  }, 3000);
+})();
+</script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000000; --card:#121212; --soft:#1A1A1A; --ink:#F5F5F5; --ink-2:#C4C4C8; --ink-3:#8E8E93; --head:#FFFFFF;
+  --line:#262626; --line-2:#3A3A3A;
+  --red:#9B1C1C; --red-hover:#B42323; --red-text:#E05252; --red-soft:#241010; --red-line:#4D1B1B;
+  --sq-bg:#FFFFFF; --sq-fg:#000000;
+  --field:#5A5A5F; --field-focus:rgba(224,82,82,.12);
+  --r-lg:20px; --r-md:12px; --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+::selection{background:var(--red); color:#fff}
+h1,h2,h3,h4{color:var(--head); margin:0; line-height:1.15}
+p{margin:0}
+a{color:var(--red-text); text-decoration:none; border-bottom:1px solid rgba(224,82,82,.35); transition:color .18s, border-color .18s}
+a:hover{color:#fff; border-bottom-color:#fff}
+a:focus-visible,button:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--red-text); outline-offset:3px; border-radius:4px}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+.nw{white-space:nowrap}
+.skip{position:absolute; left:-9999px; top:8px; background:#fff; color:#000; padding:10px 14px; border-radius:10px; z-index:100; border:0}
+.skip:focus{left:16px}
+section,header,.doc-part{scroll-margin-top:72px}
+
+/* навигация */
+.topbar{position:sticky; top:0; z-index:40; background:rgba(0,0,0,.88); border-bottom:1px solid var(--line); -webkit-backdrop-filter:saturate(140%) blur(16px); backdrop-filter:saturate(140%) blur(16px)}
+.topbar .wrap{display:flex; align-items:center; gap:24px; min-height:56px}
+.brand{color:#fff; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
+.topnav{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{color:var(--ink-2); border:0; padding:10px 12px; border-radius:10px; font-size:14px; font-weight:500; white-space:nowrap; min-height:44px; display:inline-flex; align-items:center}
+.topnav a:hover{color:#fff; background:rgba(255,255,255,.08)}
+.topnav a.active{color:#fff; background:rgba(255,255,255,.12)}
+
+/* hero */
+.hero{padding:56px 0 48px; border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--red-text); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:18px; display:block}
+h1{font-size:clamp(34px,5.4vw,60px); font-weight:800; letter-spacing:-.035em; max-width:20ch}
+h1 span{color:var(--red-text)}
+.lede{font-size:clamp(17px,2vw,19px); color:var(--ink-2); max-width:68ch; margin-top:22px}
+.lede b{color:#fff; font-weight:600}
+.facts{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:40px}
+.fact{background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); padding:22px 24px; transition:box-shadow .2s, transform .2s}
+.fact:hover{box-shadow:0 0 0 1px rgba(255,255,255,.18); transform:translateY(-2px)}
+.fact b{display:block; font-size:clamp(24px,3.2vw,34px); font-weight:800; letter-spacing:-.03em; color:#fff; line-height:1.1; font-variant-numeric:tabular-nums}
+.fact span{display:block; margin-top:8px; font-size:14px; color:var(--ink-3); line-height:1.45}
+.actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:32px}
+.btn{display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:12px 20px; border-radius:12px; font:600 15px/1.2 'Inter',sans-serif; cursor:pointer; border:1px solid var(--line-2); background:transparent; color:#fff; transition:background .18s, color .18s, border-color .18s}
+.btn svg{width:18px; height:18px; flex:0 0 auto}
+.btn:hover{background:rgba(255,255,255,.08); color:#fff; border-color:var(--line-2)}
+.btn.primary{background:#fff; color:#000; border-color:#fff}
+.btn.primary:hover{background:var(--red); color:#fff; border-color:var(--red)}
+
+/* блоки «как заполнить» */
+.intro{padding:56px 0 8px}
+.kicker{color:var(--red-text); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:10px; display:block}
+.intro h2{font-size:clamp(26px,3.6vw,38px); font-weight:800; letter-spacing:-.025em}
+.intro .sub{color:var(--ink-2); margin-top:12px; max-width:70ch}
+.bento{display:grid; grid-template-columns:repeat(12,1fr); gap:16px; margin-top:28px}
+.c12{grid-column:span 12}.c6{grid-column:span 6}.c4{grid-column:span 4}.c8{grid-column:span 8}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); padding:28px; transition:box-shadow .2s, transform .2s}
+.card:hover{box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.card h3{font-size:20px; font-weight:700; letter-spacing:-.01em; margin-bottom:12px}
+.card p{color:var(--ink-2)}
+.card p + p{margin-top:10px}
+.card b{color:#fff; font-weight:600}
+.steps{list-style:none; margin:0; padding:0; counter-reset:st}
+.steps li{position:relative; padding:0 0 14px 46px; color:var(--ink-2); counter-increment:st}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(st); position:absolute; left:0; top:1px; width:30px; height:30px; display:grid; place-items:center; background:var(--sq-bg); color:var(--sq-fg); font:700 14px/1 'JetBrains Mono',monospace; border-radius:6px}
+.steps li b{color:#fff}
+.tag{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:12px}
+.tag.ok{color:#fff; background:#2A2A2A; box-shadow:inset 0 0 0 1px #5A5A5F}
+.tag.warn{color:var(--red-text); background:var(--red-soft); box-shadow:inset 0 0 0 1px var(--red-line)}
+.note{margin-top:16px; padding:14px 16px; border-radius:12px; background:var(--red-soft); border:1px solid var(--red-line); color:var(--ink-2); font-size:15px}
+.note b{color:#fff}
+
+/* документ */
+.doc-wrap{padding:64px 0 24px}
+.paper{max-width:900px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); padding:56px 64px}
+.doc{font-size:16px; line-height:1.62; color:var(--ink)}
+.doc-title{text-align:center; margin-bottom:28px}
+.doc-title .t1{font-size:26px; font-weight:800; letter-spacing:.06em; color:var(--head)}
+.doc-title .t2{font-size:17px; font-weight:600; margin-top:6px; color:var(--head)}
+.doc-title .t3{font-size:14px; color:var(--ink-3); margin-top:4px}
+.place-date{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; margin:28px 0 24px}
+.place-date .f{min-width:var(--w,10em)}
+.doc-part{margin-top:34px}
+.sh{display:flex; align-items:center; gap:14px; margin-bottom:14px; break-after:avoid; break-inside:avoid}
+.sq{flex:0 0 auto; width:34px; height:34px; display:grid; place-items:center; background:var(--sq-bg); color:var(--sq-fg); font:700 15px/1 'JetBrains Mono',monospace; border-radius:7px}
+.sh h2{font-size:20px; font-weight:800; letter-spacing:-.01em}
+.cl{display:grid; grid-template-columns:3.3em 1fr; gap:0 .3em; margin-top:9px}
+.cl > .n{font:600 14px/1.9 'JetBrains Mono',monospace; color:var(--red-text); white-space:nowrap}
+.cl > div > p + p{margin-top:6px}
+.lead-in{margin-top:6px}
+.abc{list-style:none; margin:6px 0 0; padding:0}
+.abc li{display:grid; grid-template-columns:1.7em 1fr; margin-top:4px}
+.abc li > i{font-style:normal; color:var(--red-text); font-weight:600}
+.doc b{color:var(--head); font-weight:600}
+.term{font-weight:600; color:var(--head)}
+
+/* поля для заполнения */
+.f{display:inline-block; min-width:min(var(--w,10em), 100%); max-width:100%; border-bottom:1px solid var(--field); position:relative; padding:0 .25em; min-height:1.5em; line-height:1.5; vertical-align:bottom; color:var(--head); outline:none; cursor:text; word-break:break-word; white-space:pre-wrap; transition:background .15s, border-color .15s}
+.f:hover{border-bottom-color:var(--ink-2)}
+.f:focus{background:var(--field-focus); border-bottom-color:var(--red-text)}
+.f::after{content:attr(data-ph); position:absolute; left:0; right:0; top:100%; margin-top:1px; font-size:10.5px; line-height:1.2; color:var(--ink-3); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; pointer-events:none; font-weight:400; letter-spacing:0}
+.hf{line-height:2.45}
+.cl.hf > .n{line-height:2.8}
+.hf .box,.hf.box{margin-top:.78em}
+.hf > .box{margin-top:.78em}
+.f.nc::after{display:none}
+.f.blk{display:block; width:100%; min-width:0}
+
+.parties p + p{margin-top:12px}
+
+/* реквизиты */
+.req{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:14px; break-inside:avoid}
+.req-col{border:1px solid var(--line-2); border-radius:12px; padding:18px 18px 20px}
+.req-col h3{font-size:15px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px; color:var(--head)}
+.rr{display:grid; grid-template-columns:8.6em 1fr; gap:10px; align-items:end; margin-top:8px; font-size:14px}
+.rr > span:first-child{color:var(--ink-3); line-height:1.35}
+.sign{margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:end}
+.sign .f{min-width:0; width:100%}
+.rep{margin-top:16px; font-size:14px; color:var(--ink-2)}
+
+/* таблица приложения 1 */
+.tbl{width:100%; border-collapse:collapse; font-size:13px; margin-top:12px}
+.tbl th,.tbl td{border:1px solid var(--line-2); padding:6px 7px; vertical-align:top; text-align:left}
+.tbl th{background:#1F1F1F; color:#fff; font-weight:600; font-size:12px; line-height:1.3}
+.tbl td{height:34px}
+.tbl td[contenteditable]{cursor:text}
+.tbl td[contenteditable]:focus{background:var(--field-focus); outline:none}
+.tbl .no{width:2.2em; text-align:center; color:var(--ink-3)}
+.tbl-scroll{overflow-x:auto}
+
+/* чек-боксы акта */
+.chk{list-style:none; margin:8px 0 0; padding:0}
+.chk li{display:grid; grid-template-columns:1.6em 1fr; gap:.3em; margin-top:7px}
+.box{width:14px; height:14px; border:1.5px solid var(--ink-2); border-radius:2px; margin-top:5px; display:inline-block}
+
+/* памятка */
+.memo{counter-reset:m; list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px 22px}
+.memo li{counter-increment:m; position:relative; padding-left:38px; break-inside:avoid}
+.memo li::before{content:counter(m); position:absolute; left:0; top:2px; width:26px; height:26px; display:grid; place-items:center; background:var(--sq-bg); color:var(--sq-fg); font:700 12px/1 'JetBrains Mono',monospace; border-radius:5px}
+
+.annex{margin-top:56px; padding-top:40px; border-top:1px dashed var(--line-2)}
+.annex-label{text-align:right; font-size:13px; color:var(--ink-3); line-height:1.45}
+.annex-title{text-align:center; margin:18px 0 8px}
+.annex-title .t1{font-size:19px; font-weight:800; color:var(--head)}
+.annex-title .t2{font-size:14px; color:var(--ink-3); margin-top:4px}
+
+footer.site{padding:48px 0 72px; color:var(--ink-3); font-size:14px; border-top:1px solid var(--line); margin-top:56px}
+footer.site p + p{margin-top:8px}
+
+/* анимации: контент виден по умолчанию */
+.reveal{opacity:1}
+.js-anim .reveal{opacity:0; transform:translateY(20px)}
+.js-anim .reveal.shown{opacity:1; transform:none}
+@media (prefers-reduced-motion:reduce){.js-anim .reveal{opacity:1 !important; transform:none !important}}
+
+@media (max-width:980px){ .facts{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:900px){ .c6,.c4,.c8{grid-column:span 12} .paper{padding:40px 32px} }
+@media (max-width:720px){
+  .req,.memo{grid-template-columns:1fr}
+  .sign{grid-template-columns:1fr}
+}
+@media (max-width:640px){ .facts{grid-template-columns:1fr} }
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .card{padding:22px}
+  .paper{padding:28px 18px; border-radius:14px}
+  .doc{font-size:15.5px}
+  .cl{grid-template-columns:1fr}
+  .cl > .n{line-height:1.6}
+  .hero{padding:40px 0 36px}
+  .brand{display:none}
+  .rr{grid-template-columns:1fr; gap:2px}
+}
+
+/* ===== печать: по умолчанию светлый лист для подписи, ?dark — тёмный стиль серии ===== */
+@page{
+  size:A4; margin:15mm 16mm 17mm; background:#fff;
+  @bottom-left{content:"Заказчик __________     Ассистент __________"; font:7.5pt 'Inter',sans-serif; color:#6b6b70; vertical-align:middle}
+  @bottom-right{content:"Соглашение о неразглашении  ·  стр. " counter(page) " из " counter(pages); font:7.5pt 'Inter',sans-serif; color:#6b6b70; vertical-align:middle}
+}
+@media print{
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  html:not(.print-dark){
+    color-scheme:light;
+    --bg:#FFFFFF; --card:#FFFFFF; --soft:#F4F4F5; --ink:#111111; --ink-2:#2B2B2E; --ink-3:#6B6B70; --head:#000000;
+    --line:#D4D4D8; --line-2:#B8B8BE; --red-text:#9B1C1C;
+    --sq-bg:#000000; --sq-fg:#FFFFFF; --field:#555559;
+  }
+  html{scroll-behavior:auto}
+  body{background:var(--bg); font-size:10pt}
+  .topbar,.hero,.intro,footer.site,.skip,.screen-only{display:none !important}
+  .reveal{opacity:1 !important; transform:none !important}
+  .wrap{max-width:none; padding:0}
+  .doc-wrap{padding:0}
+  .paper{max-width:none; border:0; border-radius:0; padding:0; background:transparent}
+  .doc{font-size:10pt; line-height:1.48}
+  .doc-title .t1{font-size:16pt}
+  .doc-title .t2{font-size:11.5pt}
+  .doc-title .t3{font-size:9pt}
+  .place-date{margin:16px 0 14px}
+  .doc-part{margin-top:16px}
+  .sh{gap:9px; margin-bottom:6px}
+  .sq{width:22px; height:22px; font-size:10pt; border-radius:4px}
+  .sh h2{font-size:12pt}
+  .cl{margin-top:4px; grid-template-columns:3.1em 1fr; break-inside:avoid-page}
+  .cl > .n{font-size:8.6pt; line-height:1.75}
+  .abc li{margin-top:2px}
+  .f{min-height:1.35em}
+  .f::after{font-size:6.5pt}
+  .hf{line-height:2.3}
+  .cl.hf > .n{line-height:calc(10pt * 2.3)}
+  .hf .box{margin-top:6.5pt}
+  .rep{font-size:8.5pt; line-height:1.4}
+  .rep.hf{line-height:2.3}
+  .f:focus{background:transparent}
+  .req{gap:12px}
+  .req-col{padding:10px 12px 14px; border-radius:6px}
+  .req-col h3{font-size:9.5pt}
+  .rr{font-size:9pt; grid-template-columns:10.5em 1fr; margin-top:6px}
+  .sign{margin-top:16px}
+  .tbl{font-size:8.5pt}
+  .tbl th{font-size:8pt; background:#EDEDEF; color:#000}
+  html.print-dark .tbl th{background:#1F1F1F; color:#fff}
+  .tbl td{height:9.5mm}
+  .tbl tr{break-inside:avoid}
+  .annex{margin-top:0; padding-top:0; border-top:0; break-before:page}
+  .annex-title .t1{font-size:13pt}
+  .memo{gap:7px 18px}
+  .memo li{padding-left:28px}
+  .memo li::before{width:20px; height:20px; font-size:8.5pt}
+  .chk li{break-inside:avoid}
+  .box{width:11px; height:11px; margin-top:3px}
+  .no-break{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#doc">К тексту соглашения</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">NDA · личный ассистент</span>
+    <nav class="topnav" aria-label="Разделы">
+      <a href="#fill">Заполнить</a>
+      <a href="#doc">Соглашение</a>
+      <a href="#s3">Что охраняется</a>
+      <a href="#s5">Правила</a>
+      <a href="#s8">Закон и сроки</a>
+      <a href="#s11">Ответственность</a>
+      <a href="#s14">Подписи</a>
+      <a href="#a1">Приложения</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow reveal">Документ для подписи · право РФ</span>
+    <h1 class="reveal">Соглашение о неразглашении <span>с личным ассистентом</span></h1>
+    <p class="lede reveal">Частная жизнь, здоровье, финансы, документы, доступы и устройства, соцсети, фото и ИИ-сервисы, запросы госорганов, возврат доступов после работы. <b>Работает и для договора услуг с самозанятым или ИП, и для трудового договора</b>: для работника ответственность пересчитана по Трудовому кодексу.</p>
+    <div class="facts">
+      <div class="fact reveal"><b>14 + 3</b><span>разделов и приложений: учёт доступов, акт возврата, памятка</span></div>
+      <div class="fact reveal"><b>Бессрочно</b><span>тайна частной жизни, здоровья, семьи, финансов и доступов</span></div>
+      <div class="fact reveal"><b>5 лет</b><span>деловые сведения после окончания работы</span></div>
+      <div class="fact reveal"><b>24 часа</b><span>срок сообщить о риске утечки; потеря телефона или ключей — сразу</span></div>
+    </div>
+    <div class="actions reveal">
+      <a class="btn primary" href="nda-lichnyy-assistent.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        PDF для подписи
+      </a>
+      <a class="btn" href="nda-lichnyy-assistent-temnyy.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        PDF в тёмном стиле
+      </a>
+      <button class="btn" type="button" id="print-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/></svg>
+        Заполнить и сохранить PDF
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="intro" id="fill">
+  <div class="wrap">
+    <span class="kicker reveal">Перед отправкой</span>
+    <h2 class="reveal">Что заполнить</h2>
+    <p class="sub reveal">Поля можно заполнить прямо на этой странице: нажмите на линию и впишите текст, затем «Заполнить и сохранить PDF» → «Сохранить как PDF». Введённое никуда не отправляется и не сохраняется, после обновления страницы поля снова пустые. Можно и наоборот: отправить чистый PDF и заполнить от руки.</p>
+    <div class="bento">
+      <div class="card c6 reveal">
+        <h3>Обязательные поля</h3>
+        <ol class="steps">
+          <li><b>Город, дата, ФИО сторон</b> в начале. Если за Заказчика подписывает представитель — его ФИО, номер и дата доверенности.</li>
+          <li><b>Основной договор</b> (п. 1.1): трудовой или договор услуг, номер и дата.</li>
+          <li><b>Суммы неустойки</b> (пп. 11.1–11.3) — три суммы в рублях.</li>
+          <li><b>Суд</b> (п. 13.3). Если не указать, споры пойдут по общим правилам ГПК РФ.</li>
+          <li><b>Реквизиты и контакты</b> (раздел 14): с этих почты и мессенджера согласия и уведомления считаются письменными.</li>
+        </ol>
+      </div>
+      <div class="card c6 reveal">
+        <span class="tag ok">Самозанятый, ИП, договор услуг</span>
+        <h3>Неустойки работают</h3>
+        <p>Штрафы из раздела 11 взыскиваются <b>вместе с убытками сверх них</b>. Суд может снизить явно несоразмерную неустойку (ст. 333 ГК РФ), а с обычного физлица — и без его просьбы, поэтому суммы лучше брать соразмерные возможному ущербу.</p>
+        <span class="tag warn" style="margin-top:18px">Трудовой договор</span>
+        <p>Штраф с работника не взыскать: ответственность работника не может быть выше, чем в Трудовом кодексе, и он отвечает только за прямой действительный ущерб (ст. 232, 238 ТК РФ). Поэтому п. 11.6 переводит ответственность на ТК: увольнение и материальная ответственность за ущерб. В самом трудовом договоре стоит сослаться на это Соглашение и записать разглашение как основание увольнения: работодателю-физлицу это прямо разрешено (ч. 1 ст. 307 ТК РФ). Если Заказчик не ИП, трудовой договор ещё нужно зарегистрировать в органе местного самоуправления по месту жительства (ч. 4 ст. 303 ТК РФ).</p>
+        <p>Договор услуг, который на деле регулирует трудовые отношения, суд может признать трудовым (ст. 15, 19.1 ТК РФ), и тогда штрафы тоже не сработают.</p>
+      </div>
+      <div class="card c12 reveal">
+        <h3>Как подписать</h3>
+        <p>Три способа, все прописаны в п. 13.4: <b>на бумаге в двух экземплярах</b>; <b>квалифицированной электронной подписью</b>; <b>обменом сканами</b> подписанных страниц с почты или мессенджера из раздела 14 и обменом оригиналами в течение 30 дней. Каждую страницу внизу удобно парафировать: там есть место для подписей обеих сторон. Приложения 1 и 2 подписываются позже: первое — при выдаче доступов, второе — при окончании работы.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="doc-wrap" id="doc">
+  <div class="wrap">
+    <article class="paper doc reveal" aria-label="Текст соглашения">
+
+      <div class="doc-title">
+        <div class="t1">СОГЛАШЕНИЕ</div>
+        <div class="t2">о конфиденциальности и неразглашении информации</div>
+        <div class="t3">с личным ассистентом</div>
+      </div>
+
+      <div class="place-date hf">
+        <span>г. <span class="f" contenteditable="true" role="textbox" aria-label="Город" data-ph="город" style="--w:12em"></span></span>
+        <span><span class="f" contenteditable="true" role="textbox" aria-label="Дата подписания" data-ph="дата подписания" style="--w:12em"></span></span>
+      </div>
+
+      <div class="parties hf">
+        <p><span class="f" contenteditable="true" role="textbox" aria-label="ФИО Заказчика" data-ph="фамилия, имя, отчество Заказчика полностью" style="--w:26em"></span>, именуемый(ая) в дальнейшем <b>«Заказчик»</b>, действующий(ая) <span class="f" contenteditable="true" role="textbox" aria-label="Лично или через представителя" data-ph="лично / через представителя: ФИО, доверенность № и дата" style="--w:26em"></span>, с одной стороны, и</p>
+        <p><span class="f" contenteditable="true" role="textbox" aria-label="ФИО Ассистента" data-ph="фамилия, имя, отчество Ассистента полностью" style="--w:26em"></span>, именуемый(ая) в дальнейшем <b>«Ассистент»</b>, с другой стороны, вместе именуемые «Стороны», заключили настоящее соглашение (далее — Соглашение) о нижеследующем.</p>
+      </div>
+
+      <!-- 1 -->
+      <div class="doc-part" id="s1">
+        <div class="sh"><span class="sq">1</span><h2>Предмет Соглашения</h2></div>
+        <div class="cl hf"><span class="n">1.1.</span><div>Ассистент оказывает Заказчику услуги личного ассистента: ведёт календарь, переписку и звонки, организует поездки, встречи и быт, выполняет платежи и покупки, работает с документами и выполняет иные поручения Заказчика. Основание — <span class="f" contenteditable="true" role="textbox" aria-label="Основной договор" data-ph="трудовой договор / договор возмездного оказания услуг, № и дата" style="--w:24em"></span> (далее — Основной договор).</div></div>
+        <div class="cl"><span class="n">1.2.</span><div>В связи с этим Ассистенту становятся известны сведения о частной и семейной жизни, здоровье, финансах, имуществе, документах, безопасности и делах Заказчика и Связанных лиц. Соглашение определяет, какие сведения конфиденциальны, как с ними обращаться, что делать после окончания работы и какая ответственность наступает за нарушение.</div></div>
+        <div class="cl"><span class="n">1.3.</span><div>Соглашение заключено в соответствии со статьёй 421 и пунктом 2 статьи 152.2 Гражданского кодекса РФ, Федеральным законом от 27.07.2006 № 149-ФЗ «Об информации, информационных технологиях и о защите информации» и Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных». К сведениям, составляющим коммерческую тайну организаций Заказчика, дополнительно применяется режим, установленный этими организациями по Федеральному закону от 29.07.2004 № 98-ФЗ «О коммерческой тайне».</div></div>
+        <div class="cl"><span class="n">1.4.</span><div>Соглашение действует независимо от вида и формы Основного договора и распространяется также на сведения, полученные Ассистентом до его подписания: на собеседовании, при переговорах, во время стажировки или испытательного срока.</div></div>
+      </div>
+
+      <!-- 2 -->
+      <div class="doc-part" id="s2">
+        <div class="sh"><span class="sq">2</span><h2>Термины</h2></div>
+        <div class="cl"><span class="n">2.1.</span><div><span class="term">Конфиденциальная информация</span> — сведения, перечисленные в разделе 3, ставшие известными Ассистенту в связи с Основным договором, переговорами о нём или нахождением рядом с Заказчиком и Связанными лицами, в любой форме (устной, письменной, электронной, в виде фото-, видео- и аудиозаписей), независимо от наличия пометки «конфиденциально».</div></div>
+        <div class="cl"><span class="n">2.2.</span><div><span class="term">Связанные лица</span> — супруг(а), дети, родители и другие родственники Заказчика, лица, проживающие с ним, его гости, домашний и офисный персонал, представители и советники, а также организации, в которых Заказчик является учредителем, участником, руководителем или бенефициаром, — в части сведений, ставших известными Ассистенту в связи с Основным договором.</div></div>
+        <div class="cl"><span class="n">2.3.</span><div><span class="term">Уполномоченные лица</span> — лица, которым Заказчик в письменной форме разрешил получать Конфиденциальную информацию, в пределах этого разрешения.</div></div>
+        <div class="cl"><span class="n">2.4.</span><div><span class="term">Третьи лица</span> — все лица, кроме Заказчика и Уполномоченных лиц, в том числе родственники и знакомые Ассистента, журналисты, блогеры, другие ассистенты и работодатели.</div></div>
+        <div class="cl"><span class="n">2.5.</span><div><span class="term">Разглашение</span> — действие или бездействие, в результате которого Конфиденциальная информация в любой форме становится известной Третьим лицам без письменного согласия Заказчика, в том числе публикация в интернете, социальных сетях, мессенджерах, СМИ, книгах, интервью и подкастах, а также загрузка в сервисы, не согласованные с Заказчиком (п. 6.5).</div></div>
+        <div class="cl"><span class="n">2.6.</span><div><span class="term">Доступы</span> — логины, пароли, коды подтверждения, ключи и устройства двухфакторной аутентификации, PIN-коды, банковские карты и их реквизиты, ключи и карты доступа к помещениям и автомобилям, коды сигнализации и сейфов, доверенности.</div></div>
+        <div class="cl"><span class="n">2.7.</span><div><span class="term">Носители</span> — документы, устройства, накопители, аккаунты, файлы, фото и записи, ключи и карты, на которых хранится Конфиденциальная информация или с помощью которых предоставляется доступ к ней.</div></div>
+        <div class="cl"><span class="n">2.8.</span><div><span class="term">Письменная форма</span> — документ на бумаге, подписанный Стороной, либо сообщение с адреса электронной почты или из аккаунта мессенджера Стороны, указанных в разделе 14 (п. 13.5).</div></div>
+      </div>
+
+      <!-- 3 -->
+      <div class="doc-part" id="s3">
+        <div class="sh"><span class="sq">3</span><h2>Что относится к Конфиденциальной информации</h2></div>
+        <p class="lead-in">Конфиденциальной информацией являются следующие сведения о Заказчике и Связанных лицах.</p>
+        <div class="cl"><span class="n">3.1.</span><div><b>Частная и семейная жизнь:</b> отношения, круг общения, гости, привычки, распорядок дня, место жительства и пребывания, маршруты, планы поездок, геолокация.</div></div>
+        <div class="cl"><span class="n">3.2.</span><div><b>Здоровье:</b> диагнозы, анализы, назначения и лекарства, посещения врачей и клиник, медицинские документы, данные носимых устройств и приложений о здоровье.</div></div>
+        <div class="cl"><span class="n">3.3.</span><div><b>Финансы и имущество:</b> доходы и расходы, счета и карты, остатки, инвестиции и цифровые активы, недвижимость, автомобили, ценности, налоговые сведения, суммы покупок, условия сделок.</div></div>
+        <div class="cl"><span class="n">3.4.</span><div><b>Документы и персональные данные:</b> паспортные данные, ИНН, СНИЛС, визы и виды на жительство, свидетельства, доверенности, адреса, телефоны, электронная почта, фотографии и биометрические данные.</div></div>
+        <div class="cl"><span class="n">3.5.</span><div><b>Безопасность:</b> адреса, планировка и устройство жилья и офиса, охрана и сигнализация, коды, ключи, время отсутствия дома, маршруты и расписание детей.</div></div>
+        <div class="cl"><span class="n">3.6.</span><div><b>Доступы и содержимое аккаунтов:</b> почта, мессенджеры, календари, облачные хранилища, банковские и инвестиционные приложения, личные кабинеты.</div></div>
+        <div class="cl"><span class="n">3.7.</span><div><b>Переписка и разговоры:</b> содержание звонков, сообщений, писем и встреч, которые Ассистент вёл, видел или слышал.</div></div>
+        <div class="cl"><span class="n">3.8.</span><div><b>Деловые сведения:</b> переговоры, сделки, партнёры и их контакты, проекты и планы, финансовые показатели организаций Заказчика, а также их коммерческая тайна.</div></div>
+        <div class="cl"><span class="n">3.9.</span><div><b>Изображения и записи:</b> фото-, видео- и аудиоматериалы с Заказчиком и Связанными лицами, их жильём, офисом, транспортом и документами.</div></div>
+        <div class="cl"><span class="n">3.10.</span><div><b>Сам факт работы Ассистента на Заказчика</b>, условия Основного договора и размер вознаграждения — с учётом пп. 4.2 и 4.3.</div></div>
+      </div>
+
+      <!-- 4 -->
+      <div class="doc-part" id="s4">
+        <div class="sh"><span class="sq">4</span><h2>Исключения</h2></div>
+        <div class="cl"><span class="n">4.1.</span><div>Не являются Конфиденциальной информацией сведения, которые:
+          <ul class="abc">
+            <li><i>а)</i><span>были общедоступны на момент получения или стали общедоступными позже не по вине Ассистента и не в результате нарушения закона или обязательства о конфиденциальности;</span></li>
+            <li><i>б)</i><span>были законно известны Ассистенту до начала отношений с Заказчиком, что подтверждается документами;</span></li>
+            <li><i>в)</i><span>получены Ассистентом законно от третьего лица, не связанного обязательством о конфиденциальности перед Заказчиком, и не в связи с работой на Заказчика.</span></li>
+          </ul></div></div>
+        <div class="cl"><span class="n">4.2.</span><div>Не является Разглашением раскрытие сведений:
+          <ul class="abc">
+            <li><i>а)</i><span>с предварительного согласия Заказчика в письменной форме — в пределах этого согласия, а также по прямому поручению Заказчика;</span></li>
+            <li><i>б)</i><span>по требованию закона — в порядке раздела 8;</span></li>
+            <li><i>в)</i><span>медицинским работникам и экстренным службам, когда это необходимо для сохранения жизни и здоровья Заказчика или Связанных лиц, — в необходимом объёме, с уведомлением Заказчика при первой возможности;</span></li>
+            <li><i>г)</i><span>в правоохранительные органы, суд и другие государственные органы при сообщении о преступлении или правонарушении, а также для защиты своих прав в споре с Заказчиком — в необходимом объёме;</span></li>
+            <li><i>д)</i><span>своему адвокату, юристу или налоговому консультанту, обязанным хранить профессиональную тайну, — для консультации по Соглашению или Основному договору;</span></li>
+            <li><i>е)</i><span>лицам, без участия которых нельзя выполнить конкретное поручение Заказчика (перевозчик, гостиница, клиника, банк, курьер, продавец), — только в минимальном объёме, необходимом для этого поручения.</span></li>
+          </ul></div></div>
+        <div class="cl"><span class="n">4.3.</span><div>Ассистент вправе указывать в резюме и на собеседованиях должность «личный ассистент частного лица», период работы и общий перечень своих задач — без имени Заказчика, Связанных лиц и сведений, по которым их можно узнать.</div></div>
+        <div class="cl"><span class="n">4.4.</span><div>Сведения о Заказчике и Связанных лицах, появившиеся в открытом доступе, Ассистент не подтверждает, не опровергает и не комментирует без согласия Заказчика в письменной форме.</div></div>
+        <div class="cl"><span class="n">4.5.</span><div>Обстоятельства, перечисленные в пп. 4.1 и 4.2, доказывает Ассистент.</div></div>
+      </div>
+
+      <!-- 5 -->
+      <div class="doc-part" id="s5">
+        <div class="sh"><span class="sq">5</span><h2>Обязанности Ассистента</h2></div>
+        <div class="cl"><span class="n">5.1.</span><div>Хранить Конфиденциальную информацию в тайне, не разглашать её и использовать только для выполнения поручений Заказчика.</div></div>
+        <div class="cl"><span class="n">5.2.</span><div>Не использовать Конфиденциальную информацию в своих интересах или в интересах третьих лиц: для сделок с ценными бумагами и цифровыми активами, для поиска клиентов и работы, для получения денег, подарков или иной выгоды, для давления на Заказчика или Связанных лиц.</div></div>
+        <div class="cl"><span class="n">5.3.</span><div>Не обсуждать дела Заказчика с Третьими лицами, в том числе с членами своей семьи, друзьями, персоналом других домов и офисов, не вести рабочие разговоры в общественных местах, транспорте и по громкой связи. Внутри команды Заказчика передавать сведения только тем, кому они нужны для работы.</div></div>
+        <div class="cl"><span class="n">5.4.</span><div>Не сообщать сведения о Заказчике тем, кто звонит или пишет от имени родственников, банка, службы безопасности, СМИ или партнёров, пока запрос не проверен у Заказчика по известному Ассистенту каналу связи. Официальные запросы государственных органов исполняются по разделу 8.</div></div>
+        <div class="cl"><span class="n">5.5.</span><div>Не принимать от Третьих лиц деньги, подарки и услуги за сведения о Заказчике или за доступ к нему; сообщать Заказчику о таких предложениях.</div></div>
+        <div class="cl"><span class="n">5.6.</span><div>Обрабатывать персональные данные Заказчика и Связанных лиц только по поручению Заказчика и в объёме, необходимом для этого поручения; не раскрывать их Третьим лицам и не распространять, кроме случаев, указанных в п. 4.2.</div></div>
+        <div class="cl"><span class="n">5.7.</span><div>Хранить документы и Носители так, чтобы к ним не имели доступа посторонние: не оставлять без присмотра, не выносить без необходимости, не делать лишних копий; черновики с Конфиденциальной информацией уничтожать так, чтобы их нельзя было восстановить.</div></div>
+        <div class="cl"><span class="n">5.8.</span><div>Сообщать Заказчику:
+          <ul class="abc">
+            <li><i>а)</i><span>немедленно — об утрате или краже телефона, ноутбука, ключей, карт, документов и других Носителей;</span></li>
+            <li><i>б)</i><span>не позднее 24 часов с момента, когда стало известно, — о подозрении на взлом аккаунтов, о сообщениях, отправленных не тому адресату, о попытках Третьих лиц получить сведения о Заказчике и о любом другом риске Разглашения, в том числе допущенном самим Ассистентом.</span></li>
+          </ul>
+          <p>После сообщения Ассистент выполняет указания Заказчика по устранению последствий: меняет пароли, завершает сеансы, блокирует карты.</p></div></div>
+        <div class="cl"><span class="n">5.9.</span><div>Отвечать за действия лиц, которым Ассистент передал Конфиденциальную информацию в нарушение Соглашения, как за свои собственные.</div></div>
+      </div>
+
+      <!-- 6 -->
+      <div class="doc-part" id="s6">
+        <div class="sh"><span class="sq">6</span><h2>Устройства, аккаунты и Доступы</h2></div>
+        <div class="cl"><span class="n">6.1.</span><div>Работать с Конфиденциальной информацией только на устройствах и в аккаунтах, согласованных с Заказчиком. На устройствах должны быть включены блокировка экрана с PIN-кодом или биометрией, обновления системы и шифрование, если устройство его поддерживает.</div></div>
+        <div class="cl"><span class="n">6.2.</span><div>Включать двухфакторную аутентификацию в рабочих аккаунтах, если сервис её поддерживает и Заказчик не распорядился иначе.</div></div>
+        <div class="cl"><span class="n">6.3.</span><div>Хранить Доступы только в менеджере паролей, согласованном с Заказчиком. Не записывать их на бумаге и в заметках, не сохранять в браузере на личных устройствах, не пересылать открытым текстом в мессенджерах и почте.</div></div>
+        <div class="cl"><span class="n">6.4.</span><div>Использовать Доступы только для поручений Заказчика; никому их не передавать, в том числе другим сотрудникам Заказчика без его указания; не менять пароли и настройки безопасности без поручения, кроме срочной защиты от взлома с немедленным сообщением Заказчику.</div></div>
+        <div class="cl"><span class="n">6.5.</span><div>Не загружать Конфиденциальную информацию в сервисы, не согласованные с Заказчиком в письменной форме: чат-боты и другие сервисы искусственного интеллекта, онлайн-переводчики, сервисы расшифровки речи и распознавания документов, сторонние боты, публичные облака и файлообменники, а также в личные аккаунты Ассистента.</div></div>
+        <div class="cl"><span class="n">6.6.</span><div>Не входить в рабочие аккаунты и не открывать Конфиденциальную информацию с чужих и общедоступных компьютеров.</div></div>
+        <div class="cl"><span class="n">6.7.</span><div>Пользоваться платёжными средствами Заказчика только по его поручению и в пределах установленного им лимита; не сохранять данные карт в сервисах и на устройствах без поручения.</div></div>
+        <div class="cl"><span class="n">6.8.</span><div>Выданные Ассистенту Доступы и Носители учитываются в Приложении 1. Пароли, PIN-коды и коды в Приложение 1 не вносятся.</div></div>
+      </div>
+
+      <!-- 7 -->
+      <div class="doc-part" id="s7">
+        <div class="sh"><span class="sq">7</span><h2>Публичность, соцсети, фото и записи</h2></div>
+        <div class="cl"><span class="n">7.1.</span><div>Ассистент не упоминает Заказчика и Связанных лиц в социальных сетях, блогах, каналах, СМИ, книгах, интервью, подкастах, на выступлениях и в любых других публичных материалах — ни под своим именем, ни анонимно, ни через других людей, ни в художественной форме, если по таким материалам их можно узнать.</div></div>
+        <div class="cl"><span class="n">7.2.</span><div>Ассистент не публикует фото, видео и геометки из жилья, офиса, транспорта, поездок и мероприятий Заказчика и не сообщает публично, где находится Заказчик.</div></div>
+        <div class="cl"><span class="n">7.3.</span><div>Ассистент не ведёт фото-, видео- и аудиозапись Заказчика, Связанных лиц, их жилья, документов, экранов и разговоров, кроме случаев, когда это поручил Заказчик. Записи, сделанные по поручению, хранятся по правилам раздела 6. Это условие не ограничивает право Ассистента фиксировать противоправные действия в отношении себя для обращения в правоохранительные органы или суд.</div></div>
+        <div class="cl"><span class="n">7.4.</span><div>Ассистент не даёт комментариев СМИ, блогерам и исследователям о Заказчике и Связанных лицах и передаёт такие запросы Заказчику.</div></div>
+      </div>
+
+      <!-- 8 -->
+      <div class="doc-part" id="s8">
+        <div class="sh"><span class="sq">8</span><h2>Раскрытие по требованию закона</h2></div>
+        <div class="cl"><span class="n">8.1.</span><div>Если суд, следователь, дознаватель, налоговый или иной государственный орган в установленном законом порядке требует предоставить Конфиденциальную информацию, Ассистент предоставляет её только в объёме, указанном в требовании.</div></div>
+        <div class="cl"><span class="n">8.2.</span><div>Если закон этого не запрещает, Ассистент сообщает Заказчику о требовании до предоставления сведений, а если это невозможно — сразу после, чтобы Заказчик мог обжаловать требование в установленном законом порядке. Если Ассистент дал подписку о неразглашении данных предварительного расследования (ст. 161 УПК РФ) или уведомление запрещено иным законом, Ассистент Заказчика не уведомляет.</div></div>
+        <div class="cl"><span class="n">8.3.</span><div>На устные запросы о Заказчике по телефону, в мессенджере или при личной встрече, не оформленные в установленном законом порядке, Ассистент сведений не сообщает и предлагает направить официальный запрос. Это условие не освобождает Ассистента от обязанностей, установленных законом, в том числе от обязанности свидетеля давать показания.</div></div>
+      </div>
+
+      <!-- 9 -->
+      <div class="doc-part" id="s9">
+        <div class="sh"><span class="sq">9</span><h2>Возврат Носителей и удаление информации</h2></div>
+        <div class="cl"><span class="n">9.1.</span><div>При прекращении Основного договора, а также в любой момент по требованию Заказчика, Ассистент в течение 3 (трёх) рабочих дней:
+          <ul class="abc">
+            <li><i>а)</i><span>возвращает Носители, выданные по Приложению 1, а также документы, ключи, карты, устройства и вещи Заказчика;</span></li>
+            <li><i>б)</i><span>передаёт Заказчику рабочие файлы и переписку, необходимые для продолжения дел;</span></li>
+            <li><i>в)</i><span>удаляет Конфиденциальную информацию со своих устройств, из личных аккаунтов, облаков, мессенджеров и резервных копий;</span></li>
+            <li><i>г)</i><span>выходит из всех аккаунтов Заказчика, завершает активные сеансы, отвязывает свои номера телефонов и устройства двухфакторной аутентификации и передаёт Заказчику Доступы, которые сам создавал или менял;</span></li>
+            <li><i>д)</i><span>подписывает акт по форме Приложения 2.</span></li>
+          </ul></div></div>
+        <div class="cl"><span class="n">9.2.</span><div>Ассистент вправе сохранить только сведения, хранение которых обязательно по закону (например, чеки и документы для налоговой отчётности), и только в необходимом объёме. На них продолжает действовать Соглашение.</div></div>
+        <div class="cl"><span class="n">9.3.</span><div>Заказчик вправе в любой момент сменить пароли, заблокировать карты и закрыть Доступы. Ассистент этому не препятствует.</div></div>
+      </div>
+
+      <!-- 10 -->
+      <div class="doc-part" id="s10">
+        <div class="sh"><span class="sq">10</span><h2>Срок действия</h2></div>
+        <div class="cl"><span class="n">10.1.</span><div>Соглашение вступает в силу с момента подписания и распространяется на сведения, полученные до этого момента (п. 1.4).</div></div>
+        <div class="cl"><span class="n">10.2.</span><div>Обязанности Ассистента действуют в течение всего срока Основного договора, а после его прекращения:
+          <ul class="abc">
+            <li><i>а)</i><span>бессрочно — в отношении сведений из пп. 3.1–3.7 и 3.9 (частная и семейная жизнь, здоровье, финансы и имущество, документы и персональные данные, безопасность, Доступы, переписка, изображения и записи);</span></li>
+            <li><i>б)</i><span>в течение 5 (пяти) лет — в отношении сведений из пп. 3.8 и 3.10.</span></li>
+          </ul></div></div>
+        <div class="cl"><span class="n">10.3.</span><div>Прекращение, расторжение или недействительность Основного договора не прекращает действия Соглашения.</div></div>
+      </div>
+
+      <!-- 11 -->
+      <div class="doc-part" id="s11">
+        <div class="sh"><span class="sq">11</span><h2>Ответственность</h2></div>
+        <div class="cl hf"><span class="n">11.1.</span><div>За каждый факт Разглашения Ассистент уплачивает Заказчику неустойку (штраф) в размере <span class="f" contenteditable="true" role="textbox" aria-label="Неустойка за разглашение" data-ph="сумма цифрами и прописью" style="--w:15em"></span> рублей.</div></div>
+        <div class="cl hf"><span class="n">11.2.</span><div>За Разглашение в публичной форме (пп. 7.1, 7.2, в том числе передачу сведений журналистам и блогерам) Ассистент уплачивает неустойку (штраф) в размере <span class="f" contenteditable="true" role="textbox" aria-label="Неустойка за публичное разглашение" data-ph="сумма цифрами и прописью" style="--w:15em"></span> рублей за каждую публикацию или передачу.</div></div>
+        <div class="cl hf"><span class="n">11.3.</span><div>За нарушение правил обращения с информацией, не повлёкшее Разглашения (п. 5.8, раздел 6, п. 7.3), — неустойка (штраф) <span class="f" contenteditable="true" role="textbox" aria-label="Неустойка за нарушение правил" data-ph="сумма" style="--w:9em"></span> рублей за каждый факт; за нарушение срока, установленного п. 9.1, — <span class="f" contenteditable="true" role="textbox" aria-label="Неустойка за просрочку возврата" data-ph="сумма" style="--w:9em"></span> рублей за каждый день просрочки.</div></div>
+        <div class="cl"><span class="n">11.4.</span><div>Убытки, причинённые нарушением Соглашения, Ассистент возмещает в полной сумме сверх неустойки (ст. 15, п. 1 ст. 394 ГК РФ). Уплата неустойки и возмещение убытков не освобождают Ассистента от исполнения обязательств по Соглашению.</div></div>
+        <div class="cl"><span class="n">11.5.</span><div>По требованию Заказчика Ассистент в течение 24 часов удаляет материалы с Конфиденциальной информацией, которые он опубликовал или разместил, в том числе в интернете, и принимает меры к их удалению у лиц, которым он их передал. Это не ограничивает другие способы защиты прав Заказчика и Связанных лиц: требования пресечь или запретить распространение сведений, удалить их, изъять и уничтожить носители, компенсировать моральный вред (ст. 12, 150, 151, 152.2 ГК РФ).</div></div>
+        <div class="cl"><span class="n">11.6.</span><div>Если Ассистент работает по трудовому договору:
+          <ul class="abc">
+            <li><i>а)</i><span>Соглашение является дополнительным условием трудового договора о неразглашении охраняемой законом тайны (ч. 4 ст. 57 Трудового кодекса РФ), а пп. 11.1–11.4 в период трудовых отношений к Ассистенту не применяются;</span></li>
+            <li><i>б)</i><span>Ассистент несёт дисциплинарную ответственность, вплоть до увольнения по подпункту «в» пункта 6 части первой статьи 81 Трудового кодекса РФ, и материальную ответственность за прямой действительный ущерб (ст. 238 Трудового кодекса РФ), в том числе в полном размере в случаях, предусмотренных пунктом 7 части первой статьи 243 Трудового кодекса РФ;</span></li>
+            <li><i>в)</i><span>если работодатель — физическое лицо, Разглашение является также основанием прекращения трудового договора, предусмотренным трудовым договором (ч. 1 ст. 307 Трудового кодекса РФ);</span></li>
+            <li><i>г)</i><span>после прекращения трудовых отношений Ассистент отвечает за Разглашение по гражданскому законодательству: возмещает причинённый вред и компенсирует моральный вред (ст. 151, 1064 ГК РФ), а за разглашение коммерческой тайны организаций Заказчика — убытки (ч. 4 ст. 11 Федерального закона № 98-ФЗ).</span></li>
+          </ul></div></div>
+        <div class="cl"><span class="n">11.7.</span><div>Стороны осведомлены, что законом установлена уголовная и административная ответственность за незаконные собирание и распространение сведений о частной жизни лица, нарушение тайны переписки и телефонных переговоров, незаконное получение и разглашение коммерческой тайны, незаконные использование и передачу компьютерной информации, содержащей персональные данные, полученной незаконным путём, а также разглашение информации, доступ к которой ограничен федеральным законом, лицом, получившим к ней доступ в связи с исполнением служебных или профессиональных обязанностей (ст. 137, 138, 183, 272.1 Уголовного кодекса РФ, ст. 13.14 Кодекса РФ об административных правонарушениях).</div></div>
+      </div>
+
+      <!-- 12 -->
+      <div class="doc-part" id="s12">
+        <div class="sh"><span class="sq">12</span><h2>Права Ассистента и обязательства Заказчика</h2></div>
+        <div class="cl"><span class="n">12.1.</span><div>Соглашение не ограничивает право Ассистента обращаться в правоохранительные органы, суд, трудовую инспекцию и другие государственные органы, давать показания, защищать свои трудовые и гражданские права, а также указывать опыт работы в соответствии с п. 4.3.</div></div>
+        <div class="cl"><span class="n">12.2.</span><div>Соглашение не запрещает Ассистенту работать у других лиц после окончания отношений с Заказчиком.</div></div>
+        <div class="cl"><span class="n">12.3.</span><div>Заказчик определяет объём доступа Ассистента, выдаёт и отзывает Доступы, даёт согласия на раскрытие сведений и сообщает Ассистенту, какие устройства и сервисы согласованы (пп. 6.1, 6.5).</div></div>
+        <div class="cl"><span class="n">12.4.</span><div>Заказчик обрабатывает персональные данные Ассистента только для целей Основного договора и не раскрывает их третьим лицам без согласия Ассистента, кроме случаев, установленных законом.</div></div>
+      </div>
+
+      <!-- 13 -->
+      <div class="doc-part" id="s13">
+        <div class="sh"><span class="sq">13</span><h2>Споры, подписание и уведомления</h2></div>
+        <div class="cl"><span class="n">13.1.</span><div>К Соглашению применяется право Российской Федерации.</div></div>
+        <div class="cl"><span class="n">13.2.</span><div>До обращения в суд Сторона направляет другой Стороне претензию; срок ответа на неё — 10 (десять) календарных дней, если иное не установлено законом. Претензия не требуется для требований о прекращении распространения сведений и для принятия обеспечительных мер.</div></div>
+        <div class="cl hf"><span class="n">13.3.</span><div>Споры рассматриваются в <span class="f" contenteditable="true" role="textbox" aria-label="Суд" data-ph="полное наименование суда" style="--w:22em"></span>. Если суд не указан, а также если закон устанавливает иную подсудность, споры рассматриваются по правилам Гражданского процессуального кодекса РФ.</div></div>
+        <div class="cl"><span class="n">13.4.</span><div>Соглашение подписывается одним из способов:
+          <ul class="abc">
+            <li><i>а)</i><span>собственноручно в двух экземплярах, по одному для каждой Стороны;</span></li>
+            <li><i>б)</i><span>квалифицированными электронными подписями Сторон;</span></li>
+            <li><i>в)</i><span>обменом сканами или фотографиями подписанных страниц с контактов, указанных в разделе 14, с последующим обменом оригиналами в течение 30 (тридцати) дней.</span></li>
+          </ul></div></div>
+        <div class="cl"><span class="n">13.5.</span><div>Уведомления, согласия и поручения направляются по контактам из раздела 14. Сообщение считается направленным и подписанным Стороной, если оно отправлено с её адреса электронной почты или из её аккаунта мессенджера, указанных в разделе 14; Стороны признают такие сообщения совершёнными в письменной форме и подписанными простой электронной подписью — аналогом собственноручной подписи отправителя (п. 2 ст. 160, п. 2 ст. 434 ГК РФ, ч. 2 ст. 6 Федерального закона от 06.04.2011 № 63-ФЗ «Об электронной подписи»). Каждая Сторона хранит в тайне пароли и коды доступа к этим почте и аккаунтам, не допускает их использования другими лицами и сообщает о смене контактов в течение 3 (трёх) дней; до такого сообщения сообщения на прежние контакты считаются доставленными.</div></div>
+        <div class="cl"><span class="n">13.6.</span><div>Недействительность отдельного условия Соглашения не влечёт недействительности остальных его условий (ст. 180 ГК РФ).</div></div>
+        <div class="cl"><span class="n">13.7.</span><div>Изменения и дополнения к Соглашению действительны, если они составлены в письменной форме и подписаны обеими Сторонами.</div></div>
+        <div class="cl"><span class="n">13.8.</span><div>Ассистент подтверждает, что прочитал Соглашение, понимает его условия, имел возможность проконсультироваться с юристом до подписания и получил свой экземпляр.</div></div>
+        <div class="cl"><span class="n">13.9.</span><div>Приложения 1 и 2 являются неотъемлемой частью Соглашения. Приложение 3 — справочная памятка, условия Соглашения она не изменяет.</div></div>
+      </div>
+
+      <!-- 14 -->
+      <div class="doc-part" id="s14">
+        <div class="sh"><span class="sq">14</span><h2>Реквизиты и подписи Сторон</h2></div>
+        <div class="req">
+          <div class="req-col">
+            <h3>Заказчик</h3>
+            <div class="rr"><span>ФИО</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Заказчик: ФИО"></span></div>
+            <div class="rr"><span>Дата рождения</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Заказчик: дата рождения"></span></div>
+            <div class="rr"><span>Паспорт: серия, номер</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Заказчик: паспорт"></span></div>
+            <div class="rr"><span>Кем и когда выдан, код подразделения</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Заказчик: кем выдан"></span></div>
+            <div class="rr"><span>Адрес регистрации</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Заказчик: адрес"></span></div>
+            <div class="rr"><span>Телефон</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Заказчик: телефон"></span></div>
+            <div class="rr"><span>Электронная почта</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Заказчик: почта"></span></div>
+            <div class="rr"><span>Мессенджер для уведомлений</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Заказчик: мессенджер"></span></div>
+            <div class="sign hf">
+              <span class="f" contenteditable="false" data-ph="подпись"></span>
+              <span class="f" contenteditable="true" role="textbox" aria-label="Заказчик: расшифровка подписи" data-ph="фамилия, инициалы"></span>
+            </div>
+            <p class="rep hf">Представитель (если подписывает по доверенности): <span class="f" contenteditable="true" role="textbox" aria-label="Представитель Заказчика" data-ph="ФИО, доверенность № и дата" style="--w:100%;min-width:0;width:100%"></span></p>
+          </div>
+          <div class="req-col">
+            <h3>Ассистент</h3>
+            <div class="rr"><span>ФИО</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Ассистент: ФИО"></span></div>
+            <div class="rr"><span>Дата рождения</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Ассистент: дата рождения"></span></div>
+            <div class="rr"><span>Паспорт: серия, номер</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Ассистент: паспорт"></span></div>
+            <div class="rr"><span>Кем и когда выдан, код подразделения</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Ассистент: кем выдан"></span></div>
+            <div class="rr"><span>Адрес регистрации</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Ассистент: адрес"></span></div>
+            <div class="rr"><span>ИНН</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Ассистент: ИНН"></span></div>
+            <div class="rr"><span>Статус</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Ассистент: статус" data-ph=""></span></div>
+            <div class="rr"><span>Телефон</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Ассистент: телефон"></span></div>
+            <div class="rr"><span>Электронная почта</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Ассистент: почта"></span></div>
+            <div class="rr"><span>Мессенджер для уведомлений</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Ассистент: мессенджер"></span></div>
+            <div class="sign hf">
+              <span class="f" contenteditable="false" data-ph="подпись"></span>
+              <span class="f" contenteditable="true" role="textbox" aria-label="Ассистент: расшифровка подписи" data-ph="фамилия, инициалы"></span>
+            </div>
+            <p class="rep">Статус: физическое лицо, плательщик налога на профессиональный доход или индивидуальный предприниматель (с ОГРНИП).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Приложение 1 -->
+      <div class="annex doc-part" id="a1">
+        <div class="annex-label">Приложение 1<br>к Соглашению о конфиденциальности и неразглашении информации</div>
+        <div class="annex-title"><div class="t1">Учёт выданных Доступов и Носителей</div><div class="t2">Пароли, PIN-коды и коды подтверждения сюда не вписываются</div></div>
+        <div class="tbl-scroll">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th class="no">№</th>
+              <th style="width:22%">Что выдано: аккаунт, устройство, ключ, карта, документ, доверенность</th>
+              <th style="width:20%">Идентификатор: логин, серийный номер, последние 4 цифры карты</th>
+              <th style="width:11%">Дата выдачи</th>
+              <th style="width:12%">Подпись Ассистента</th>
+              <th style="width:12%">Дата возврата или отзыва</th>
+              <th style="width:12%">Подпись Заказчика</th>
+            </tr>
+          </thead>
+          <tbody id="a1-rows"></tbody>
+        </table>
+        </div>
+      </div>
+
+      <!-- Приложение 2 -->
+      <div class="annex doc-part" id="a2">
+        <div class="annex-label">Приложение 2<br>к Соглашению о конфиденциальности и неразглашении информации</div>
+        <div class="annex-title"><div class="t1">Акт возврата Носителей и удаления информации</div><div class="t2">Подписывается при прекращении Основного договора или по требованию Заказчика (п. 9.1)</div></div>
+        <div class="place-date hf">
+          <span>г. <span class="f" contenteditable="true" role="textbox" aria-label="Акт: город" data-ph="город" style="--w:12em"></span></span>
+          <span><span class="f" contenteditable="true" role="textbox" aria-label="Акт: дата" data-ph="дата" style="--w:12em"></span></span>
+        </div>
+        <p class="hf">Ассистент <span class="f" contenteditable="true" role="textbox" aria-label="Акт: ФИО Ассистента" data-ph="ФИО Ассистента" style="--w:20em"></span> передал, а Заказчик <span class="f" contenteditable="true" role="textbox" aria-label="Акт: ФИО Заказчика" data-ph="ФИО Заказчика" style="--w:20em"></span> принял:</p>
+        <ul class="chk hf">
+          <li><span class="box"></span><span>Носители по Приложению 1, строки № <span class="f" contenteditable="true" role="textbox" aria-label="Строки приложения 1" data-ph="номера строк" style="--w:14em"></span></span></li>
+          <li><span class="box"></span><span>документы: <span class="f" contenteditable="true" role="textbox" aria-label="Документы" data-ph="перечень" style="--w:30em"></span></span></li>
+          <li><span class="box"></span><span>ключи, карты доступа, банковские карты: <span class="f" contenteditable="true" role="textbox" aria-label="Ключи и карты" data-ph="перечень" style="--w:22em"></span></span></li>
+          <li><span class="box"></span><span>устройства: <span class="f" contenteditable="true" role="textbox" aria-label="Устройства" data-ph="перечень" style="--w:30em"></span></span></li>
+        </ul>
+        <p style="margin-top:14px">Ассистент подтверждает, что:</p>
+        <ul class="chk">
+          <li><span class="box"></span><span>удалил Конфиденциальную информацию со своих устройств, из личных аккаунтов, облаков, мессенджеров и резервных копий;</span></li>
+          <li><span class="box"></span><span>вышел из аккаунтов Заказчика, завершил активные сеансы, отвязал свои номера телефонов и устройства двухфакторной аутентификации;</span></li>
+          <li><span class="box"></span><span>передал Заказчику Доступы, которые создавал или менял;</span></li>
+          <li class="hf"><span class="box"></span><span>не сохранил копий Конфиденциальной информации, кроме сведений, хранение которых обязательно по закону: <span class="f" contenteditable="true" role="textbox" aria-label="Что сохранено по закону" data-ph="перечень или «нет»" style="--w:14em"></span></span></li>
+          <li><span class="box"></span><span>знает, что обязанности по Соглашению продолжают действовать в сроки, установленные разделом 10.</span></li>
+        </ul>
+        <p class="hf" style="margin-top:14px">Претензии Сторон друг к другу: <span class="f" contenteditable="true" role="textbox" aria-label="Претензии" data-ph="нет / перечислить" style="--w:28em"></span></p>
+        <div class="req no-break" style="margin-top:22px">
+          <div class="req-col"><h3>Заказчик</h3><div class="sign hf"><span class="f" contenteditable="false" data-ph="подпись"></span><span class="f" contenteditable="true" role="textbox" aria-label="Акт: расшифровка Заказчика" data-ph="фамилия, инициалы"></span></div></div>
+          <div class="req-col"><h3>Ассистент</h3><div class="sign hf"><span class="f" contenteditable="false" data-ph="подпись"></span><span class="f" contenteditable="true" role="textbox" aria-label="Акт: расшифровка Ассистента" data-ph="фамилия, инициалы"></span></div></div>
+        </div>
+      </div>
+
+      <!-- Приложение 3 -->
+      <div class="annex doc-part" id="a3">
+        <div class="annex-label">Приложение 3<br>к Соглашению о конфиденциальности и неразглашении информации</div>
+        <div class="annex-title"><div class="t1">Памятка ассистенту: 12 правил на каждый день</div><div class="t2">Справочная, условия Соглашения не изменяет</div></div>
+        <ol class="memo">
+          <li>Дела Заказчика ни с кем не обсуждаются, включая своих близких, друзей и персонал других семей.</li>
+          <li>Ничего не публикуется: ни фото, ни сторис, ни геометки, ни «анонимные истории из жизни».</li>
+          <li>Фото, видео и аудио Заказчика, его семьи, дома и документов — только по поручению.</li>
+          <li>Пароли — только в согласованном менеджере паролей. Не в заметках, не на бумаге, не в переписке.</li>
+          <li>Документы, переписка и фото Заказчика не загружаются в чат-боты ИИ, переводчики, распознавалки и личные облака без разрешения.</li>
+          <li>Звонок или сообщение «от банка, родственника, охраны, журналиста» — ничего не сообщать, перепроверить у Заказчика по известному номеру.</li>
+          <li>Отелю, перевозчику, клинике, курьеру — только тот минимум данных, без которого заказ не выполнить.</li>
+          <li>Потерян телефон, ключи, карта или документ — сообщить Заказчику сразу.</li>
+          <li>Сообщение ушло не тому адресату, замечен подозрительный вход, кто-то расспрашивает о Заказчике — сообщить в течение 24 часов.</li>
+          <li>Запрос госоргана — только официальный, в объёме запроса; Заказчику сообщить, если закон не запрещает.</li>
+          <li>Деньги и подарки за информацию о Заказчике — отказаться и сообщить ему.</li>
+          <li>При окончании работы — вернуть всё, удалить копии, выйти из аккаунтов, подписать акт. Тайна частной жизни действует бессрочно.</li>
+        </ol>
+      </div>
+
+    </article>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Шаблон составлен по праву Российской Федерации: ГК РФ (ст. 12, 15, 150, 151, 152.2, 160, 180, 330, 333, 394, 421, 434, 1064), ТК РФ (ст. 57, 81, 232, 238, 243, 303, 307), федеральные законы № 149-ФЗ, № 152-ФЗ, № 98-ФЗ, № 63-ФЗ, УПК РФ (ст. 161), УК РФ (ст. 137, 138, 183, 272.1), КоАП РФ (ст. 13.14).</p>
+    <p>Тексты законов: <a href="https://www.consultant.ru/document/cons_doc_LAW_5142/">ГК РФ</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/">ТК РФ</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_61798/">149-ФЗ</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/">152-ФЗ</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_48699/">98-ФЗ</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_112701/">63-ФЗ</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_195783/">Пленум ВС РФ № 7 о неустойке</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // строки приложения 1
+  var tb = document.getElementById('a1-rows');
+  if (tb) {
+    var html = '';
+    for (var i = 1; i <= 12; i++) {
+      html += '<tr><td class="no">' + i + '</td>' +
+        '<td contenteditable="true" aria-label="Строка ' + i + ': что выдано"></td>' +
+        '<td contenteditable="true" aria-label="Строка ' + i + ': идентификатор"></td>' +
+        '<td contenteditable="true" aria-label="Строка ' + i + ': дата выдачи"></td><td></td>' +
+        '<td contenteditable="true" aria-label="Строка ' + i + ': дата возврата"></td><td></td></tr>';
+    }
+    tb.innerHTML = html;
+  }
+  // вставка в поля — только простой текст
+  document.addEventListener('paste', function(e){
+    var t = e.target;
+    if (!t || !t.isContentEditable) return;
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData('text');
+    document.execCommand('insertText', false, text.replace(/\s*\n\s*/g, ' '));
+  });
+  // Enter в однострочных полях не переносит строку
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('f')) e.preventDefault();
+  });
+  // пустое поле очищаем от <br>, чтобы снова показывалась подсказка
+  document.addEventListener('input', function(e){
+    var t = e.target;
+    if (t && t.isContentEditable && t.textContent.trim() === '') t.innerHTML = '';
+  });
+  var pb = document.getElementById('print-btn');
+  if (pb) pb.addEventListener('click', function(){ window.print(); });
+  // подсветка активного пункта навигации
+  var links = [].slice.call(document.querySelectorAll('.topnav a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = 0;
+    secs.forEach(function(s, i){ if (s && s.getBoundingClientRect().top + window.scrollY <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  var t; window.addEventListener('scroll', function(){ if (t) return; t = setTimeout(function(){ t = null; onScroll(); }, 80); }, { passive: true });
+  onScroll();
+})();
+</script>
+<script type="module">
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  function show(el){ el.classList.add('shown'); el.style.opacity = 1; el.style.transform = 'none'; }
+  if (reduce || !document.documentElement.classList.contains('js-anim')) { els.forEach(show); return; }
+  function fallback(){
+    if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function(e){ io.observe(e); });
+  }
+  window.addEventListener('beforeprint', function(){ els.forEach(show); });
+  // страховка от быстрой прокрутки и переходов по якорям: всё, что выше нижнего края экрана, показываем
+  var st;
+  window.addEventListener('scroll', function(){
+    if (st) return;
+    st = setTimeout(function(){
+      st = null;
+      els.forEach(function(el){ if (!el.classList.contains('shown') && el.getBoundingClientRect().top < window.innerHeight) show(el); });
+    }, 250);
+  }, { passive: true });
+  import('https://cdn.jsdelivr.net/npm/motion@11/+esm').then(function(m){
+    window.__motionOk = true;
+    var animate = m.animate, inView = m.inView, stagger = m.stagger;
+    var target = function(arg){ return (arg && arg.target) || arg; };
+    inView('.reveal', function(arg){
+      var el = target(arg);
+      if (!el || !el.classList) return;
+      var i = [].indexOf.call(el.parentElement.children, el);
+      el.classList.add('shown');
+      animate(el, { opacity: [0, 1], y: [20, 0] }, { duration: 0.45, delay: Math.min(i, 5) * 0.04, ease: [0.22, 1, 0.36, 1] });
+    }, { margin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.btn').forEach(function(b){
+      b.addEventListener('pointerdown', function(){ animate(b, { scale: 0.97 }, { duration: 0.12 }); });
+      ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+        b.addEventListener(ev, function(){ animate(b, { scale: 1 }, { duration: 0.18 }); });
+      });
+    });
+  }).catch(fallback);
+})();
+</script>
+</body>
+</html>
