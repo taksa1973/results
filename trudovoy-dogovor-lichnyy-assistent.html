@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Трудовой договор с личным ассистентом</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="description" content="Трудовой договор с личным ассистентом, работодатель — частное лицо (глава 48 ТК РФ): трудовая функция, режим и переработки, оплата и расходы, командировки, дополнительные основания и сроки увольнения, регистрация договора, страховые взносы и отчёты работодателя без ИП. Поля заполняются на странице, PDF для подписи.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var d = document.documentElement;
+  if (/[?&]dark\b/.test(location.search)) {
+    d.classList.add('print-dark');
+    var s = document.createElement('style');
+    s.textContent = '@page{background:#000}@page{@bottom-left{color:#8E8E93}@bottom-right{color:#8E8E93}}';
+    // после основного <style>, иначе его @page{background:#fff} перекроет тёмный фон полей
+    document.addEventListener('DOMContentLoaded', function(){ document.head.appendChild(s); });
+  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && !/[?&](dark|print)\b/.test(location.search)) d.classList.add('js-anim');
+  setTimeout(function(){
+    if (window.__motionOk) return;
+    document.querySelectorAll('.reveal').forEach(function(e){ e.style.opacity = 1; e.style.transform = 'none'; });
+  }, 3000);
+})();
+</script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000000; --card:#121212; --soft:#1A1A1A; --ink:#F5F5F5; --ink-2:#C4C4C8; --ink-3:#8E8E93; --head:#FFFFFF;
+  --line:#262626; --line-2:#3A3A3A;
+  --red:#9B1C1C; --red-hover:#B42323; --red-text:#E05252; --red-soft:#241010; --red-line:#4D1B1B;
+  --sq-bg:#FFFFFF; --sq-fg:#000000;
+  --field:#5A5A5F; --field-focus:rgba(224,82,82,.12);
+  --r-lg:20px; --r-md:12px; --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+::selection{background:var(--red); color:#fff}
+h1,h2,h3,h4{color:var(--head); margin:0; line-height:1.15}
+p{margin:0}
+a{color:var(--red-text); text-decoration:none; border-bottom:1px solid rgba(224,82,82,.35); transition:color .18s, border-color .18s}
+a:hover{color:#fff; border-bottom-color:#fff}
+a:focus-visible,button:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--red-text); outline-offset:3px; border-radius:4px}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+.nw{white-space:nowrap}
+.skip{position:absolute; left:-9999px; top:8px; background:#fff; color:#000; padding:10px 14px; border-radius:10px; z-index:100; border:0}
+.skip:focus{left:16px}
+section,header,.doc-part{scroll-margin-top:72px}
+
+/* навигация */
+.topbar{position:sticky; top:0; z-index:40; background:rgba(0,0,0,.88); border-bottom:1px solid var(--line); -webkit-backdrop-filter:saturate(140%) blur(16px); backdrop-filter:saturate(140%) blur(16px)}
+.topbar .wrap{display:flex; align-items:center; gap:24px; min-height:56px}
+.brand{color:#fff; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
+.topnav{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{color:var(--ink-2); border:0; padding:10px 12px; border-radius:10px; font-size:14px; font-weight:500; white-space:nowrap; min-height:44px; display:inline-flex; align-items:center}
+.topnav a:hover{color:#fff; background:rgba(255,255,255,.08)}
+.topnav a.active{color:#fff; background:rgba(255,255,255,.12)}
+
+/* hero */
+.hero{padding:56px 0 48px; border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--red-text); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:18px; display:block}
+h1{font-size:clamp(34px,5.4vw,60px); font-weight:800; letter-spacing:-.035em; max-width:20ch}
+h1 span{color:var(--red-text)}
+.lede{font-size:clamp(17px,2vw,19px); color:var(--ink-2); max-width:68ch; margin-top:22px}
+.lede b{color:#fff; font-weight:600}
+.facts{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:40px}
+.fact{background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); padding:22px 24px; transition:box-shadow .2s, transform .2s}
+.fact:hover{box-shadow:0 0 0 1px rgba(255,255,255,.18); transform:translateY(-2px)}
+.fact b{display:block; font-size:clamp(24px,3.2vw,34px); font-weight:800; letter-spacing:-.03em; color:#fff; line-height:1.1; font-variant-numeric:tabular-nums}
+.fact span{display:block; margin-top:8px; font-size:14px; color:var(--ink-3); line-height:1.45}
+.actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:32px}
+.btn{display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:12px 20px; border-radius:12px; font:600 15px/1.2 'Inter',sans-serif; cursor:pointer; border:1px solid var(--line-2); background:transparent; color:#fff; transition:background .18s, color .18s, border-color .18s}
+.btn svg{width:18px; height:18px; flex:0 0 auto}
+.btn:hover{background:rgba(255,255,255,.08); color:#fff; border-color:var(--line-2)}
+.btn.primary{background:#fff; color:#000; border-color:#fff}
+.btn.primary:hover{background:var(--red); color:#fff; border-color:var(--red)}
+
+/* блоки «как заполнить» */
+.intro{padding:56px 0 8px}
+.kicker{color:var(--red-text); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:10px; display:block}
+.intro h2{font-size:clamp(26px,3.6vw,38px); font-weight:800; letter-spacing:-.025em}
+.intro .sub{color:var(--ink-2); margin-top:12px; max-width:70ch}
+.bento{display:grid; grid-template-columns:repeat(12,1fr); gap:16px; margin-top:28px}
+.c12{grid-column:span 12}.c6{grid-column:span 6}.c4{grid-column:span 4}.c8{grid-column:span 8}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); padding:28px; transition:box-shadow .2s, transform .2s}
+.card:hover{box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.card h3{font-size:20px; font-weight:700; letter-spacing:-.01em; margin-bottom:12px}
+.card p{color:var(--ink-2)}
+.card p + p{margin-top:10px}
+.card b{color:#fff; font-weight:600}
+.steps{list-style:none; margin:0; padding:0; counter-reset:st}
+.steps li{position:relative; padding:0 0 14px 46px; color:var(--ink-2); counter-increment:st}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(st); position:absolute; left:0; top:1px; width:30px; height:30px; display:grid; place-items:center; background:var(--sq-bg); color:var(--sq-fg); font:700 14px/1 'JetBrains Mono',monospace; border-radius:6px}
+.steps li b{color:#fff}
+.tag{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:12px}
+.tag.ok{color:#fff; background:#2A2A2A; box-shadow:inset 0 0 0 1px #5A5A5F}
+.tag.warn{color:var(--red-text); background:var(--red-soft); box-shadow:inset 0 0 0 1px var(--red-line)}
+.note{margin-top:16px; padding:14px 16px; border-radius:12px; background:var(--red-soft); border:1px solid var(--red-line); color:var(--ink-2); font-size:15px}
+.note b{color:#fff}
+
+/* документ */
+.doc-wrap{padding:64px 0 24px}
+.paper{max-width:900px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); padding:56px 64px}
+.doc{font-size:16px; line-height:1.62; color:var(--ink)}
+.doc-title{text-align:center; margin-bottom:28px}
+.doc-title .t1{font-size:26px; font-weight:800; letter-spacing:.06em; color:var(--head)}
+.doc-title .t2{font-size:17px; font-weight:600; margin-top:6px; color:var(--head)}
+.doc-title .t3{font-size:14px; color:var(--ink-3); margin-top:4px}
+.place-date{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; margin:28px 0 24px}
+.place-date .f{min-width:var(--w,10em)}
+.doc-part{margin-top:34px}
+.sh{display:flex; align-items:center; gap:14px; margin-bottom:14px; break-after:avoid; break-inside:avoid}
+.sq{flex:0 0 auto; width:34px; height:34px; display:grid; place-items:center; background:var(--sq-bg); color:var(--sq-fg); font:700 15px/1 'JetBrains Mono',monospace; border-radius:7px}
+.sh h2{font-size:20px; font-weight:800; letter-spacing:-.01em}
+.cl{display:grid; grid-template-columns:3.3em 1fr; gap:0 .3em; margin-top:9px}
+.cl > .n{font:600 14px/1.9 'JetBrains Mono',monospace; color:var(--red-text); white-space:nowrap}
+.cl > div > p + p{margin-top:6px}
+.lead-in{margin-top:6px}
+.abc{list-style:none; margin:6px 0 0; padding:0}
+.abc li{display:grid; grid-template-columns:1.7em 1fr; margin-top:4px}
+.abc li > i{font-style:normal; color:var(--red-text); font-weight:600}
+.doc b{color:var(--head); font-weight:600}
+.term{font-weight:600; color:var(--head)}
+
+/* поля для заполнения */
+.f{display:inline-block; min-width:min(var(--w,10em), 100%); max-width:100%; border-bottom:1px solid var(--field); position:relative; padding:0 .25em; min-height:1.5em; line-height:1.5; vertical-align:bottom; color:var(--head); outline:none; cursor:text; word-break:break-word; white-space:pre-wrap; transition:background .15s, border-color .15s}
+.f:hover{border-bottom-color:var(--ink-2)}
+.f:focus{background:var(--field-focus); border-bottom-color:var(--red-text)}
+.f::after{content:attr(data-ph); position:absolute; left:0; right:0; top:100%; margin-top:1px; font-size:10.5px; line-height:1.2; color:var(--ink-3); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; pointer-events:none; font-weight:400; letter-spacing:0}
+.hf{line-height:2.45}
+.cl.hf > .n{line-height:2.8}
+.hf .box,.hf.box{margin-top:.78em}
+.hf > .box{margin-top:.78em}
+.f.nc::after{display:none}
+.f.blk{display:block; width:100%; min-width:0}
+
+.parties p + p{margin-top:12px}
+
+/* реквизиты */
+.req{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:14px; break-inside:avoid}
+.req-col{border:1px solid var(--line-2); border-radius:12px; padding:18px 18px 20px}
+.req-col h3{font-size:15px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px; color:var(--head)}
+.rr{display:grid; grid-template-columns:8.6em 1fr; gap:10px; align-items:end; margin-top:8px; font-size:14px}
+.rr > span:first-child{color:var(--ink-3); line-height:1.35}
+.sign{margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:end}
+.sign .f{min-width:0; width:100%}
+.rep{margin-top:16px; font-size:14px; color:var(--ink-2)}
+
+/* таблица приложения 1 */
+.tbl{width:100%; border-collapse:collapse; font-size:13px; margin-top:12px}
+.tbl th,.tbl td{border:1px solid var(--line-2); padding:6px 7px; vertical-align:top; text-align:left}
+.tbl th{background:#1F1F1F; color:#fff; font-weight:600; font-size:12px; line-height:1.3}
+.tbl td{height:34px}
+.tbl td[contenteditable]{cursor:text}
+.tbl td[contenteditable]:focus{background:var(--field-focus); outline:none}
+.tbl .no{width:2.2em; text-align:center; color:var(--ink-3)}
+.tbl-scroll{overflow-x:auto}
+
+/* чек-боксы акта */
+.chk{list-style:none; margin:8px 0 0; padding:0}
+.chk li{display:grid; grid-template-columns:1.6em 1fr; gap:.3em; margin-top:7px}
+.box{width:14px; height:14px; border:1.5px solid var(--ink-2); border-radius:2px; margin-top:5px; display:inline-block}
+
+/* памятка */
+.memo{counter-reset:m; list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px 22px}
+.memo li{counter-increment:m; position:relative; padding-left:38px; break-inside:avoid}
+.memo li::before{content:counter(m); position:absolute; left:0; top:2px; width:26px; height:26px; display:grid; place-items:center; background:var(--sq-bg); color:var(--sq-fg); font:700 12px/1 'JetBrains Mono',monospace; border-radius:5px}
+
+.annex{margin-top:56px; padding-top:40px; border-top:1px dashed var(--line-2)}
+.annex-label{text-align:right; font-size:13px; color:var(--ink-3); line-height:1.45}
+.annex-title{text-align:center; margin:18px 0 8px}
+.annex-title .t1{font-size:19px; font-weight:800; color:var(--head)}
+.annex-title .t2{font-size:14px; color:var(--ink-3); margin-top:4px}
+
+footer.site{padding:48px 0 72px; color:var(--ink-3); font-size:14px; border-top:1px solid var(--line); margin-top:56px}
+footer.site p + p{margin-top:8px}
+
+/* анимации: контент виден по умолчанию */
+.reveal{opacity:1}
+.js-anim .reveal{opacity:0; transform:translateY(20px)}
+.js-anim .reveal.shown{opacity:1; transform:none}
+@media (prefers-reduced-motion:reduce){.js-anim .reveal{opacity:1 !important; transform:none !important}}
+
+@media (max-width:980px){ .facts{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:900px){ .c6,.c4,.c8{grid-column:span 12} .paper{padding:40px 32px} }
+@media (max-width:720px){
+  .req,.memo{grid-template-columns:1fr}
+  .sign{grid-template-columns:1fr}
+}
+@media (max-width:640px){ .facts{grid-template-columns:1fr} }
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .card{padding:22px}
+  .paper{padding:28px 18px; border-radius:14px}
+  .doc{font-size:15.5px}
+  .cl{grid-template-columns:1fr}
+  .cl > .n{line-height:1.6}
+  .hero{padding:40px 0 36px}
+  .brand{display:none}
+  .rr{grid-template-columns:1fr; gap:2px}
+}
+
+/* ===== печать: по умолчанию светлый лист для подписи, ?dark — тёмный стиль серии ===== */
+@page{
+  size:A4; margin:15mm 16mm 17mm; background:#fff;
+  @bottom-left{content:"Работодатель __________     Работник __________"; font:7.5pt 'Inter',sans-serif; color:#6b6b70; vertical-align:middle}
+  @bottom-right{content:"Трудовой договор  ·  стр. " counter(page) " из " counter(pages); font:7.5pt 'Inter',sans-serif; color:#6b6b70; vertical-align:middle}
+}
+@media print{
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  html:not(.print-dark){
+    color-scheme:light;
+    --bg:#FFFFFF; --card:#FFFFFF; --soft:#F4F4F5; --ink:#111111; --ink-2:#2B2B2E; --ink-3:#6B6B70; --head:#000000;
+    --line:#D4D4D8; --line-2:#B8B8BE; --red-text:#9B1C1C;
+    --sq-bg:#000000; --sq-fg:#FFFFFF; --field:#555559;
+  }
+  html{scroll-behavior:auto}
+  body{background:var(--bg); font-size:10pt}
+  .topbar,.hero,.intro,footer.site,.skip,.screen-only{display:none !important}
+  .reveal{opacity:1 !important; transform:none !important}
+  .wrap{max-width:none; padding:0}
+  .doc-wrap{padding:0}
+  .paper{max-width:none; border:0; border-radius:0; padding:0; background:transparent}
+  .doc{font-size:10pt; line-height:1.48}
+  .doc-title .t1{font-size:16pt}
+  .doc-title .t2{font-size:11.5pt}
+  .doc-title .t3{font-size:9pt}
+  .place-date{margin:16px 0 14px}
+  .doc-part{margin-top:16px}
+  .sh{gap:9px; margin-bottom:6px}
+  .sq{width:22px; height:22px; font-size:10pt; border-radius:4px}
+  .sh h2{font-size:12pt}
+  .cl{margin-top:4px; grid-template-columns:3.1em 1fr; break-inside:avoid-page}
+  .cl > .n{font-size:8.6pt; line-height:1.75}
+  .abc li{margin-top:2px}
+  .f{min-height:1.35em}
+  .f::after{font-size:6.5pt}
+  .hf{line-height:2.3}
+  .cl.hf > .n{line-height:calc(10pt * 2.3)}
+  .hf .box{margin-top:6.5pt}
+  .rep{font-size:8.5pt; line-height:1.4}
+  .rep.hf{line-height:2.3}
+  .f:focus{background:transparent}
+  .req{gap:12px}
+  .req-col{padding:10px 12px 14px; border-radius:6px}
+  .req-col h3{font-size:9.5pt}
+  .rr{font-size:9pt; grid-template-columns:10.5em 1fr; margin-top:6px}
+  .sign{margin-top:16px}
+  .tbl{font-size:8.5pt}
+  .tbl th{font-size:8pt; background:#EDEDEF; color:#000}
+  html.print-dark .tbl th{background:#1F1F1F; color:#fff}
+  .tbl td{height:9.5mm}
+  .tbl tr{break-inside:avoid}
+  .annex{margin-top:0; padding-top:0; border-top:0; break-before:page}
+  .annex-title .t1{font-size:13pt}
+  .memo{gap:7px 18px}
+  .memo li{padding-left:28px}
+  .memo li::before{width:20px; height:20px; font-size:8.5pt}
+  .chk li{break-inside:avoid}
+  .box{width:11px; height:11px; margin-top:3px}
+  .no-break{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#doc">К тексту договора</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">Трудовой договор · ассистент</span>
+    <nav class="topnav" aria-label="Разделы">
+      <a href="#fill">Заполнить</a>
+      <a href="#employer">После подписания</a>
+      <a href="#doc">Договор</a>
+      <a href="#s2">Обязанности</a>
+      <a href="#s5">Время и отдых</a>
+      <a href="#s6">Оплата</a>
+      <a href="#s11">Увольнение</a>
+      <a href="#s14">Подписи</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow reveal">Документ для подписи · ТК РФ, глава 48</span>
+    <h1 class="reveal">Трудовой договор <span>с личным ассистентом</span></h1>
+    <p class="lede reveal">Работодатель — частное лицо, которое нанимает ассистента для личных дел и быта. Все обязательные условия статьи 57 ТК, трудовая функция, режим и переработки, оплата и расходы, поездки, конфиденциальность через <a href="nda-lichnyy-assistent.html">NDA</a>, <b>дополнительные основания и сроки увольнения, которые закон разрешает работодателю-физлицу</b>, и что сделать после подписания: регистрация, взносы, отчёты.</p>
+    <div class="facts">
+      <div class="fact reveal"><b>28 935 ₽</b><span>МРОТ с 1 января 2027 года: оклад за полную норму не может быть ниже</span></div>
+      <div class="fact reveal"><b>14 дней</b><span>предупреждение об изменении условий договора</span></div>
+      <div class="fact reveal"><b>2 раза</b><span>в месяц выплата зарплаты, отпускные — за 3 дня до отпуска</span></div>
+      <div class="fact reveal"><b>28 дней</b><span>ежегодный оплачиваемый отпуск, не меньше</span></div>
+    </div>
+    <div class="actions reveal">
+      <a class="btn primary" href="trudovoy-dogovor-lichnyy-assistent.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        PDF для подписи
+      </a>
+      <a class="btn" href="trudovoy-dogovor-lichnyy-assistent-temnyy.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        PDF в тёмном стиле
+      </a>
+      <button class="btn" type="button" id="print-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/></svg>
+        Заполнить и сохранить PDF
+      </button>
+      <a class="btn" href="nda-lichnyy-assistent.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        NDA к договору
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="intro" id="fill">
+  <div class="wrap">
+    <span class="kicker reveal">Перед отправкой</span>
+    <h2 class="reveal">Что заполнить</h2>
+    <p class="sub reveal">Поля заполняются прямо на странице: нажмите на линию и впишите текст, затем «Заполнить и сохранить PDF» → «Сохранить как PDF». Введённое никуда не отправляется и не сохраняется. Можно отправить чистый PDF и заполнить от руки.</p>
+    <div class="bento">
+      <div class="card c6 reveal">
+        <h3>Обязательные поля</h3>
+        <ol class="steps">
+          <li><b>Город, дату, ФИО сторон</b> в начале и <b>паспортные данные</b> в разделе 14.</li>
+          <li><b>Начало работы, срок, испытание</b> (пп. 1.3–1.5) и <b>место работы</b> (п. 1.6).</li>
+          <li><b>Режим</b> (п. 5.2): дни, часы, перерыв.</li>
+          <li><b>Оклад и даты выплат</b> (пп. 6.1, 6.2), суточные и компенсации (раздел 7).</li>
+          <li><b>Срок предупреждения и выходное пособие</b> при увольнении по инициативе работодателя (п. 11.3).</li>
+          <li><b>Дату NDA</b> (п. 9.1) — его подписывают в тот же день.</li>
+        </ol>
+      </div>
+      <div class="card c6 reveal">
+        <span class="tag warn">Важно знать</span>
+        <h3>Чем договор с частным лицом отличается</h3>
+        <ul class="steps" style="counter-reset:st">
+          <li><b>Срок договора</b> — любой по соглашению сторон, бессрочный или срочный (ст. 304 ТК).</li>
+          <li><b>Режим, выходные, отпуск</b> — по соглашению, но не больше 40 часов в неделю и не меньше 28 дней отпуска (ст. 305 ТК).</li>
+          <li><b>Изменить условия</b> можно без объяснения причин, письменно предупредив за 14 календарных дней (ст. 306 ТК, п. 27 Пленума ВС РФ № 15).</li>
+          <li><b>Дополнительные основания увольнения, срок предупреждения и выходное пособие</b> задаёт договор (ст. 307 ТК). Основания не могут быть дискриминационными (п. 29 Пленума № 15), беременную по инициативе работодателя уволить нельзя (ст. 261 ТК).</li>
+          <li><b>Трудовую книжку не ведёт</b>: работу подтверждает сам договор (ч. 2 ст. 309 ТК). <b>Локальных актов не принимает</b> (ст. 8 ТК), поэтому всё прописано в договоре.</li>
+          <li><b>НДФЛ не удерживает</b>: работник сам подаёт 3-НДФЛ до 30 апреля и платит налог до 15 июля следующего года (ст. 226, 228, 229 НК).</li>
+        </ul>
+        <div class="note"><b>Если ассистент будет работать и на бизнес</b> (сделки, клиенты, компания), договор заключают от ИП или компании: там другие правила — налоговый агент по НДФЛ, трудовые книжки, спецоценка, изменение условий только по организационным причинам. Этот шаблон рассчитан на личные дела и быт: так работодатель-физлицо определён в ч. 5 ст. 20 ТК.</div>
+      </div>
+      <div class="card c12 reveal">
+        <h3>Где закон отвечает не до конца</h3>
+        <p><b>Ненормированный день</b> (п. 5.4). Список таких должностей по ст. 101 ТК утверждают локальным актом, а работодатель без ИП их не принимает. Прямого разъяснения нет. Условие допустимо как режим по соглашению сторон (ст. 305), но надёжнее оплачивать переработки как сверхурочные. Если оставляете, дополнительный отпуск — не меньше 3 дней (ст. 119).</p>
+        <p><b>Командировки</b> (п. 7.2). Статья 168 ТК отсылает к коллективному договору или локальному акту, о трудовом договоре не говорит. Суточные и порядок в договоре всё равно лучше прописать: это не ухудшает положение работника.</p>
+        <p><b>Основания «отпала необходимость» и «переезд»</b> (п. 11.2). Закон их разрешает (ст. 307), но судебной практики именно по ним не нашлось.</p>
+        <p><b>Взносы «на травматизм» с 2027 года</b> переходят в налоговую. Новые формы и сроки уточните в своей инспекции.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="intro" id="employer">
+  <div class="wrap">
+    <span class="kicker reveal">Работодателю без ИП</span>
+    <h2 class="reveal">Что сделать после подписания</h2>
+    <p class="sub reveal">Работодатель-физлицо сам регистрирует договор, платит страховые взносы и сдаёт отчёты. Работник от этого защищён: незарегистрированный договор всё равно действует (п. 19 Пленума ВС РФ № 15).</p>
+    <div class="bento">
+      <div class="card c6 reveal">
+        <h3>Сразу после подписания</h3>
+        <ol class="steps">
+          <li><b>Зарегистрировать договор</b> в органе местного самоуправления по месту жительства — в уведомительном порядке (ч. 4 ст. 303 ТК). Срок в ТК не установлен.</li>
+          <li><b>Встать на учёт плательщиком страховых взносов</b>: заявление в любую налоговую, учёт — в течение 5 дней (п. 7.2 ст. 83, п. 2 ст. 84 НК). В Социальном фонде по пенсионному страхованию регистрируют автоматически.</li>
+          <li><b>Подать в Социальный фонд сведения о приёме</b> по форме ЕФС-1 (подраздел 1.1) не позднее следующего рабочего дня (п. 5 ст. 11 закона № 27-ФЗ). Если у работника нет СНИЛС — сведения для его регистрации (ч. 3 ст. 303 ТК).</li>
+          <li><b>Страхование от несчастных случаев:</b> при приёме до 31 декабря 2026 года — заявление о регистрации страхователем в Социальный фонд не позднее 30 календарных дней (закон № 125-ФЗ). С 1 января 2027 года регистрация автоматическая по сведениям о приёме (закон № 357-ФЗ).</li>
+        </ol>
+      </div>
+      <div class="card c6 reveal">
+        <h3>Каждый месяц и квартал</h3>
+        <ol class="steps">
+          <li><b>Платить зарплату</b> не реже двух раз в месяц в даты из п. 6.2 и сообщать работнику письменно, из чего она сложилась (ст. 136 ТК).</li>
+          <li><b>Страховые взносы</b> — 30% с зарплаты, свыше предельной базы 15,1% (ст. 425 НК). Уплата — до 28-го числа следующего месяца, уведомление об исчисленных суммах — до 25-го (ст. 431, п. 9 ст. 58 НК).</li>
+          <li><b>Персонифицированные сведения</b> — ежемесячно до 25-го числа; <b>расчёт по страховым взносам</b> — до 25-го числа после квартала, полугодия, 9 месяцев и года. Всё подаётся в налоговую по месту жительства (п. 7 ст. 431 НК).</li>
+          <li><b>НДФЛ не удерживать</b> — работник декларирует доход сам (ст. 226, 228 НК).</li>
+        </ol>
+      </div>
+      <div class="card c12 reveal">
+        <h3>При увольнении</h3>
+        <p>Полный расчёт и выходное пособие по договору — в день увольнения (ст. 140 ТК, п. 28 Пленума № 15). Сведения ЕФС-1 об увольнении — не позднее следующего рабочего дня. Факт прекращения договора — зарегистрировать в том же органе местного самоуправления (ч. 3 ст. 307 ТК). Ассистент возвращает доступы и имущество по акту из <a href="nda-lichnyy-assistent.html">NDA</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="doc-wrap" id="doc">
+  <div class="wrap">
+    <article class="paper doc reveal" aria-label="Текст трудового договора">
+
+      <div class="doc-title">
+        <div class="t1">ТРУДОВОЙ ДОГОВОР</div>
+        <div class="t2">с личным ассистентом</div>
+        <div class="t3">работодатель — физическое лицо</div>
+      </div>
+
+      <div class="place-date hf">
+        <span>г. <span class="f" contenteditable="true" role="textbox" aria-label="город" data-ph="город" style="--w:12em"></span></span>
+        <span><span class="f" contenteditable="true" role="textbox" aria-label="дата заключения" data-ph="дата заключения" style="--w:12em"></span></span>
+      </div>
+
+      <div class="parties hf">
+        <p><span class="f" contenteditable="true" role="textbox" aria-label="фамилия, имя, отчество Работодателя полностью" data-ph="фамилия, имя, отчество Работодателя полностью" style="--w:26em"></span>, нанимающий(ая) Работника в целях личного обслуживания и помощи по ведению домашнего хозяйства (ч. 5 ст. 20 ТК РФ), именуемый(ая) в дальнейшем <b>«Работодатель»</b>, с одной стороны, и</p>
+        <p><span class="f" contenteditable="true" role="textbox" aria-label="фамилия, имя, отчество Работника полностью" data-ph="фамилия, имя, отчество Работника полностью" style="--w:26em"></span>, именуемый(ая) в дальнейшем <b>«Работник»</b>, с другой стороны, вместе именуемые «Стороны», заключили настоящий трудовой договор (далее — Договор) о нижеследующем.</p>
+      </div>
+
+      <!-- 1 -->
+      <div class="doc-part" id="s1">
+        <div class="sh"><span class="sq">1</span><h2>Общие условия</h2></div>
+        <div class="cl"><span class="n">1.1.</span><div>Работодатель принимает Работника на работу <b>личным ассистентом</b>, а Работник обязуется лично выполнять работу, определённую разделом 2 Договора (трудовая функция), соблюдать режим работы и другие условия Договора. Работодатель обязуется предоставить работу, обеспечить условия труда и своевременно выплачивать заработную плату.</div></div>
+        <div class="cl hf"><span class="n">1.2.</span><div>Работа является для Работника <span class="f" contenteditable="true" role="textbox" aria-label="основной / работой по совместительству" data-ph="основной / работой по совместительству" style="--w:17em"></span>.</div></div>
+        <div class="cl hf"><span class="n">1.3.</span><div>Договор заключён <span class="f" contenteditable="true" role="textbox" aria-label="на неопределённый срок / на срок до ___" data-ph="на неопределённый срок / на срок до ___" style="--w:20em"></span> (ст. 304 ТК РФ).</div></div>
+        <div class="cl hf"><span class="n">1.4.</span><div>Дата начала работы: <span class="f" contenteditable="true" role="textbox" aria-label="дата" data-ph="дата" style="--w:11em"></span>.</div></div>
+        <div class="cl hf"><span class="n">1.5.</span><div>Работнику устанавливается испытание продолжительностью <span class="f" contenteditable="true" role="textbox" aria-label="не более 3 месяцев / без испытания" data-ph="не более 3 месяцев / без испытания" style="--w:16em"></span>. Испытание не устанавливается лицам, перечисленным в статье 70 ТК РФ, в том числе беременным женщинам и женщинам, имеющим детей в возрасте до трёх лет. В срок испытания не засчитываются периоды, когда Работник фактически отсутствовал на работе.</div></div>
+        <div class="cl hf"><span class="n">1.6.</span><div>Место работы: <span class="f" contenteditable="true" role="textbox" aria-label="населённый пункт и адрес" data-ph="населённый пункт и адрес" style="--w:24em"></span>. Работа имеет разъездной характер: поездки по поручению Работодателя в пределах <span class="f" contenteditable="true" role="textbox" aria-label="населённый пункт или район" data-ph="населённый пункт или район" style="--w:16em"></span>; расходы возмещаются по п. 7.3 (ст. 168.1 ТК РФ).</div></div>
+        <div class="cl hf"><span class="n">1.7.</span><div>Дистанционная работа: <span class="f" contenteditable="true" role="textbox" aria-label="не предусмотрена / ___ дней в неделю по согласованию" data-ph="не предусмотрена / ___ дней в неделю по согласованию" style="--w:22em"></span> (если предусмотрена — в комбинированном режиме по главе 49.1 ТК РФ, с обменом документами через контакты из раздела 14).</div></div>
+      </div>
+
+      <!-- 2 -->
+      <div class="doc-part" id="s2">
+        <div class="sh"><span class="sq">2</span><h2>Трудовая функция</h2></div>
+        <p class="lead-in">Работник выполняет поручения Работодателя по организации его личных дел и быта:</p>
+        <div class="cl"><span class="n">2.1.</span><div>ведёт календарь, планирует встречи, напоминает о делах и сроках;</div></div>
+        <div class="cl"><span class="n">2.2.</span><div>по поручению Работодателя ведёт переписку и звонки, принимает и передаёт сообщения;</div></div>
+        <div class="cl"><span class="n">2.3.</span><div>организует поездки: подбирает и бронирует билеты, жильё, трансферы, страховки, готовит документы для виз;</div></div>
+        <div class="cl"><span class="n">2.4.</span><div>организует быт: заказы, покупки и доставку, вызов мастеров и подрядчиков, контроль их работы;</div></div>
+        <div class="cl"><span class="n">2.5.</span><div>по поручению Работодателя оплачивает счета и покупки, ведёт учёт расходов и отчитывается по ним в соответствии с п. 7.1;</div></div>
+        <div class="cl"><span class="n">2.6.</span><div>готовит, подаёт, получает и хранит документы, следит за сроками их действия (паспорта, визы, страховки, регистрация и обслуживание транспорта);</div></div>
+        <div class="cl"><span class="n">2.7.</span><div>организует мероприятия, подбирает и заказывает подарки;</div></div>
+        <div class="cl"><span class="n">2.8.</span><div>выполняет иные поручения Работодателя, связанные с его личными делами и бытом, если они не противоречат закону, не требуют специального разрешения или квалификации и не выходят за рамки трудовой функции.</div></div>
+        <div class="cl"><span class="n">2.9.</span><div>Работодатель не вправе требовать выполнения работы, не обусловленной Договором (ст. 60 ТК РФ). Поручения даются лично или через контакты из раздела 14.</div></div>
+      </div>
+
+      <!-- 3 -->
+      <div class="doc-part" id="s3">
+        <div class="sh"><span class="sq">3</span><h2>Права и обязанности Работника</h2></div>
+        <div class="cl"><span class="n">3.1.</span><div>Работник имеет права, предусмотренные статьёй 21 Трудового кодекса РФ, в том числе на своевременную и полную оплату труда, отдых, безопасные условия труда, обязательное социальное страхование и защиту своих трудовых прав.</div></div>
+        <div class="cl"><span class="n">3.2.</span><div>Работник обязан:
+          <ul class="abc">
+            <li><i>а)</i><span>добросовестно выполнять трудовую функцию и соблюдать режим работы;</span></li>
+            <li><i>б)</i><span>бережно относиться к имуществу Работодателя и третьих лиц, находящемуся у Работодателя;</span></li>
+            <li><i>в)</i><span>соблюдать требования охраны труда и пожарной безопасности, которые сообщил Работодатель;</span></li>
+            <li><i>г)</i><span>незамедлительно сообщать Работодателю о ситуациях, угрожающих жизни и здоровью людей, сохранности имущества, и о риске утечки сведений;</span></li>
+            <li><i>д)</i><span>соблюдать Соглашение о конфиденциальности (раздел 9);</span></li>
+            <li><i>е)</i><span>отчитываться по деньгам и имуществу Работодателя в порядке раздела 7.</span></li>
+          </ul></div></div>
+      </div>
+
+      <!-- 4 -->
+      <div class="doc-part" id="s4">
+        <div class="sh"><span class="sq">4</span><h2>Права и обязанности Работодателя</h2></div>
+        <div class="cl"><span class="n">4.1.</span><div>Работодатель вправе требовать от Работника выполнения трудовой функции и соблюдения Договора, поощрять Работника, привлекать его к дисциплинарной и материальной ответственности в порядке, установленном Трудовым кодексом РФ.</div></div>
+        <div class="cl"><span class="n">4.2.</span><div>Работодатель обязан:
+          <ul class="abc">
+            <li><i>а)</i><span>предоставлять работу, обусловленную Договором, и обеспечивать безопасные условия труда;</span></li>
+            <li><i>б)</i><span>обеспечивать Работника средствами, необходимыми для работы, или компенсировать использование личного имущества Работника по п. 7.4;</span></li>
+            <li><i>в)</i><span>выплачивать заработную плату в полном размере и в сроки, установленные Договором;</span></li>
+            <li><i>г)</i><span>уплачивать страховые взносы и представлять сведения в налоговый орган и Фонд пенсионного и социального страхования Российской Федерации в порядке и сроки, установленные законом;</span></li>
+            <li><i>д)</i><span>в уведомительном порядке зарегистрировать Договор, а при его прекращении — факт прекращения в органе местного самоуправления по месту своего жительства (ч. 4 ст. 303, ч. 3 ст. 307 ТК РФ);</span></li>
+            <li><i>е)</i><span>оформлять документы, связанные с работой, и выдавать их копии по заявлению Работника.</span></li>
+          </ul></div></div>
+      </div>
+
+      <!-- 5 -->
+      <div class="doc-part" id="s5">
+        <div class="sh"><span class="sq">5</span><h2>Рабочее время и время отдыха</h2></div>
+        <div class="cl hf"><span class="n">5.1.</span><div>Продолжительность рабочего времени — <span class="f" contenteditable="true" role="textbox" aria-label="40 часов в неделю / ___ часов (неполное время)" data-ph="40 часов в неделю / ___ часов (неполное время)" style="--w:20em"></span>. Продолжительность рабочей недели не может превышать установленную Трудовым кодексом РФ.</div></div>
+        <div class="cl hf"><span class="n">5.2.</span><div>Режим работы: <span class="f" contenteditable="true" role="textbox" aria-label="рабочие дни недели" data-ph="рабочие дни недели" style="--w:16em"></span>, с <span class="f" contenteditable="true" role="textbox" aria-label="начало" data-ph="начало" style="--w:6em"></span> до <span class="f" contenteditable="true" role="textbox" aria-label="окончание" data-ph="окончание" style="--w:6em"></span>, перерыв для отдыха и питания <span class="f" contenteditable="true" role="textbox" aria-label="время и длительность" data-ph="время и длительность" style="--w:12em"></span>, который в рабочее время не включается. Выходные дни: <span class="f" contenteditable="true" role="textbox" aria-label="дни недели" data-ph="дни недели" style="--w:14em"></span>. Еженедельный непрерывный отдых — не менее 42 часов (ст. 110 ТК РФ).</div></div>
+        <div class="cl"><span class="n">5.3.</span><div>Сверхурочная работа допускается в случаях и порядке, установленных статьёй 99 ТК РФ, и не может превышать 4 часов в день и 120 часов в год.</div></div>
+        <div class="cl hf"><span class="n">5.4.</span><div>Ненормированный рабочий день <span class="f" contenteditable="true" role="textbox" aria-label="устанавливается / не устанавливается" data-ph="устанавливается / не устанавливается" style="--w:16em"></span>. Если установлен, Работник может эпизодически привлекаться к выполнению трудовой функции за пределами установленной продолжительности рабочего времени, а ему предоставляется ежегодный дополнительный оплачиваемый отпуск <span class="f" contenteditable="true" role="textbox" aria-label="не менее 3 календарных дней" data-ph="не менее 3 календарных дней" style="--w:14em"></span> (ст. 101, 119, 305 ТК РФ).</div></div>
+        <div class="cl"><span class="n">5.5.</span><div>Сообщения Работодателя вне рабочего времени Работник выполняет, только если это срочная работа, на которую он согласился. Время, фактически затраченное на такие поручения, учитывается как сверхурочная работа или работа в выходной день и оплачивается по п. 6.5.</div></div>
+        <div class="cl"><span class="n">5.6.</span><div>Работодатель ведёт учёт времени, фактически отработанного Работником (ст. 91 ТК РФ). Для этого Работник отмечает отработанное время, в том числе сверхурочное и в выходные дни, в форме, согласованной с Работодателем (например, в общей таблице), а Работодатель ежемесячно его подтверждает.</div></div>
+        <div class="cl hf"><span class="n">5.7.</span><div>Работнику предоставляется ежегодный оплачиваемый отпуск продолжительностью 28 календарных дней (работнику с инвалидностью — не менее 30 календарных дней), а также дополнительный отпуск по п. 5.4, если он установлен. Отпуск может делиться на части, одна из которых не менее 14 календарных дней. Сроки отпуска Стороны согласуют <span class="f" contenteditable="true" role="textbox" aria-label="не позднее чем за ___ дней / по графику" data-ph="не позднее чем за ___ дней / по графику" style="--w:16em"></span>.</div></div>
+      </div>
+
+      <!-- 6 -->
+      <div class="doc-part" id="s6">
+        <div class="sh"><span class="sq">6</span><h2>Оплата труда</h2></div>
+        <div class="cl hf"><span class="n">6.1.</span><div>Работнику устанавливается должностной оклад <span class="f" contenteditable="true" role="textbox" aria-label="сумма цифрами и прописью" data-ph="сумма цифрами и прописью" style="--w:18em"></span> рублей в месяц. Месячная заработная плата за полностью отработанную норму рабочего времени не может быть ниже минимального размера оплаты труда (ст. 133 ТК РФ). Работодатель не является налоговым агентом по налогу на доходы физических лиц (п. 1 ст. 226 НК РФ), поэтому оклад выплачивается без удержания налога, а Работник сам декларирует полученный доход и уплачивает налог (пп. 1 п. 1 ст. 228 НК РФ).</div></div>
+        <div class="cl hf"><span class="n">6.2.</span><div>Заработная плата выплачивается не реже чем каждые полмесяца: <span class="f" contenteditable="true" role="textbox" aria-label="число" data-ph="число" style="--w:4em"></span> числа текущего месяца — за первую половину месяца и <span class="f" contenteditable="true" role="textbox" aria-label="число" data-ph="число" style="--w:4em"></span> числа следующего месяца — окончательный расчёт за месяц. Если день выплаты совпадает с выходным или нерабочим праздничным днём, выплата производится накануне.</div></div>
+        <div class="cl hf"><span class="n">6.3.</span><div>Заработная плата перечисляется <span class="f" contenteditable="true" role="textbox" aria-label="на счёт Работника по реквизитам / наличными под расписку" data-ph="на счёт Работника по реквизитам / наличными под расписку" style="--w:24em"></span>. Работник вправе заменить банк, в который перечисляется зарплата, сообщив Работодателю в письменной форме не позднее чем за 15 календарных дней до дня выплаты (ст. 136 ТК РФ).</div></div>
+        <div class="cl"><span class="n">6.4.</span><div>При каждой выплате Работодатель в письменной форме (в том числе сообщением через контакты из раздела 14) извещает Работника о составных частях заработной платы, размерах удержаний и общей сумме к выплате.</div></div>
+        <div class="cl"><span class="n">6.5.</span><div>Сверхурочная работа оплачивается за первые два часа не менее чем в полуторном размере, за последующие часы — не менее чем в двойном; по желанию Работника вместо повышенной оплаты предоставляется дополнительное время отдыха (ст. 152 ТК РФ). Работа в выходной или нерабочий праздничный день оплачивается сверх оклада не менее чем в одинарном размере дневной или часовой ставки, если она производилась в пределах месячной нормы рабочего времени, и не менее чем в двойном — если сверх месячной нормы; по желанию Работника вместо повышенной оплаты предоставляется другой день отдыха (ст. 153 ТК РФ).</div></div>
+        <div class="cl hf"><span class="n">6.6.</span><div>Работодатель может выплачивать премии <span class="f" contenteditable="true" role="textbox" aria-label="за что и в каком порядке, или «по решению Работодателя»" data-ph="за что и в каком порядке, или «по решению Работодателя»" style="--w:26em"></span>. Премия не является гарантированной частью заработной платы.</div></div>
+        <div class="cl hf"><span class="n">6.7.</span><div>Оклад индексируется <span class="f" contenteditable="true" role="textbox" aria-label="ежегодно с ___ на ___ % / на рост потребительских цен по данным Росстата" data-ph="ежегодно с ___ на ___ % / на рост потребительских цен по данным Росстата" style="--w:28em"></span> (ст. 134 ТК РФ).</div></div>
+        <div class="cl"><span class="n">6.8.</span><div>Оплата отпуска производится не позднее чем за 3 дня до его начала. При задержке выплат Работодатель уплачивает проценты в размере, установленном статьёй 236 ТК РФ.</div></div>
+      </div>
+
+      <!-- 7 -->
+      <div class="doc-part" id="s7">
+        <div class="sh"><span class="sq">7</span><h2>Расходы, поездки и имущество</h2></div>
+        <div class="cl hf"><span class="n">7.1.</span><div>Деньги на исполнение поручений Работодатель передаёт <span class="f" contenteditable="true" role="textbox" aria-label="наличными / на карту Работника / картой Работодателя" data-ph="наличными / на карту Работника / картой Работодателя" style="--w:22em"></span>. Работник отчитывается чеками, квитанциями или выписками в течение 3 (трёх) рабочих дней после покупки и возвращает неизрасходованный остаток.</div></div>
+        <div class="cl hf"><span class="n">7.2.</span><div>Поездки по поручению Работодателя в другую местность, в том числе вместе с Работодателем, оформляются как служебные командировки; за Работником сохраняется средний заработок (ст. 167 ТК РФ). Работодатель оплачивает или возмещает проезд, наём жилья, суточные в размере <span class="f" contenteditable="true" role="textbox" aria-label="сумма" data-ph="сумма" style="--w:8em"></span> рублей в сутки по России и <span class="f" contenteditable="true" role="textbox" aria-label="сумма и валюта" data-ph="сумма и валюта" style="--w:10em"></span> за границей, а также иные расходы, произведённые с его разрешения (ст. 168 ТК РФ).</div></div>
+        <div class="cl"><span class="n">7.3.</span><div>Расходы на проезд при разъездах по поручению Работодателя в пределах места работы (такси, общественный транспорт, парковка) возмещаются по чекам в составе ежемесячного отчёта.</div></div>
+        <div class="cl hf"><span class="n">7.4.</span><div>За использование личного имущества Работника в интересах Работодателя выплачивается компенсация: мобильная связь — <span class="f" contenteditable="true" role="textbox" aria-label="сумма в месяц" data-ph="сумма в месяц" style="--w:9em"></span>, личный автомобиль — <span class="f" contenteditable="true" role="textbox" aria-label="сумма в месяц" data-ph="сумма в месяц" style="--w:9em"></span> и топливо по чекам (ст. 188 ТК РФ).</div></div>
+        <div class="cl"><span class="n">7.5.</span><div>Техника, ключи, карты и Доступы Работодателя передаются Работнику и возвращаются по Приложению 1 и Приложению 2 к Соглашению о конфиденциальности.</div></div>
+        <div class="cl"><span class="n">7.6.</span><div>Материальная ответственность Сторон наступает в порядке и пределах, установленных главами 38 и 39 Трудового кодекса РФ. Если Работник непосредственно работает с деньгами или ценностями Работодателя, Стороны вправе заключить договор о полной индивидуальной материальной ответственности по типовой форме, утверждённой приказом Минтруда России от 16.04.2025 № 251н (ст. 244 ТК РФ).</div></div>
+      </div>
+
+      <!-- 8 -->
+      <div class="doc-part" id="s8">
+        <div class="sh"><span class="sq">8</span><h2>Условия труда и социальное страхование</h2></div>
+        <div class="cl hf"><span class="n">8.1.</span><div>Специальная оценка условий труда у Работодателя не проводится (ч. 3 ст. 3 Федерального закона от 28.12.2013 № 426-ФЗ «О специальной оценке условий труда»). Работа выполняется <span class="f" contenteditable="true" role="textbox" aria-label="в жилом помещении Работодателя, в городе, в поездках" data-ph="в жилом помещении Работодателя, в городе, в поездках" style="--w:24em"></span>, без вредных и опасных производственных факторов. Работодатель обеспечивает безопасные условия труда и знакомит Работника с правилами безопасности в доме, на транспорте и при работе с техникой.</div></div>
+        <div class="cl"><span class="n">8.2.</span><div>Работник подлежит обязательному пенсионному, медицинскому и социальному страхованию, а также страхованию от несчастных случаев на производстве и профессиональных заболеваний в соответствии с федеральными законами.</div></div>
+        <div class="cl hf"><span class="n">8.3.</span><div>Дополнительные гарантии (добровольное медицинское страхование, оплата обучения и т. п.): <span class="f" contenteditable="true" role="textbox" aria-label="нет / перечислить" data-ph="нет / перечислить" style="--w:22em"></span>.</div></div>
+      </div>
+
+      <!-- 9 -->
+      <div class="doc-part" id="s9">
+        <div class="sh"><span class="sq">9</span><h2>Конфиденциальность</h2></div>
+        <div class="cl hf"><span class="n">9.1.</span><div>Работник обязуется не разглашать сведения о частной жизни, здоровье, финансах, документах и делах Работодателя и связанных с ним лиц на условиях Соглашения о конфиденциальности и неразглашении информации от <span class="f" contenteditable="true" role="textbox" aria-label="дата" data-ph="дата" style="--w:10em"></span>. Соглашение является неотъемлемой частью Договора и его дополнительным условием о неразглашении охраняемой законом тайны (ч. 4 ст. 57 ТК РФ).</div></div>
+      </div>
+
+      <!-- 10 -->
+      <div class="doc-part" id="s10">
+        <div class="sh"><span class="sq">10</span><h2>Изменение Договора</h2></div>
+        <div class="cl"><span class="n">10.1.</span><div>Об изменении определённых Сторонами условий Договора Работодатель предупреждает Работника в письменной форме не менее чем за 14 календарных дней (ст. 306 ТК РФ).</div></div>
+        <div class="cl"><span class="n">10.2.</span><div>Изменения по соглашению Сторон оформляются дополнительным соглашением в письменной форме, которое является частью Договора.</div></div>
+      </div>
+
+      <!-- 11 -->
+      <div class="doc-part" id="s11">
+        <div class="sh"><span class="sq">11</span><h2>Прекращение Договора</h2></div>
+        <div class="cl"><span class="n">11.1.</span><div>Договор прекращается по основаниям, предусмотренным Трудовым кодексом РФ, в том числе по соглашению Сторон, по инициативе Работника с предупреждением Работодателя в письменной форме не позднее чем за две недели (ст. 80 ТК РФ), а также в связи со смертью Работодателя (п. 6 ч. 1 ст. 83 ТК РФ).</div></div>
+        <div class="cl"><span class="n">11.2.</span><div>Помимо оснований, предусмотренных Трудовым кодексом РФ, Договор может быть прекращён по инициативе Работодателя (ч. 1 ст. 307 ТК РФ):
+          <ul class="abc">
+            <li><i>а)</i><span>в связи с тем, что отпала необходимость в услугах личного ассистента из-за изменения жизненных или семейных обстоятельств Работодателя;</span></li>
+            <li><i>б)</i><span>в связи с переездом Работодателя на постоянное жительство в другую местность, в том числе за пределы Российской Федерации;</span></li>
+            <li><i>в)</i><span>за Разглашение в смысле Соглашения о конфиденциальности (раздел 9), использование денег или имущества Работодателя в личных целях либо передачу Доступов к его аккаунтам, картам и помещениям третьим лицам.</span></li>
+          </ul></div></div>
+        <div class="cl hf"><span class="n">11.3.</span><div>При прекращении Договора по подпунктам «а» и «б» пункта 11.2 Работодатель предупреждает Работника в письменной форме не менее чем за <span class="f" contenteditable="true" role="textbox" aria-label="число" data-ph="число" style="--w:5em"></span> календарных дней и выплачивает выходное пособие в размере <span class="f" contenteditable="true" role="textbox" aria-label="например, месячного оклада" data-ph="например, месячного оклада" style="--w:16em"></span>. При прекращении Договора по подпункту «в» пункта 11.2 предупреждение не требуется и выходное пособие не выплачивается (ч. 2 ст. 307 ТК РФ).</div></div>
+        <div class="cl"><span class="n">11.4.</span><div>Основания пункта 11.2 применяются с соблюдением гарантий Трудового кодекса РФ: не допускается увольнение по инициативе Работодателя в период временной нетрудоспособности Работника и в период его пребывания в отпуске (ч. 6 ст. 81 ТК РФ), а также увольнение беременной женщины (ст. 261 ТК РФ).</div></div>
+        <div class="cl"><span class="n">11.5.</span><div>В день прекращения Договора Работодатель выплачивает все причитающиеся Работнику суммы (ст. 140 ТК РФ) и выходное пособие, если оно положено, и вручает Работнику письменное уведомление о прекращении Договора с указанием основания. Работник возвращает имущество и Доступы по акту (Приложение 2 к Соглашению о конфиденциальности).</div></div>
+        <div class="cl"><span class="n">11.6.</span><div>Работодатель регистрирует факт прекращения Договора в органе местного самоуправления, в котором Договор был зарегистрирован. Если Работодатель умер или о его месте пребывания нет сведений в течение двух месяцев, Работник вправе в течение одного месяца обратиться в этот орган для регистрации факта прекращения Договора (ч. 3 и 4 ст. 307 ТК РФ).</div></div>
+      </div>
+
+      <!-- 12 -->
+      <div class="doc-part" id="s12">
+        <div class="sh"><span class="sq">12</span><h2>Персональные данные</h2></div>
+        <div class="cl"><span class="n">12.1.</span><div>Работодатель обрабатывает персональные данные Работника только для исполнения Договора, налогового учёта и обязательного страхования, в том числе без отдельного согласия, когда обработка необходима для исполнения Договора (п. 5 ч. 1 ст. 6 Федерального закона № 152-ФЗ «О персональных данных»), и не передаёт их третьим лицам без согласия Работника, кроме случаев, установленных законом.</div></div>
+      </div>
+
+      <!-- 13 -->
+      <div class="doc-part" id="s13">
+        <div class="sh"><span class="sq">13</span><h2>Споры и заключительные положения</h2></div>
+        <div class="cl"><span class="n">13.1.</span><div>Трудовые споры, не урегулированные Сторонами самостоятельно, рассматриваются в суде (ст. 308 ТК РФ).</div></div>
+        <div class="cl"><span class="n">13.2.</span><div>Рабочие поручения, отчёты и сообщения Стороны передают через контакты из раздела 14. Документы, для которых Трудовой кодекс РФ требует письменной формы (заявления, уведомления об изменении условий и об увольнении, приказы, объяснения), оформляются на бумаге и вручаются под подпись либо направляются заказным письмом с уведомлением о вручении.</div></div>
+        <div class="cl"><span class="n">13.3.</span><div>Договор вступает в силу со дня подписания обеими Сторонами. Во всём, что не предусмотрено Договором, Стороны руководствуются Трудовым кодексом РФ и иными актами трудового права.</div></div>
+        <div class="cl"><span class="n">13.4.</span><div>Договор составлен в двух экземплярах, имеющих одинаковую силу, по одному для каждой Стороны. Получение Работником своего экземпляра подтверждается его подписью на экземпляре Работодателя.</div></div>
+      </div>
+
+      <!-- 14 -->
+      <div class="doc-part" id="s14">
+        <div class="sh"><span class="sq">14</span><h2>Реквизиты и подписи Сторон</h2></div>
+        <div class="req">
+          <div class="req-col">
+            <h3>Работодатель</h3>
+            <div class="rr"><span>ФИО</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="ФИО"></span></div><div class="rr"><span>Дата рождения</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Дата рождения"></span></div><div class="rr"><span>Паспорт: серия, номер</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Паспорт: серия, номер"></span></div><div class="rr"><span>Кем и когда выдан, код подразделения</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Кем и когда выдан, код подразделения"></span></div><div class="rr"><span>Адрес регистрации</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Адрес регистрации"></span></div><div class="rr"><span>ИНН (при наличии)</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="ИНН (при наличии)"></span></div><div class="rr"><span>Телефон</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Телефон"></span></div><div class="rr"><span>Электронная почта</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Электронная почта"></span></div><div class="rr"><span>Мессенджер для поручений</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Мессенджер для поручений"></span></div>
+            <div class="sign hf">
+              <span class="f" contenteditable="false" data-ph="подпись"></span>
+              <span class="f" contenteditable="true" role="textbox" aria-label="Работодатель: расшифровка подписи" data-ph="фамилия, инициалы"></span>
+            </div>
+          </div>
+          <div class="req-col">
+            <h3>Работник</h3>
+            <div class="rr"><span>ФИО</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="ФИО"></span></div><div class="rr"><span>Дата рождения</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Дата рождения"></span></div><div class="rr"><span>Паспорт: серия, номер</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Паспорт: серия, номер"></span></div><div class="rr"><span>Кем и когда выдан, код подразделения</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Кем и когда выдан, код подразделения"></span></div><div class="rr"><span>Адрес регистрации</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Адрес регистрации"></span></div><div class="rr"><span>ИНН</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="ИНН"></span></div><div class="rr"><span>СНИЛС</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="СНИЛС"></span></div><div class="rr"><span>Телефон</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Телефон"></span></div><div class="rr"><span>Электронная почта</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Электронная почта"></span></div><div class="rr"><span>Мессенджер для поручений</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Мессенджер для поручений"></span></div><div class="rr"><span>Реквизиты для зарплаты</span><span class="f nc blk" contenteditable="true" role="textbox" aria-label="Реквизиты для зарплаты"></span></div>
+            <div class="sign hf">
+              <span class="f" contenteditable="false" data-ph="подпись"></span>
+              <span class="f" contenteditable="true" role="textbox" aria-label="Работник: расшифровка подписи" data-ph="фамилия, инициалы"></span>
+            </div>
+          </div>
+        </div>
+        <div class="req no-break" style="margin-top:14px">
+          <div class="req-col">
+            <h3>Экземпляр получил</h3>
+            <p class="rep">Второй экземпляр Договора и Соглашения о конфиденциальности получил(а) на руки.</p>
+            <div class="sign hf">
+              <span class="f" contenteditable="false" data-ph="подпись Работника"></span>
+              <span class="f" contenteditable="true" role="textbox" aria-label="Дата получения экземпляра" data-ph="дата"></span>
+            </div>
+          </div>
+          <div class="req-col">
+            <h3>Отметка о регистрации</h3>
+            <p class="rep hf">Зарегистрирован в <span class="f" contenteditable="true" role="textbox" aria-label="наименование органа местного самоуправления" data-ph="наименование органа местного самоуправления" style="--w:100%"></span></p>
+            <p class="rep hf">Дата <span class="f" contenteditable="true" role="textbox" aria-label="дата" data-ph="дата" style="--w:8em"></span> № <span class="f" contenteditable="true" role="textbox" aria-label="номер" data-ph="номер" style="--w:7em"></span></p>
+            <div class="sign hf">
+              <span class="f" contenteditable="false" data-ph="подпись, печать"></span>
+              <span class="f" contenteditable="true" role="textbox" aria-label="Должностное лицо" data-ph="должностное лицо"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </article>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Договор составлен по Трудовому кодексу РФ (ст. 8, 20, 57, 60, 67, 70, 72, 80, 81, 83, 91, 99, 101, 110, 115, 119, 133, 134, 136, 140, 152, 153, 167, 168, 168.1, 188, 236, 244, 261, глава 48 — ст. 303–309), Налоговому кодексу РФ (ст. 58, 83, 84, 226, 228, 229, 419, 425, 431), федеральным законам № 426-ФЗ, № 125-ФЗ, № 27-ФЗ, № 152-ФЗ, № 357-ФЗ от 30.11.2026 (МРОТ с 1 января 2027 года) и разъяснениям Постановления Пленума Верховного Суда РФ от 29.05.2018 № 15 о работе у работодателей — физических лиц.</p>
+    <p>Тексты: <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/">ТК РФ</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/a3995cabf402cf845eb3331c3ff23277969fdf56/">ст. 303</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/7b089d3f3a786b91e14c3a6c3ae768737076d352/">ст. 307</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_299109/">Пленум ВС РФ № 15</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_28165/">НК РФ, часть 2</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_550042/">закон № 357-ФЗ</a> · <a href="nda-lichnyy-assistent.html">NDA к договору</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // строки приложения 1
+  var tb = document.getElementById('a1-rows');
+  if (tb) {
+    var html = '';
+    for (var i = 1; i <= 12; i++) {
+      html += '<tr><td class="no">' + i + '</td>' +
+        '<td contenteditable="true" aria-label="Строка ' + i + ': что выдано"></td>' +
+        '<td contenteditable="true" aria-label="Строка ' + i + ': идентификатор"></td>' +
+        '<td contenteditable="true" aria-label="Строка ' + i + ': дата выдачи"></td><td></td>' +
+        '<td contenteditable="true" aria-label="Строка ' + i + ': дата возврата"></td><td></td></tr>';
+    }
+    tb.innerHTML = html;
+  }
+  // вставка в поля — только простой текст
+  document.addEventListener('paste', function(e){
+    var t = e.target;
+    if (!t || !t.isContentEditable) return;
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData('text');
+    document.execCommand('insertText', false, text.replace(/\s*\n\s*/g, ' '));
+  });
+  // Enter в однострочных полях не переносит строку
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('f')) e.preventDefault();
+  });
+  // пустое поле очищаем от <br>, чтобы снова показывалась подсказка
+  document.addEventListener('input', function(e){
+    var t = e.target;
+    if (t && t.isContentEditable && t.textContent.trim() === '') t.innerHTML = '';
+  });
+  var pb = document.getElementById('print-btn');
+  if (pb) pb.addEventListener('click', function(){ window.print(); });
+  // подсветка активного пункта навигации
+  var links = [].slice.call(document.querySelectorAll('.topnav a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = 0;
+    secs.forEach(function(s, i){ if (s && s.getBoundingClientRect().top + window.scrollY <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  var t; window.addEventListener('scroll', function(){ if (t) return; t = setTimeout(function(){ t = null; onScroll(); }, 80); }, { passive: true });
+  onScroll();
+})();
+</script>
+<script type="module">
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  function show(el){ el.classList.add('shown'); el.style.opacity = 1; el.style.transform = 'none'; }
+  if (reduce || !document.documentElement.classList.contains('js-anim')) { els.forEach(show); return; }
+  function fallback(){
+    if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function(e){ io.observe(e); });
+  }
+  window.addEventListener('beforeprint', function(){ els.forEach(show); });
+  // страховка от быстрой прокрутки и переходов по якорям: всё, что выше нижнего края экрана, показываем
+  var st;
+  window.addEventListener('scroll', function(){
+    if (st) return;
+    st = setTimeout(function(){
+      st = null;
+      els.forEach(function(el){ if (!el.classList.contains('shown') && el.getBoundingClientRect().top < window.innerHeight) show(el); });
+    }, 250);
+  }, { passive: true });
+  import('https://cdn.jsdelivr.net/npm/motion@11/+esm').then(function(m){
+    window.__motionOk = true;
+    var animate = m.animate, inView = m.inView, stagger = m.stagger;
+    var target = function(arg){ return (arg && arg.target) || arg; };
+    inView('.reveal', function(arg){
+      var el = target(arg);
+      if (!el || !el.classList) return;
+      var i = [].indexOf.call(el.parentElement.children, el);
+      el.classList.add('shown');
+      animate(el, { opacity: [0, 1], y: [20, 0] }, { duration: 0.45, delay: Math.min(i, 5) * 0.04, ease: [0.22, 1, 0.36, 1] });
+    }, { margin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.btn').forEach(function(b){
+      b.addEventListener('pointerdown', function(){ animate(b, { scale: 0.97 }, { duration: 0.12 }); });
+      ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+        b.addEventListener(ev, function(){ animate(b, { scale: 1 }, { duration: 0.18 }); });
+      });
+    });
+  }).catch(fallback);
+})();
+</script>
+</body>
+</html>
