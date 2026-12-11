@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genki Explorer, Native Basic и Native Premium — сравнение страховок</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="description" content="Сравнение международных медицинских страховок Genki: цены в долларах, франшиза, лимиты, ожидание, исключения и рекомендация.">
+<script>document.documentElement.classList.add('js-anim')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000;--card:#121212;--sub:#1A1A1A;--head:#1F1F1F;--line:#262626;--line2:#3A3A3A;
+  --ink:#F5F5F5;--white:#fff;--muted:#C4C4C8;--label:#8E8E93;
+  --pos:#5BD08C;--pos-bg:#0D2016;--pos-line:#1D4A30;
+  --neg:#EA6A6A;--neg-bg:#241010;--neg-line:#4D1B1B;
+  --warn:#F2A65A;--warn-bg:#261A0B;--warn-line:#5C3D16;
+  --basic:#9A9AA0;--prem:#F5F5F5;
+  --r:16px;--r-sm:10px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--white);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--white)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--white);outline-offset:3px;border-radius:6px}
+h1,h2,h3{color:var(--white);line-height:1.2;margin:0}
+p{margin:0 0 12px}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;z-index:100;background:#fff;color:#000;padding:8px 12px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* навигация */
+nav.topnav{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:1120px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.topnav-inner::-webkit-scrollbar{display:none}
+.topnav-inner a{flex:none;color:var(--label);padding:14px 11px;font-size:14px;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none;transition:color .2s}
+.topnav-inner a:hover{color:#fff}
+.topnav-inner a.active{color:#fff;border-bottom-color:#fff}
+
+/* шапка */
+header.hero{padding:56px 0 28px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--label);margin-bottom:14px}
+h1{font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-.02em;max-width:900px}
+h1 span{color:var(--muted)}
+.lead{color:var(--muted);font-size:18px;max-width:760px;margin-top:14px}
+.rate{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;font-size:14px;color:var(--muted)}
+.rate b{color:#fff;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.tile .k{font-size:13px;color:var(--label);font-weight:500}
+.tile .v{font-size:clamp(28px,3.4vw,38px);font-weight:800;color:#fff;letter-spacing:-.02em;margin-top:6px;line-height:1.1}
+.tile .v small{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
+.tile .s{font-size:14px;color:var(--muted);margin-top:6px}
+.tile.neg .v{color:var(--neg)}
+
+/* секции */
+section.wrap{padding:56px 20px 8px;scroll-margin-top:56px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-n{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;background:#fff;color:#000;font-weight:800;font-size:15px;border-radius:7px;flex:none;transform:translateY(-3px)}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.015em}
+.sec-sub{color:var(--muted);margin:0 0 22px;max-width:820px}
+h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mt{margin-top:14px}.mt2{margin-top:22px}
+.small{font-size:14px;color:var(--muted)}
+.lbl{font-size:13px;color:var(--label)}
+
+/* смысловые блоки */
+.note{display:flex;gap:12px;align-items:flex-start;border-radius:var(--r-sm);padding:14px 16px;font-size:15px;border:1px solid}
+.note svg{margin-top:3px}
+.note p{margin:0}
+.note.warn{background:var(--warn-bg);border-color:var(--warn-line);color:#F7D7B3}
+.note.warn svg,.note.warn b{color:var(--warn)}
+.note.pos{background:var(--pos-bg);border-color:var(--pos-line);color:#CDEFD9}
+.note.pos svg,.note.pos b{color:var(--pos)}
+.note.neg{background:var(--neg-bg);border-color:var(--neg-line);color:#F5CACA}
+.note.neg svg,.note.neg b{color:var(--neg)}
+.note.info{background:var(--sub);border-color:var(--line2);color:var(--muted)}
+.note.info b{color:#fff}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.tag.pos{color:var(--pos);background:var(--pos-bg);border-color:var(--pos-line)}
+.tag.neg{color:var(--neg);background:var(--neg-bg);border-color:var(--neg-line)}
+.tag.warn{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-line)}
+.tag.mute{color:var(--muted);background:var(--sub);border-color:var(--line2)}
+.yes{color:var(--pos);font-weight:600}
+.no{color:var(--neg);font-weight:600}
+.lim{color:var(--warn);font-weight:600}
+.na{color:var(--label)}
+
+/* итог */
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vd{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px}
+.vd.main{border-color:#5A5A5F;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
+.vd .t{font-size:13px;font-weight:600;color:var(--label);text-transform:uppercase;letter-spacing:.06em}
+.vd .h{font-size:20px;font-weight:800;color:#fff;line-height:1.25}
+.vd .p{font-size:30px;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.1}
+.vd .p small{font-size:14px;color:var(--muted);font-weight:600;letter-spacing:0}
+.vd ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.vd li{margin:3px 0}
+
+/* цены */
+.agebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.agebar .lbl{margin-right:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{appearance:none;border:1px solid var(--line2);background:var(--sub);color:var(--muted);font:600 14px Inter,system-ui,sans-serif;padding:10px 14px;min-height:44px;border-radius:10px;cursor:pointer;transition:background .2s,color .2s,border-color .2s;touch-action:manipulation}
+.seg button:hover{color:#fff;border-color:#5A5A5F}
+.seg button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;transition:transform .25s var(--ease),box-shadow .25s}
+.plan:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.plan,.pc,.card,.vd,.tile{min-width:0}
+.plan-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.plan-h .tag{white-space:normal}
+.plan-h h3{font-size:22px;margin:0}
+.plan-h .small{margin-top:2px}
+.prow{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
+.prow:first-of-type{border-top:0}
+.prow .d{font-size:14px;color:var(--muted);font-weight:600;white-space:nowrap}
+.prow .d small{display:block;font-weight:400;color:var(--label);font-size:12px}
+.price{font-size:clamp(34px,4.6vw,48px);font-weight:800;color:#fff;letter-spacing:-.025em;line-height:1}
+.price small{font-size:16px;color:var(--muted);font-weight:600;letter-spacing:0;margin-left:4px}
+.price.na-price{font-size:20px;color:var(--label);font-weight:600;letter-spacing:0}
+.psub{grid-column:2;font-size:15px;color:var(--muted)}
+.psub b{color:#fff;font-weight:700}
+
+/* полосы */
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:170px 1fr 120px;gap:12px;align-items:center;font-size:14px}
+.bar .n{color:var(--muted)}
+.bar .track{height:14px;background:var(--head);border-radius:999px;overflow:hidden}
+.bar .fill{display:block;height:100%;border-radius:999px;transform-origin:left center;transition:width .45s var(--ease)}
+.bar .fill.b{background:var(--basic)}
+.bar .fill.p{background:var(--prem)}
+.bar .fill.best{background:var(--pos)}
+.bar .v{text-align:right;font-weight:700;color:#fff}
+.bar.is-best .n{color:var(--pos);font-weight:600}
+.bar.is-best .v{color:var(--pos)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* таблицы */
+.tw{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{background:var(--head);color:#fff;text-align:left;font-weight:700;padding:13px 14px;font-size:14px;vertical-align:bottom}
+tbody td,tbody th{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;text-align:left}
+tbody th{font-weight:600;color:#fff}
+tbody tr:hover td,tbody tr:hover th{background:#161616}
+td.r,th.r{text-align:right}
+th .sub{display:block;font-weight:500;color:var(--label);font-size:12px}
+td .sub{display:block;color:var(--label);font-size:13px}
+.big{font-size:18px;font-weight:800;color:#fff}
+.diffp{color:var(--neg);font-weight:700}
+.colx{color:var(--label)}
+
+/* плюсы и минусы */
+.pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px}
+.pc-h{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pc-h h3{margin:0;font-size:21px}
+.pc-price{font-size:15px;color:var(--muted)}
+.pc-price b{font-size:26px;color:#fff;font-weight:800;letter-spacing:-.02em}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.list li{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.5}
+.list li svg{margin-top:2px}
+.list.pos li svg{color:var(--pos)}
+.list.neg li svg{color:var(--neg)}
+.list.warn li svg{color:var(--warn)}
+.list.pos li{color:#D7F2E1}
+.list.neg li{color:#F5D2D2}
+.list.warn li{color:#F7DFC4}
+.grp-t{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.grp-t.pos{color:var(--pos)}.grp-t.neg{color:var(--neg)}.grp-t.warn{color:var(--warn)}
+
+/* калькулятор */
+.calc-in{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-bottom:18px}
+.calc-in label{font-weight:600;color:#fff}
+.calc-in output{font-size:26px;font-weight:800;color:#fff;min-width:170px}
+.calc-in output small{font-size:14px;color:var(--muted);font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1 1 280px;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--line2);border-radius:999px}
+input[type=range]::-moz-range-track{height:6px;background:var(--line2);border-radius:999px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-9px;border:0}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{appearance:none;border:1px solid var(--line2);background:var(--sub);color:var(--muted);font:600 13px Inter,system-ui,sans-serif;padding:8px 12px;min-height:40px;border-radius:9px;cursor:pointer}
+.presets button:hover{color:#fff}
+
+/* ожидание */
+.tl{display:flex;flex-direction:column;gap:10px}
+.tl-row{display:grid;grid-template-columns:260px 1fr;gap:14px;align-items:center;font-size:14px}
+.tl-row .n{color:var(--ink)}
+.tl-row .n span{display:block;color:var(--label);font-size:12px}
+.tl-track{position:relative;height:26px;background:var(--head);border-radius:7px;overflow:hidden}
+.tl-fill{position:absolute;left:0;top:0;bottom:0;background:var(--warn-bg);border-right:3px solid var(--warn);display:flex;align-items:center;padding-left:10px;color:var(--warn);font-weight:700;font-size:13px;white-space:nowrap}
+.tl-scale{display:grid;grid-template-columns:260px 1fr;gap:14px;font-size:12px;color:var(--label)}
+.tl-scale div:last-child{display:flex;justify-content:space-between}
+
+/* окупаемость */
+.pay{position:relative}
+.pay .bar{grid-template-columns:230px 1fr 130px}
+.pay-mark{position:absolute;top:-8px;bottom:-8px;width:0;border-left:2px dashed var(--neg)}
+.pay-mark span{position:absolute;top:-22px;left:6px;font-size:12px;color:var(--neg);font-weight:700;white-space:nowrap;z-index:2;background:var(--card);padding:0 4px}
+.pay-wrap{position:relative;padding-top:20px}
+.pay .bar .n,.pay .bar .v{position:relative;z-index:1;background:var(--card)}
+
+.excl{columns:2;column-gap:28px;margin:0;padding:0;list-style:none}
+.excl li{break-inside:avoid;display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px;color:#F5D2D2}
+.excl li svg{color:var(--neg);margin-top:3px}
+
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:15px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;background:#fff;color:#000;font-weight:800;border-radius:7px;font-size:14px}
+
+.src{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.src li{padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm)}
+.src li span{display:block;color:var(--label);font-size:13px;margin-top:2px}
+footer{padding:40px 0 60px;color:var(--label);font-size:13px}
+
+/* анимации: контент виден по умолчанию */
+.reveal{opacity:1}
+.js-anim .reveal{opacity:0}
+
+@media (max-width:980px){
+  .tiles{grid-template-columns:1fr 1fr}
+  .verdict,.grid3{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  section.wrap{padding:44px 16px 4px}
+  header.hero{padding:36px 0 16px}
+  .plans,.grid2{grid-template-columns:1fr}
+  .prow{grid-template-columns:1fr;gap:4px}
+  .psub{grid-column:1}
+  .bar{grid-template-columns:1fr 96px;grid-template-areas:"n v" "t t";gap:4px 10px}
+  .bar .n{grid-area:n}.bar .v{grid-area:v}.bar .track{grid-area:t}
+  .pay .bar{grid-template-columns:1fr 110px}
+  .tl-row,.tl-scale{grid-template-columns:1fr}
+  .tl-scale div:first-child{display:none}
+  .excl{columns:1}
+  /* таблицы превращаются в карточки */
+  table.stack thead{display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td,table.stack th{display:block;width:100%}
+  table.stack tr{padding:12px 14px;border-top:1px solid var(--line)}
+  table.stack tbody tr:first-child{border-top:0}
+  table.stack tbody th{padding:0 0 6px;border:0;font-size:16px}
+  table.stack td{position:relative;padding:4px 0 4px 118px;border:0;text-align:left;min-height:30px}
+  table.stack td.r{text-align:left}
+  table.stack td::before{content:attr(data-l);position:absolute;left:0;top:6px;width:108px;color:var(--label);font-size:13px;font-weight:600;line-height:1.35}
+  table.stack tbody tr:hover td,table.stack tbody tr:hover th{background:transparent}
+}
+@media (max-width:420px){
+  .tiles{grid-template-columns:1fr}
+  .seg button{padding:10px 11px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .js-anim .reveal{opacity:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#itog">К содержанию</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+</svg>
+
+<nav class="topnav" aria-label="Разделы">
+  <div class="topnav-inner">
+    <a href="#itog">Итог</a>
+    <a href="#ceny">Цены</a>
+    <a href="#raznica">Разница</a>
+    <a href="#sravnenie">Сравнение</a>
+    <a href="#limity">Лимиты</a>
+    <a href="#plusy">Плюсы и минусы</a>
+    <a href="#franshiza">Франшиза</a>
+    <a href="#ogranicheniya">Ограничения</a>
+    <a href="#bolezni">Болезни</a>
+    <a href="#reshenie">Решение</a>
+    <a href="#istochniki">Источники</a>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">Международная медицинская страховка · <a href="https://genki.world" target="_blank" rel="noopener">Genki</a></div>
+  <h1>Explorer, Native Basic и Native Premium: <span>что брать и сколько это стоит</span></h1>
+  <p class="lead">Цены в долларах для возраста 25–34 лет, до медицинской анкеты. Другие возрасты переключаются в разделе «Цены».</p>
+  <div class="rate"><svg class="i"><use href="#i-info"/></svg><span>Курс: <b class="num">1 € = 1,0855 $</b> — референсный курс <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html" target="_blank" rel="noopener">ЕЦБ</a> на 10.12.2026</span></div>
+
+  <div class="tiles">
+    <div class="tile reveal">
+      <div class="k">Native Basic, франшиза 0 €</div>
+      <div class="v num">$214,93 <small>/мес</small></div>
+      <div class="s num">$2 579,15 в год · 198 €/мес</div>
+    </div>
+    <div class="tile reveal">
+      <div class="k">Native Premium, франшиза 0 €</div>
+      <div class="v num">$322,39 <small>/мес</small></div>
+      <div class="s num">$3 868,72 в год · 297 €/мес</div>
+    </div>
+    <div class="tile neg reveal">
+      <div class="k">Premium дороже Basic</div>
+      <div class="v num">+50% </div>
+      <div class="s num">+$107,46 в месяц · +$1 289,57 в год</div>
+    </div>
+    <div class="tile reveal">
+      <div class="k">Explorer (старый полис)</div>
+      <div class="v" style="font-size:24px">Не продаётся</div>
+      <div class="s">Новым клиентам закрыт, цены в сертификате нет</div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 1. ИТОГ -->
+<section id="itog" class="wrap">
+  <div class="sec-h"><span class="sec-n">1</span><h2>Итог</h2></div>
+  <p class="sec-sub">Короткий ответ. Расчёты и условия — в разделах ниже.</p>
+  <div class="verdict">
+    <div class="vd main reveal">
+      <div class="t">Базовый выбор</div>
+      <div class="h">Native Basic, франшиза 0 €</div>
+      <div class="p num">$214,93 <small>/мес · $2 579,15/год</small></div>
+      <ul>
+        <li>Врачи, диагностика, операции, стационар, лекарства, хронические болезни</li>
+        <li>Франшиза 0 € выгоднее, если амбулаторных расходов за год больше 252 € (против 500 €) или 396 € (против 1 000 €)</li>
+      </ul>
+    </div>
+    <div class="vd reveal">
+      <div class="t">Доплачивать, если нужно</div>
+      <div class="h">Native Premium, франшиза 0 €</div>
+      <div class="p num">$322,39 <small>/мес · $3 868,72/год</small></div>
+      <ul>
+        <li>Доплата к Basic: +$107,46 в месяц, +$1 289,57 в год</li>
+        <li>Зубы (до 3 000 €/год), психотерапия, беременность, очки</li>
+        <li>Жизнь в стране гражданства больше 182 дней</li>
+        <li>Только ради профилактики доплата не окупается</li>
+      </ul>
+    </div>
+    <div class="vd reveal">
+      <div class="t">Explorer</div>
+      <div class="h">Старый полис, замена — Native</div>
+      <ul>
+        <li>Новым клиентам не продаётся, срок — до 2 лет по сертификату</li>
+        <li>Native оформлять заранее: начало через 7–90 дней после заявки</li>
+        <li>Старые выплаты не гарантируют покрытие тех же болезней в Native</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ЦЕНЫ -->
+<section id="ceny" class="wrap">
+  <div class="sec-h"><span class="sec-n">2</span><h2>Стоимость в долларах</h2></div>
+  <p class="sec-sub">Месяц и год для каждой франшизы. Год = месячный взнос × 12, затем пересчёт по курсу 1,0855. Genki списывает деньги каждый месяц и только в евро, поэтому сумма в долларах на карте зависит от курса в день списания.</p>
+
+  <div class="agebar" role="group" aria-label="Возраст на дату начала страховки">
+    <span class="lbl">Возраст на дату начала:</span>
+    <div class="seg" id="ageSeg">
+      <button type="button" data-age="0" aria-pressed="false">до 19</button>
+      <button type="button" data-age="1" aria-pressed="false">20–24</button>
+      <button type="button" data-age="2" aria-pressed="true">25–34</button>
+      <button type="button" data-age="3" aria-pressed="false">35–39</button>
+      <button type="button" data-age="4" aria-pressed="false">40–44</button>
+      <button type="button" data-age="5" aria-pressed="false">45–49</button>
+      <button type="button" data-age="6" aria-pressed="false">50–54</button>
+      <button type="button" data-age="7" aria-pressed="false">55</button>
+    </div>
+  </div>
+
+  <div class="plans">
+    <article class="plan reveal" aria-labelledby="pb-h">
+      <div class="plan-h"><div><h3 id="pb-h">Native Basic</h3><div class="small">Лимит 1 000 000 € в год</div></div><span class="tag mute">Лечение болезней и травм</span></div>
+      <div class="prow"><div class="d">Франшиза 0 €<small>в год</small></div><div class="price num" data-p="b0">$214,93<small>/мес</small></div><div class="psub num" data-s="b0"><b>$2 579,15</b> в год · 198 €/мес</div></div>
+      <div class="prow"><div class="d">Франшиза 500 €<small>в год</small></div><div class="price num" data-p="b1">$192,13<small>/мес</small></div><div class="psub num" data-s="b1"><b>$2 305,60</b> в год · 177 €/мес</div></div>
+      <div class="prow"><div class="d">Франшиза 1 000 €<small>в год</small></div><div class="price num" data-p="b2">$179,11<small>/мес</small></div><div class="psub num" data-s="b2"><b>$2 149,29</b> в год · 165 €/мес</div></div>
+    </article>
+    <article class="plan reveal" aria-labelledby="pp-h">
+      <div class="plan-h"><div><h3 id="pp-h">Native Premium</h3><div class="small">Лимит 3 500 000 € в год</div></div><span class="tag mute">+ зубы, профилактика, психотерапия</span></div>
+      <div class="prow"><div class="d">Франшиза 0 €<small>в год</small></div><div class="price num" data-p="p0">$322,39<small>/мес</small></div><div class="psub num" data-s="p0"><b>$3 868,72</b> в год · 297 €/мес</div></div>
+      <div class="prow"><div class="d">Франшиза 500 €<small>в год</small></div><div class="price num" data-p="p1">$289,83<small>/мес</small></div><div class="psub num" data-s="p1"><b>$3 477,94</b> в год · 267 €/мес</div></div>
+      <div class="prow"><div class="d">Франшиза 1 000 €<small>в год</small></div><div class="price num" data-p="p2">$267,03<small>/мес</small></div><div class="psub num" data-s="p2"><b>$3 204,40</b> в год · 246 €/мес</div></div>
+    </article>
+  </div>
+
+  <div class="card mt reveal">
+    <h3>Ежемесячный взнос, $ <span class="small" id="barsAge">· 25–34 года</span></h3>
+    <div class="bars" id="priceBars" role="img" aria-label="Ежемесячный взнос по тарифам и франшизам">
+      <div class="bar"><span class="n">Basic · 0 €</span><span class="track"><span class="fill b" style="width:66.67%"></span></span><span class="v num">$214,93</span></div>
+      <div class="bar"><span class="n">Basic · 500 €</span><span class="track"><span class="fill b" style="width:59.60%"></span></span><span class="v num">$192,13</span></div>
+      <div class="bar"><span class="n">Basic · 1 000 €</span><span class="track"><span class="fill b" style="width:55.56%"></span></span><span class="v num">$179,11</span></div>
+      <div class="bar"><span class="n">Premium · 0 €</span><span class="track"><span class="fill p" style="width:100%"></span></span><span class="v num">$322,39</span></div>
+      <div class="bar"><span class="n">Premium · 500 €</span><span class="track"><span class="fill p" style="width:89.90%"></span></span><span class="v num">$289,83</span></div>
+      <div class="bar"><span class="n">Premium · 1 000 €</span><span class="track"><span class="fill p" style="width:82.83%"></span></span><span class="v num">$267,03</span></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--basic)"></i>Native Basic</span><span><i style="background:var(--prem)"></i>Native Premium</span></div>
+  </div>
+
+  <div class="grid2 mt">
+    <div class="note warn reveal"><svg class="i"><use href="#i-warn"/></svg><p><b>Цена до медицинской анкеты.</b> По ответам страховщик принимает без изменений, повышает цену, исключает диагноз или отказывает. Окончательная цена — только после анкеты.</p></div>
+    <div class="note warn reveal"><svg class="i"><use href="#i-warn"/></svg><p><b>Цена не фиксирована.</b> При ежегодном продлении растёт с переходом в следующую возрастную группу. Раз в год страховщик может пересчитать цены всем клиентам, предупредив минимум за месяц.</p></div>
+    <div class="note info reveal"><svg class="i"><use href="#i-info"/></svg><p><b>Годовой оплаты со скидкой нет.</b> На страницах тарифа и в условиях нет ни скидки за год, ни промокодов; до страницы заказа предлагается только помесячная оплата. Годовые суммы выше — это 12 месячных взносов.</p></div>
+    <div class="note info reveal" id="p500note" hidden><svg class="i"><use href="#i-info"/></svg><p><b>Premium с франшизой 500 €</b> в открытых источниках опубликован только для 25–34 лет. Для выбранного возраста — в <a href="https://genki.world/products/native" target="_blank" rel="noopener">калькуляторе Genki</a>.</p></div>
+  </div>
+</section>
+
+<!-- 3. РАЗНИЦА -->
+<section id="raznica" class="wrap">
+  <div class="sec-h"><span class="sec-n">3</span><h2>Разница Premium и Basic</h2></div>
+  <p class="sec-sub">25–34 года. Процент — насколько Premium дороже Basic с той же франшизой.</p>
+  <div class="tw reveal">
+    <table class="stack">
+      <thead><tr><th>Франшиза</th><th class="r">Basic<span class="sub">$/мес</span></th><th class="r">Premium<span class="sub">$/мес</span></th><th class="r">Разница<span class="sub">$/мес</span></th><th class="r">Разница<span class="sub">$/год</span></th><th class="r">Разница<span class="sub">%</span></th></tr></thead>
+      <tbody class="num">
+        <tr><th>0 €</th><td class="r" data-l="Basic">$214,93</td><td class="r" data-l="Premium">$322,39</td><td class="r big" data-l="В месяц">+$107,46</td><td class="r big" data-l="В год">+$1 289,57</td><td class="r diffp" data-l="Дороже на">+50,0%</td></tr>
+        <tr><th>500 €</th><td class="r" data-l="Basic">$192,13</td><td class="r" data-l="Premium">$289,83</td><td class="r big" data-l="В месяц">+$97,70</td><td class="r big" data-l="В год">+$1 172,34</td><td class="r diffp" data-l="Дороже на">+50,8%</td></tr>
+        <tr><th>1 000 €</th><td class="r" data-l="Basic">$179,11</td><td class="r" data-l="Premium">$267,03</td><td class="r big" data-l="В месяц">+$87,93</td><td class="r big" data-l="В год">+$1 055,11</td><td class="r diffp" data-l="Дороже на">+49,1%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card mt2 reveal">
+    <h3>Доплата за Premium по возрастам, франшиза 0 €</h3>
+    <div class="bars">
+      <div class="bar"><span class="n">до 19 лет</span><span class="track"><span class="fill p" style="width:29.03%"></span></span><span class="v num">+$58,62 · 32,1%</span></div>
+      <div class="bar"><span class="n">20–24</span><span class="track"><span class="fill p" style="width:51.61%"></span></span><span class="v num">+$104,21 · 50,8%</span></div>
+      <div class="bar"><span class="n">25–34</span><span class="track"><span class="fill p" style="width:53.23%"></span></span><span class="v num">+$107,46 · 50,0%</span></div>
+      <div class="bar"><span class="n">35–39</span><span class="track"><span class="fill p" style="width:50.00%"></span></span><span class="v num">+$100,95 · 40,8%</span></div>
+      <div class="bar"><span class="n">40–44</span><span class="track"><span class="fill p" style="width:72.58%"></span></span><span class="v num">+$146,54 · 52,3%</span></div>
+      <div class="bar"><span class="n">45–49</span><span class="track"><span class="fill p" style="width:80.65%"></span></span><span class="v num">+$162,82 · 46,3%</span></div>
+      <div class="bar"><span class="n">50–54</span><span class="track"><span class="fill p" style="width:96.77%"></span></span><span class="v num">+$195,39 · 43,8%</span></div>
+      <div class="bar"><span class="n">55</span><span class="track"><span class="fill p" style="width:100%"></span></span><span class="v num">+$201,90 · 35,0%</span></div>
+    </div>
+    <p class="small mt">Значения — доплата в месяц и процент к Basic. За год: умножить на 12 (для 25–34 лет — $1 289,57).</p>
+  </div>
+</section>
+
+<!-- 4. СРАВНЕНИЕ -->
+<section id="sravnenie" class="wrap">
+  <div class="sec-h"><span class="sec-n">4</span><h2>Сравнительная таблица</h2></div>
+  <p class="sec-sub">Explorer — по старому сертификату (полных условий в нём нет). Native — по <a href="https://genki.world/products/native/insurance-conditions" target="_blank" rel="noopener">условиям страхования</a> от 1 сентября 2026 и <a href="https://genki.world/products/native/table-of-benefits" target="_blank" rel="noopener">таблице выплат</a>.</p>
+  <div class="tw reveal">
+    <table class="stack">
+      <thead><tr><th style="width:24%">Параметр</th><th>Explorer <span class="sub">старый полис</span></th><th>Native Basic</th><th>Native Premium</th></tr></thead>
+      <tbody>
+        <tr><th>Статус</th><td data-l="Explorer"><span class="no">Не продаётся</span></td><td data-l="Basic"><span class="yes">Продаётся</span></td><td data-l="Premium"><span class="yes">Продаётся</span></td></tr>
+        <tr><th>Цена, 25–34 года, франшиза 0 €</th><td data-l="Explorer" class="na">В сертификате нет</td><td data-l="Basic" class="num"><b>$214,93/мес</b><span class="sub">$2 579,15/год</span></td><td data-l="Premium" class="num"><b>$322,39/мес</b><span class="sub">$3 868,72/год</span></td></tr>
+        <tr><th>Общий лимит</th><td data-l="Explorer">Без общего лимита (по сертификату)</td><td data-l="Basic" class="num">1 000 000 € в год<span class="sub">$1 085 500</span></td><td data-l="Premium" class="num"><span class="yes">3 500 000 € в год</span><span class="sub">$3 799 250</span></td></tr>
+        <tr><th>Срок</th><td data-l="Explorer"><span class="lim">До 2 лет</span></td><td data-l="Basic"><span class="yes">Бессрочно</span></td><td data-l="Premium"><span class="yes">Бессрочно</span></td></tr>
+        <tr><th>Возраст вступления</th><td data-l="Explorer" class="na">Нет данных</td><td data-l="Basic">До 55 лет на дату начала</td><td data-l="Premium">До 55 лет на дату начала</td></tr>
+        <tr><th>Франшиза</th><td data-l="Explorer"><span class="lim">За каждый случай</span><span class="sub">размер в сертификате не указан</span></td><td data-l="Basic">0 / 500 / 1 000 € в год<span class="sub">не применяется к стационару</span></td><td data-l="Premium">0 / 500 / 1 000 € в год<span class="sub">не применяется к стационару</span></td></tr>
+        <tr><th>Врачи и стационар</th><td data-l="Explorer">Да</td><td data-l="Basic"><span class="yes">Да</span></td><td data-l="Premium"><span class="yes">Да</span></td></tr>
+        <tr><th>МРТ, КТ, рентген, анализы</th><td data-l="Explorer" class="na">По условиям договора</td><td data-l="Basic"><span class="yes">Да</span>, по назначению врача</td><td data-l="Premium"><span class="yes">Да</span>, по назначению врача</td></tr>
+        <tr><th>Хронические болезни</th><td data-l="Explorer" class="na">Нужны полные условия</td><td data-l="Basic"><span class="yes">Да</span>, если не исключены при оформлении</td><td data-l="Premium"><span class="yes">Да</span>, если не исключены при оформлении</td></tr>
+        <tr><th>Рецептурные лекарства</th><td data-l="Explorer" class="na">По условиям договора</td><td data-l="Basic"><span class="yes">Да</span>, до цены дженерика</td><td data-l="Premium"><span class="yes">Да</span>, до цены дженерика</td></tr>
+        <tr><th>Реабилитация</th><td data-l="Explorer" class="na">Не уточнено</td><td data-l="Basic">20 дней в год</td><td data-l="Premium"><span class="yes">30 дней в год</span></td></tr>
+        <tr><th>Палата</th><td data-l="Explorer" class="na">Не уточнено</td><td data-l="Basic">Общая</td><td data-l="Premium"><span class="yes">Одноместная</span></td></tr>
+        <tr><th>Стоматология</th><td data-l="Explorer"><span class="lim">Экстренно до 500 € за случай</span><span class="sub">после несчастного случая до 1 000 €</span></td><td data-l="Basic"><span class="no">Нет</span></td><td data-l="Premium"><span class="yes">До 3 000 € в год</span></td></tr>
+        <tr><th>Психиатр, психотерапевт амбулаторно</th><td data-l="Explorer"><span class="lim">Первичное лечение до 1 500 €</span></td><td data-l="Basic"><span class="no">Нет</span></td><td data-l="Premium"><span class="yes">Да</span>, с согласованием</td></tr>
+        <tr><th>Страна гражданства (кроме США)</th><td data-l="Explorer" class="na">Не уточнено</td><td data-l="Basic"><span class="lim">182 дня</span><span class="sub">после 91 дня подряд вне страны</span></td><td data-l="Premium"><span class="yes">Без ограничения по дням</span></td></tr>
+        <tr><th>США</th><td data-l="Explorer" class="na">Не уточнено</td><td data-l="Basic"><span class="lim">Только экстренно, до 250 000 € в год</span></td><td data-l="Premium"><span class="lim">Только экстренно, до 500 000 € в год</span></td></tr>
+        <tr><th>Страховщик / выплаты</th><td data-l="Explorer"><a href="https://www.allianzcare.com/" target="_blank" rel="noopener">Allianz Worldwide Care</a> / <a href="https://www.dr-walter.com/" target="_blank" rel="noopener">DR-WALTER</a></td><td data-l="Basic"><a href="https://www.squarelife.eu/" target="_blank" rel="noopener">Squarelife</a></td><td data-l="Premium"><a href="https://www.squarelife.eu/" target="_blank" rel="noopener">Squarelife</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 5. ЛИМИТЫ -->
+<section id="limity" class="wrap">
+  <div class="sec-h"><span class="sec-n">5</span><h2>Лимиты по категориям услуг</h2></div>
+  <p class="sec-sub">Где отдельного лимита нет, действует общий лимит тарифа. Суммы в долларах — по курсу 1,0855.</p>
+  <div class="tw reveal">
+    <table class="stack">
+      <thead><tr><th style="width:26%">Категория</th><th>Explorer</th><th>Native Basic</th><th>Native Premium</th></tr></thead>
+      <tbody>
+        <tr><th>Врачи, диагностика, операции, лекарства, материалы</th><td data-l="Explorer" class="na">По условиям договора</td><td data-l="Basic">В пределах 1 000 000 €</td><td data-l="Premium">В пределах 3 500 000 €</td></tr>
+        <tr><th>Онкология, трансплантация, паллиативная помощь, интенсивная терапия</th><td data-l="Explorer" class="na">Нет данных</td><td data-l="Basic"><span class="yes">Да</span></td><td data-l="Premium"><span class="yes">Да</span></td></tr>
+        <tr><th>Реабилитация (ЛФК, кардио, лёгочная, логопед, эрготерапия)</th><td data-l="Explorer" class="na">Не уточнено</td><td data-l="Basic">20 дней в год</td><td data-l="Premium">30 дней в год</td></tr>
+        <tr><th>Уход на дому</th><td data-l="Explorer" class="na">Нет данных</td><td data-l="Basic"><span class="lim">Только при угрозе жизни</span></td><td data-l="Premium">При угрозе жизни или вместо стационара, с согласованием</td></tr>
+        <tr><th>Скорая, перевозка в другую страну, репатриация</th><td data-l="Explorer" class="na">Нет данных</td><td data-l="Basic"><span class="yes">Да</span></td><td data-l="Premium"><span class="yes">Да</span></td></tr>
+        <tr><th>Профилактика: чекапы, скрининги, анализы, вакцинация</th><td data-l="Explorer" class="na">Нет данных</td><td data-l="Basic"><span class="no">Нет</span></td><td data-l="Premium" class="num"><b>500 € в год</b><span class="sub">$542,75</span></td></tr>
+        <tr><th>Стоматология</th><td data-l="Explorer" class="num">Экстренно до 500 € за случай ($542,75); после несчастного случая до 1 000 € ($1 085,50)</td><td data-l="Basic"><span class="no">Нет</span></td><td data-l="Premium" class="num"><b>3 000 € в год</b><span class="sub">$3 256,50; чистка — до 200 € ($217,10) внутри лимита</span></td></tr>
+        <tr><th>Очки и контактные линзы</th><td data-l="Explorer" class="na">Нет данных</td><td data-l="Basic"><span class="no">Нет</span></td><td data-l="Premium" class="num"><b>250 € в год</b><span class="sub">$271,38</span></td></tr>
+        <tr><th>Обследование глаз и ушей по симптомам</th><td data-l="Explorer" class="na">Нет данных</td><td data-l="Basic"><span class="yes">Да</span></td><td data-l="Premium"><span class="yes">Да</span></td></tr>
+        <tr><th>Массаж, остеопатия, акупунктура, хиропрактика, гомеопатия</th><td data-l="Explorer" class="na">Нет данных</td><td data-l="Basic"><span class="no">Нет</span></td><td data-l="Premium" class="num"><b>500 € в год</b><span class="sub">$542,75; по назначению или с согласованием</span></td></tr>
+        <tr><th>Психиатр, психотерапевт, приложения для терапии</th><td data-l="Explorer" class="num">Первичное амбулаторное лечение до 1 500 € ($1 628,25)</td><td data-l="Basic"><span class="no">Нет</span></td><td data-l="Premium">Отдельного лимита нет; с согласованием</td></tr>
+        <tr><th>Психиатрический стационар</th><td data-l="Explorer" class="num">Экстренно при впервые возникшем расстройстве до 20 000 € ($21 710)</td><td data-l="Basic"><span class="yes">Да</span></td><td data-l="Premium"><span class="yes">Да</span></td></tr>
+        <tr><th>Беременность и роды</th><td data-l="Explorer" class="na">Нет данных</td><td data-l="Basic"><span class="lim">Только тяжёлые осложнения с угрозой жизни и прерывание по показаниям</span></td><td data-l="Premium"><span class="yes">Полностью</span><span class="sub">курсы и послеродовые упражнения — до 500 € ($542,75) за беременность</span></td></tr>
+        <tr><th>Приезд родственника к госпитализированному</th><td data-l="Explorer" class="na">Нет данных</td><td data-l="Basic" class="num">До 5 000 € в год ($5 427,50), при угрозе жизни, с согласованием</td><td data-l="Premium" class="num">До 5 000 € в год ($5 427,50), при угрозе жизни, с согласованием</td></tr>
+        <tr><th>Няня на время госпитализации</th><td data-l="Explorer" class="na">Нет данных</td><td data-l="Basic"><span class="no">Нет</span></td><td data-l="Premium" class="num">45 € ($48,85) в день, до 7 дней</td></tr>
+        <tr><th>США: общий лимит</th><td data-l="Explorer" class="na">Нет данных</td><td data-l="Basic" class="num">250 000 € в год ($271 375)</td><td data-l="Premium" class="num">500 000 € в год ($542 750)</td></tr>
+        <tr><th>США: долечивание после экстренного случая</th><td data-l="Explorer" class="na">Нет данных</td><td data-l="Basic" class="num">12 500 € ($13 568,75) за случай</td><td data-l="Premium" class="num">25 000 € ($27 137,50) за случай</td></tr>
+        <tr><th>Не покрывается ни одним Native</th><td data-l="Explorer" class="na">—</td><td data-l="Basic и Premium" colspan="2"><span class="no">Ортодонтия, отбеливание зубов, лазерная коррекция зрения, слуховые аппараты, «комфорт» в палате (ТВ, интернет, телефон), доулы</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6. ПЛЮСЫ И МИНУСЫ -->
+<section id="plusy" class="wrap">
+  <div class="sec-h"><span class="sec-n">6</span><h2>Плюсы и минусы</h2></div>
+  <p class="sec-sub"><span class="tag pos">Зелёный — преимущества</span> <span class="tag neg">Красный — недостатки</span> <span class="tag warn">Оранжевый — важные ограничения</span></p>
+  <div class="grid3">
+    <article class="pc reveal">
+      <div class="pc-h"><h3>Explorer</h3><span class="tag mute">Старый полис</span></div>
+      <div class="pc-price">Цена: <span class="na">в сертификате нет</span></div>
+      <div class="grp-t pos">Преимущества</div>
+      <ul class="list pos">
+        <li><svg class="i"><use href="#i-ok"/></svg>Без общего лимита по сертификату</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Экстренная стоматология до 500 € за случай, после несчастного случая до 1 000 €</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Психика: первичное амбулаторное лечение до 1 500 €, экстренный стационар до 20 000 €</li>
+      </ul>
+      <div class="grp-t neg">Недостатки</div>
+      <ul class="list neg">
+        <li><svg class="i"><use href="#i-x"/></svg>Новым клиентам не продаётся, срок до 2 лет</li>
+        <li><svg class="i"><use href="#i-x"/></svg>Франшиза за каждый случай: каждое мелкое обращение возмещается не полностью</li>
+        <li><svg class="i"><use href="#i-x"/></svg>В сертификате нет цены, размера франшизы и условий по диагностике, лекарствам и хроническим болезням</li>
+      </ul>
+      <div class="grp-t warn">Ограничения</div>
+      <ul class="list warn">
+        <li><svg class="i"><use href="#i-warn"/></svg>Реабилитация, палата и страна гражданства в сертификате не описаны — сверять по полному договору</li>
+      </ul>
+    </article>
+
+    <article class="pc reveal">
+      <div class="pc-h"><h3>Native Basic</h3><span class="tag mute">25–34, франшиза 0 €</span></div>
+      <div class="pc-price"><b class="num">$214,93</b> /мес · <span class="num">$2 579,15/год</span></div>
+      <div class="grp-t pos">Преимущества</div>
+      <ul class="list pos">
+        <li><svg class="i"><use href="#i-ok"/></svg>На 33% дешевле Premium при той же франшизе 0 €</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Бессрочно, после вступления нет предельного возраста; полис не прекращается из-за выплат</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Врачи, диагностика, операции, стационар, лекарства, хронические болезни, онкология, трансплантация</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Франшиза годовая и не применяется к госпитализации</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Все виды спорта, кроме профессионального; перевозка и репатриация</li>
+      </ul>
+      <div class="grp-t neg">Недостатки</div>
+      <ul class="list neg">
+        <li><svg class="i"><use href="#i-x"/></svg>Нет стоматологии, профилактики, очков, альтернативной медицины</li>
+        <li><svg class="i"><use href="#i-x"/></svg>Нет амбулаторного психиатра и психотерапии</li>
+        <li><svg class="i"><use href="#i-x"/></svg>Беременность — только тяжёлые осложнения с угрозой жизни</li>
+        <li><svg class="i"><use href="#i-x"/></svg>Общая палата, реабилитация 20 дней в год</li>
+      </ul>
+      <div class="grp-t warn">Ограничения</div>
+      <ul class="list warn">
+        <li><svg class="i"><use href="#i-warn"/></svg>Страна гражданства: только 182 дня после 91 дня подряд за границей</li>
+        <li><svg class="i"><use href="#i-warn"/></svg>США: только экстренно, до 250 000 € в год, первые 3 месяца — ничего</li>
+      </ul>
+    </article>
+
+    <article class="pc reveal">
+      <div class="pc-h"><h3>Native Premium</h3><span class="tag mute">25–34, франшиза 0 €</span></div>
+      <div class="pc-price"><b class="num">$322,39</b> /мес · <span class="num">$3 868,72/год</span></div>
+      <div class="grp-t pos">Преимущества</div>
+      <ul class="list pos">
+        <li><svg class="i"><use href="#i-ok"/></svg>Лимит 3 500 000 € в год</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Стоматология до 3 000 €, профилактика 500 €, очки 250 €, альтернативная медицина 500 € в год</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Психиатр и психотерапия амбулаторно, включая приложения для терапии</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Беременность и роды полностью</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Страна гражданства без ограничения по дням (кроме США)</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Одноместная палата, реабилитация 30 дней, уход на дому вместо стационара</li>
+      </ul>
+      <div class="grp-t neg">Недостатки</div>
+      <ul class="list neg">
+        <li><svg class="i"><use href="#i-x"/></svg>+$107,46 в месяц к Basic (+50%), +$1 289,57 в год</li>
+        <li><svg class="i"><use href="#i-x"/></svg>Профилактика ограничена 500 € в год — сама доплату не окупает</li>
+        <li><svg class="i"><use href="#i-x"/></svg>Ортодонтия, отбеливание, лазерная коррекция, слуховые аппараты не покрываются</li>
+      </ul>
+      <div class="grp-t warn">Ограничения</div>
+      <ul class="list warn">
+        <li><svg class="i"><use href="#i-warn"/></svg>Ожидание: 3 месяца — профилактика и базовая стоматология, 6 — психиатрия и очки, 12 — коронки, импланты, беременность</li>
+        <li><svg class="i"><use href="#i-warn"/></svg>Франшиза действует и на стоматологию с профилактикой: при 500 € первые 500 € этих расходов — свои</li>
+        <li><svg class="i"><use href="#i-warn"/></svg>США: только экстренно, до 500 000 € в год</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- 7. ФРАНШИЗА -->
+<section id="franshiza" class="wrap">
+  <div class="sec-h"><span class="sec-n">7</span><h2>Франшиза 0, 500 и 1 000 €</h2></div>
+  <p class="sec-sub">Франшиза — сумма покрываемых расходов, которую вы оплачиваете сами, прежде чем страховая начнёт возмещать.</p>
+
+  <div class="grid3">
+    <div class="card reveal"><h3>Native: раз в год</h3><p class="small">Считается на каждого застрахованного за страховой год. После того как сумма франшизы набрана, до конца года всё покрываемое возмещается полностью.</p></div>
+    <div class="card reveal"><h3>Стационар — без франшизы</h3><p class="small">Расходы на госпитализацию в франшизу не входят при любом варианте: 0, 500 или 1 000 €. Франшиза касается врачей, анализов, лекарств, стоматологии и других амбулаторных расходов.</p></div>
+    <div class="card reveal"><h3>Explorer: за каждый случай</h3><p class="small">Франшиза удерживается из каждого страхового случая. Размер в сертификате не указан; в примере ниже — 50 € за случай, как в исходном расчёте.</p></div>
+  </div>
+
+  <h3 class="mt2">Сколько вернут и сколько заплатите сами</h3>
+  <p class="small">Покрываемые амбулаторные расходы за год. В скобках — доллары.</p>
+  <div class="tw reveal">
+    <table class="stack num">
+      <thead><tr><th>Расходы за год</th><th>Франшиза 0 €</th><th>Франшиза 500 €</th><th>Франшиза 1 000 €</th></tr></thead>
+      <tbody>
+        <tr><th>300 € ($325,65)</th><td data-l="0 €"><span class="yes">Вернут 300 €</span><span class="sub">свои 0 €</span></td><td data-l="500 €"><span class="no">Вернут 0 €</span><span class="sub">свои 300 € ($325,65)</span></td><td data-l="1 000 €"><span class="no">Вернут 0 €</span><span class="sub">свои 300 € ($325,65)</span></td></tr>
+        <tr><th>800 € ($868,40)</th><td data-l="0 €"><span class="yes">Вернут 800 €</span><span class="sub">свои 0 €</span></td><td data-l="500 €">Вернут 300 €<span class="sub">свои 500 € ($542,75)</span></td><td data-l="1 000 €"><span class="no">Вернут 0 €</span><span class="sub">свои 800 € ($868,40)</span></td></tr>
+        <tr><th>1 500 € ($1 628,25)</th><td data-l="0 €"><span class="yes">Вернут 1 500 €</span><span class="sub">свои 0 €</span></td><td data-l="500 €">Вернут 1 000 €<span class="sub">свои 500 € ($542,75)</span></td><td data-l="1 000 €">Вернут 500 €<span class="sub">свои 1 000 € ($1 085,50)</span></td></tr>
+        <tr><th>3 000 € ($3 256,50)</th><td data-l="0 €"><span class="yes">Вернут 3 000 €</span><span class="sub">свои 0 €</span></td><td data-l="500 €">Вернут 2 500 €<span class="sub">свои 500 € ($542,75)</span></td><td data-l="1 000 €">Вернут 2 000 €<span class="sub">свои 1 000 € ($1 085,50)</span></td></tr>
+        <tr><th>Госпитализация 20 000 € ($21 710)</th><td data-l="0 €"><span class="yes">Оплатят 20 000 €</span></td><td data-l="500 €"><span class="yes">Оплатят 20 000 €</span></td><td data-l="1 000 €"><span class="yes">Оплатят 20 000 €</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card mt2 reveal" id="calc">
+    <h3>Полная цена года: взносы + своя доля франшизы</h3>
+    <p class="small">Подвиньте ползунок: сколько покрываемых амбулаторных расходов ожидается за год. Зелёным — самый дешёвый вариант. Возраст — как выбран в разделе «Цены».</p>
+    <div class="calc-in">
+      <label for="spend">Амбулаторные расходы за год</label>
+      <input type="range" id="spend" min="0" max="3000" step="50" value="800" aria-describedby="spendOut">
+      <output id="spendOut" for="spend" class="num">800 € <small>($868,40)</small></output>
+    </div>
+    <div class="presets" aria-label="Быстрый выбор суммы">
+      <button type="button" data-v="0">0 €</button>
+      <button type="button" data-v="250">250 €</button>
+      <button type="button" data-v="400">400 €</button>
+      <button type="button" data-v="800">800 €</button>
+      <button type="button" data-v="1500">1 500 €</button>
+      <button type="button" data-v="3000">3 000 €</button>
+    </div>
+    <div class="bars mt2" id="totalBars" aria-live="polite">
+      <div class="bar is-best"><span class="n">Basic · 0 €</span><span class="track"><span class="fill best" style="width:63.36%"></span></span><span class="v num">$2 579,15</span></div>
+      <div class="bar"><span class="n">Basic · 500 €</span><span class="track"><span class="fill b" style="width:69.94%"></span></span><span class="v num">$2 848,35</span></div>
+      <div class="bar"><span class="n">Basic · 1 000 €</span><span class="track"><span class="fill b" style="width:74.09%"></span></span><span class="v num">$3 017,69</span></div>
+      <div class="bar"><span class="n">Premium · 0 €</span><span class="track"><span class="fill p" style="width:94.99%"></span></span><span class="v num">$3 868,72</span></div>
+      <div class="bar"><span class="n">Premium · 500 €</span><span class="track"><span class="fill p" style="width:98.72%"></span></span><span class="v num">$4 020,69</span></div>
+      <div class="bar"><span class="n">Premium · 1 000 €</span><span class="track"><span class="fill p" style="width:100%"></span></span><span class="v num">$4 072,80</span></div>
+    </div>
+    <p class="small mt">Расчёт: 12 × месячный взнос + меньшее из двух — расходы или франшиза. Стационар не учитывается: он оплачивается без франшизы при любом варианте.</p>
+  </div>
+
+  <h3 class="mt2">Порог выгоды франшизы, 25–34 года</h3>
+  <div class="tw reveal">
+    <table class="stack num">
+      <thead><tr><th>Вариант</th><th class="r">Экономия на взносах<span class="sub">в год</span></th><th>Выгоднее, если расходы за год</th><th class="r">Максимальная переплата<span class="sub">если расходы ≥ франшизы</span></th></tr></thead>
+      <tbody>
+        <tr><th>Basic, 500 € вместо 0 €</th><td class="r" data-l="Экономия">252 € <span class="sub">$273,55</span></td><td data-l="Выгоднее"><span class="yes">меньше 252 €</span></td><td class="r" data-l="Переплата"><span class="no">248 € · $269,20</span></td></tr>
+        <tr><th>Basic, 1 000 € вместо 0 €</th><td class="r" data-l="Экономия">396 € <span class="sub">$429,86</span></td><td data-l="Выгоднее"><span class="yes">меньше 396 €</span></td><td class="r" data-l="Переплата"><span class="no">604 € · $655,64</span></td></tr>
+        <tr><th>Premium, 500 € вместо 0 €</th><td class="r" data-l="Экономия">360 € <span class="sub">$390,78</span></td><td data-l="Выгоднее"><span class="yes">меньше 360 €</span></td><td class="r" data-l="Переплата"><span class="no">140 € · $151,97</span></td></tr>
+        <tr><th>Premium, 1 000 € вместо 0 €</th><td class="r" data-l="Экономия">612 € <span class="sub">$664,33</span></td><td data-l="Выгоднее"><span class="yes">меньше 612 €</span></td><td class="r" data-l="Переплата"><span class="no">388 € · $421,17</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small mt">Как считается: франшиза 500 € у Basic дешевле на 21 € в месяц, то есть 252 € в год. Если амбулаторных расходов меньше 252 €, вариант с франшизой выходит дешевле. Если больше 500 €, вы доплачиваете 500 € из своих и переплачиваете 500 − 252 = 248 €.</p>
+
+  <div class="card mt2 reveal">
+    <h3>Пример: пять страховых случаев за год</h3>
+    <p class="small">Расходы: 80 + 120 + 250 + 100 + 300 = <b class="num" style="color:#fff">850 € ($922,68)</b>.</p>
+    <div class="tw mt">
+      <table class="stack num">
+        <thead><tr><th>Полис</th><th class="r">Вернут</th><th class="r">Свои</th></tr></thead>
+        <tbody>
+          <tr><th>Explorer, 50 € за случай <span class="sub">5 × 50 €</span></th><td class="r" data-l="Вернут">600 € · $651,30</td><td class="r" data-l="Свои"><span class="no">250 € · $271,38</span></td></tr>
+          <tr><th>Native, франшиза 0 €</th><td class="r" data-l="Вернут"><span class="yes">850 € · $922,68</span></td><td class="r" data-l="Свои"><span class="yes">0 €</span></td></tr>
+          <tr><th>Native, франшиза 500 €</th><td class="r" data-l="Вернут">350 € · $379,93</td><td class="r" data-l="Свои"><span class="no">500 € · $542,75</span></td></tr>
+          <tr><th>Native, франшиза 1 000 €</th><td class="r" data-l="Вернут"><span class="no">0 €</span></td><td class="r" data-l="Свои"><span class="no">850 € · $922,68</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="note warn mt reveal"><svg class="i"><use href="#i-warn"/></svg><p><b>Франшиза 0 € не отменяет остальное:</b> исключения, лимиты, периоды ожидания, требование медицинской необходимости и индивидуальные исключения по ранее существовавшим болезням действуют при любой франшизе.</p></div>
+</section>
+
+<!-- 8. ОГРАНИЧЕНИЯ -->
+<section id="ogranicheniya" class="wrap">
+  <div class="sec-h"><span class="sec-n">8</span><h2>Ожидание, исключения, ограничения</h2></div>
+  <p class="sec-sub">Native. Ожидание отсчитывается с даты начала полиса. Лечение, назначенное или начатое в период ожидания, не покрывается.</p>
+
+  <div class="card reveal">
+    <h3>Периоды ожидания</h3>
+    <div class="tl">
+      <div class="tl-row"><div class="n">Профилактика<span>Premium · без исключений</span></div><div class="tl-track"><div class="tl-fill" style="width:25%">3 мес</div></div></div>
+      <div class="tl-row"><div class="n">Осмотр, чистка, пломбы, каналы, удаление, дёсны<span>Premium · после несчастного случая без ожидания</span></div><div class="tl-track"><div class="tl-fill" style="width:25%">3 мес</div></div></div>
+      <div class="tl-row"><div class="n">Любое лечение в США<span>Basic и Premium · без исключений</span></div><div class="tl-track"><div class="tl-fill" style="width:25%">3 мес</div></div></div>
+      <div class="tl-row"><div class="n">Психиатрия, включая стационар<span>Basic и Premium · кроме угрозы жизни</span></div><div class="tl-track"><div class="tl-fill" style="width:50%">6 мес</div></div></div>
+      <div class="tl-row"><div class="n">Очки и контактные линзы<span>Premium · без исключений</span></div><div class="tl-track"><div class="tl-fill" style="width:50%">6 мес</div></div></div>
+      <div class="tl-row"><div class="n">Коронки, мосты, импланты, протезы, вкладки<span>Premium · после несчастного случая без ожидания</span></div><div class="tl-track"><div class="tl-fill" style="width:100%">12 мес</div></div></div>
+      <div class="tl-row"><div class="n">Беременность и роды<span>Premium · кроме тяжёлых осложнений и прерывания при угрозе жизни</span></div><div class="tl-track"><div class="tl-fill" style="width:100%">12 мес</div></div></div>
+      <div class="tl-scale"><div></div><div><span>0</span><span>3</span><span>6</span><span>9</span><span>12 мес</span></div></div>
+    </div>
+  </div>
+
+  <h3 class="mt2">Важные ограничения</h3>
+  <div class="grid2">
+    <div class="note warn reveal"><svg class="i"><use href="#i-warn"/></svg><p><b>Смета от 2 000 € ($2 171).</b> Минимум за 5 дней до лечения отправить подробную смету на genki@squarelife.eu. Без этого возместят только 50%. Не нужно для госпитализации через службу помощи.</p></div>
+    <div class="note warn reveal"><svg class="i"><use href="#i-warn"/></svg><p><b>Госпитализация — только через службу помощи 24/7.</b> Больница или вы получаете подтверждение до госпитализации, при угрозе жизни — как можно раньше. Тогда служба платит больнице напрямую.</p></div>
+    <div class="note warn reveal"><svg class="i"><use href="#i-warn"/></svg><p><b>Только по назначению врача:</b> диагностика, лекарства, материалы. Лекарства — до цены дженерика, коляски и ходунки — только аренда. Второе мнение и перевозка на диализ или химиотерапию — с согласованием.</p></div>
+    <div class="note warn reveal"><svg class="i"><use href="#i-warn"/></svg><p><b>США.</b> Первые 3 месяца полиса покрытия нет. Дальше — только экстренные случаи в первые 91 день после въезда, если до этого 91 день подряд были вне США. Покрытие заканчивается через 10 дней после того, как вы можете лететь.</p></div>
+    <div class="note warn reveal"><svg class="i"><use href="#i-warn"/></svg><p><b>Страна гражданства в Basic</b> — 182 дня с даты въезда после 91 дня подряд вне страны. Premium — без ограничения. Остальные страны мира, кроме США, — полное покрытие на обоих тарифах.</p></div>
+    <div class="note warn reveal"><svg class="i"><use href="#i-warn"/></svg><p><b>Местная обязательная страховка.</b> Если закон страны требует местный полис, а его нет, Genki не оплатит то, что оплатил бы местный полис. Native не заменяет обязательное государственное страхование.</p></div>
+    <div class="note warn reveal"><svg class="i"><use href="#i-warn"/></svg><p><b>Санкции ЕС и Лихтенштейна.</b> Нельзя платить взносы со счёта в банке под санкциями и получать на такой счёт выплаты. Если санкции блокируют прямую оплату больнице, платите сами и подаёте на возмещение.</p></div>
+    <div class="note warn reveal"><svg class="i"><use href="#i-warn"/></svg><p><b>Начало и отмена.</b> Вступление до 55 лет, начало через 7–90 дней после заявки. Отказ с полным возвратом — до начала или в течение 14 дней после первого сертификата. Отмена — после первого месяца, на дату месячного цикла; после повышения цены из-за возраста — в течение 2 месяцев.</p></div>
+  </div>
+
+  <h3 class="mt2">Исключения: не оплачивается ни в Basic, ни в Premium</h3>
+  <div class="card reveal">
+    <ul class="excl">
+      <li><svg class="i"><use href="#i-x"/></svg>Лечение, назначенное или начатое до начала страховки или после её окончания</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Лечение, ради которого приехали в страну; операция или стационар, нужные или предсказуемые до приезда</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Медицински необоснованное, экспериментальное и исследовательское лечение</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Косметические и эстетические процедуры</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Выпадение и пересадка волос, снижение и набор веса</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Ортодонтия, отбеливание зубов, лазерная коррекция зрения, слуховые аппараты</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Профессиональный спорт (регулярная оплата, спонсорство)</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Зависимости; добровольный приём наркотиков, запрещённых в Германии и в стране употребления</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Лечение не врачом, а также собой или членами семьи</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Санатории, курорты, спа</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Лечение бесплодия и сексуальной функции; смена пола</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Поисково-спасательные работы</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Умышленный вред себе; участие в преступлениях, войнах, беспорядках</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Чрезмерные и необычные для региона расходы</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Товары для себя: термометры, тонометры, глюкометры, тесты, контрацептивы, средства от курения</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Расходы, которые оплачивает или возмещает кто-то другой</li>
+    </ul>
+    <p class="small mt">Объявленные эпидемии, пандемии и предупреждения о поездках на покрытие не влияют.</p>
+  </div>
+</section>
+
+<!-- 9. БОЛЕЗНИ -->
+<section id="bolezni" class="wrap">
+  <div class="sec-h"><span class="sec-n">9</span><h2>Ранее существовавшие и хронические болезни</h2></div>
+  <p class="sec-sub">Правила одинаковы для Basic и Premium: Premium их не смягчает.</p>
+  <div class="grid2">
+    <div class="card reveal">
+      <h3>Что покрывается</h3>
+      <ul class="list pos">
+        <li><svg class="i"><use href="#i-ok"/></svg>Хронические болезни (например, диабет, астма, гипертония) — в обоих тарифах, бессрочно</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Болезни, начавшиеся до полиса, — если при оформлении на все вопросы ответили полно и правдиво и болезнь не исключена и не ограничена</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Новые болезни после начала полиса остаются покрытыми, пока полис действует</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>Как решает страховщик</h3>
+      <ul class="list warn">
+        <li><svg class="i"><use href="#i-warn"/></svg>Анкета о здоровье, ответ сразу: принят, принят с повышенной ценой или исключением диагноза, отказ</li>
+        <li><svg class="i"><use href="#i-warn"/></svg>Индивидуальные исключения записываются в сертификат (Certificate of Insurance)</li>
+        <li><svg class="i"><use href="#i-warn"/></svg>Анкету можно заполнить только чтобы увидеть результат, без обязательства покупать</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>Что не покрывается</h3>
+      <ul class="list neg">
+        <li><svg class="i"><use href="#i-x"/></svg>Лечение, назначенное или начатое до даты начала полиса</li>
+        <li><svg class="i"><use href="#i-x"/></svg>Диагноз, исключённый или ограниченный в сертификате</li>
+        <li><svg class="i"><use href="#i-x"/></svg>Неполные или неверные ответы в анкете: умышленно или по грубой неосторожности — страховщик может расторгнуть договор</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>Explorer</h3>
+      <p class="small">В сертификате условий по ранее существовавшим и хроническим болезням нет — нужен полный договор. Одобренные выплаты по Explorer не гарантируют покрытие тех же болезней в Native: Native оценивает их заново по анкете.</p>
+    </div>
+  </div>
+
+  <h3 class="mt2">Проверить до покупки</h3>
+  <div class="card reveal">
+    <ol class="steps">
+      <li><span>Указать в анкете все диагнозы, обследования и лечение, включая мелкие и давние.</span></li>
+      <li><span>Письменно запросить у <a href="https://genki.world/products/native" target="_blank" rel="noopener">Genki</a> (чат на сайте или help@genki.world) подтверждение покрытия по каждому хроническому диагнозу — отдельно лечение, реабилитацию и повторные обследования.</span></li>
+      <li><span>До даты начала проверить сертификат на индивидуальные исключения. Если исключено важное — отказаться до начала с полным возвратом.</span></li>
+      <li><span>Учесть при выборе даты начала: лечение, назначенное или начатое до неё, Native не оплатит.</span></li>
+      <li><span>Для крупных плановых процедур от 2 000 € — смета за 5 дней до лечения, иначе вернут только 50%.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 10. РЕШЕНИЕ -->
+<section id="reshenie" class="wrap">
+  <div class="sec-h"><span class="sec-n">10</span><h2>Итоговая рекомендация</h2></div>
+  <p class="sec-sub">Для 25–34 лет. Доплата за Premium при франшизе 0 € — 99 € в месяц, 1 188 € ($1 289,57) в год.</p>
+
+  <div class="grid2">
+    <div class="card reveal" style="border-color:#5A5A5F">
+      <span class="tag pos">Выгоднее для большинства</span>
+      <h3 class="mt">Native Basic, франшиза 0 € — $214,93/мес</h3>
+      <ul class="list pos">
+        <li><svg class="i"><use href="#i-ok"/></svg>Нужны врачи, диагностика, стационар и лечение болезней, в том числе хронических</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Живёте за пределами страны гражданства или приезжаете в неё не дольше чем на 182 дня, проведя перед этим 91 день подряд за границей</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Зубы, психотерапию и очки готовы оплачивать сами</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <span class="tag warn">Доплата оправдана</span>
+      <h3 class="mt">Premium, франшиза 0 € — если верно хотя бы одно</h3>
+      <ul class="list pos">
+        <li><svg class="i"><use href="#i-ok"/></svg>Живёте в стране гражданства дольше 182 дней или без 91-дневного перерыва — Basic там не покроет</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Ожидается лечение зубов: лимит 3 000 € в год больше годовой доплаты в 2,5 раза</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Нужен психиатр или регулярная психотерапия</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Планируется беременность (через 12 месяцев после начала)</li>
+        <li><svg class="i"><use href="#i-ok"/></svg>Ожидаемые расходы на услуги Premium больше 1 188 € в год</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card mt reveal">
+    <h3>Окупится ли Premium: лимиты против доплаты</h3>
+    <p class="small">Пунктир — доплата за год (1 188 €). Полосы — максимум, который можно вернуть по каждой категории за год. Окупается, только если реально тратите больше пунктира.</p>
+    <div class="pay-wrap">
+      <div class="bars pay" id="payBars">
+        <div class="pay-mark" id="payMark" style="left:calc(230px + 12px + (100% - 230px - 12px - 130px - 12px) * 0.396)"><span>Доплата 1 188 €</span></div>
+        <div class="bar"><span class="n">Очки и линзы</span><span class="track"><span class="fill p" style="width:8.33%"></span></span><span class="v num">250 €</span></div>
+        <div class="bar"><span class="n">Профилактика</span><span class="track"><span class="fill p" style="width:16.67%"></span></span><span class="v num">500 €</span></div>
+        <div class="bar"><span class="n">Альтернативная медицина</span><span class="track"><span class="fill p" style="width:16.67%"></span></span><span class="v num">500 €</span></div>
+        <div class="bar"><span class="n">Профилактика + очки + чистка зубов</span><span class="track"><span class="fill p" style="width:31.67%"></span></span><span class="v num">950 €</span></div>
+        <div class="bar"><span class="n">Профилактика + очки + альтернативная</span><span class="track"><span class="fill best" style="width:41.67%"></span></span><span class="v num">1 250 €</span></div>
+        <div class="bar"><span class="n">Стоматология</span><span class="track"><span class="fill best" style="width:100%"></span></span><span class="v num">3 000 €</span></div>
+      </div>
+    </div>
+    <p class="small mt">Только профилактика (500 €) не окупает доплату: для этого доплата должна быть не больше 41,67 € ($45,23) в месяц, а она 99 €. Психотерапия и роды отдельного лимита в таблице выплат не имеют.</p>
+  </div>
+
+  <div class="grid2 mt">
+    <div class="note neg reveal"><svg class="i"><use href="#i-x"/></svg><p><b>Не переплачивать за Premium</b>, если: нужен только чекап раз в год; крупное лечение зубов нужно в первый год (коронки и импланты — после 12 месяцев); основная цель — США (оба тарифа там только экстренные).</p></div>
+    <div class="note warn reveal"><svg class="i"><use href="#i-warn"/></svg><p><b>Первый год Premium дороже по сути:</b> первые 3 месяца доплата 297 € ($322,39) идёт без доступа к профилактике и стоматологии; психотерапия и очки — с 7-го месяца, коронки и роды — с 13-го.</p></div>
+    <div class="note pos reveal"><svg class="i"><use href="#i-ok"/></svg><p><b>Франшиза 0 € — для хронических болезней</b> и регулярных приёмов. Франшиза 500 или 1 000 € выгодна, только если амбулаторных расходов в год меньше 252 € и 396 € (Basic) или 360 € и 612 € (Premium).</p></div>
+    <div class="note info reveal"><svg class="i"><use href="#i-info"/></svg><p><b>Персональная цена</b> — после анкеты в <a href="https://genki.world/products/native" target="_blank" rel="noopener">калькуляторе Genki Native</a>. Анкета ни к чему не обязывает; решение по диагнозам приходит сразу.</p></div>
+  </div>
+</section>
+
+<!-- ИСТОЧНИКИ -->
+<section id="istochniki" class="wrap">
+  <div class="sec-h"><span class="sec-n">11</span><h2>Источники</h2></div>
+  <ul class="src">
+    <li><a href="https://genki.world/products/native/insurance-conditions" target="_blank" rel="noopener">Genki Native — условия страхования</a><span>Версия от 1 сентября 2026: франшиза, ожидание, исключения, территория, санкции, смета от 2 000 €, ранее существовавшие болезни</span></li>
+    <li><a href="https://genki.world/products/native/table-of-benefits" target="_blank" rel="noopener">Genki Native — таблица выплат</a><span>Лимиты по категориям для Basic и Premium</span></li>
+    <li><a href="https://genki.world/products/native" target="_blank" rel="noopener">Genki Native — страница тарифа и калькулятор</a><span>Анкета, вступление до 55 лет, Basic 20–24 года без франшизы — 189 €/мес</span></li>
+    <li><a href="https://kaivenu.com/genki-cost" target="_blank" rel="noopener">Kaivenu — Genki insurance price</a><span>Обновлено 05.11.2026: прайс Basic по возрастам для франшиз 0 / 500 / 1 000 € и Premium без франшизы; оплата только помесячно, в евро</span></li>
+    <li><a href="https://nomadwise.io/blog/genki-insurance-review" target="_blank" rel="noopener">Nomadwise — Genki Insurance Review 2026</a><span>Обновлено 30.11.2026: прайс Basic и Premium (0 и 1 000 €) по возрастам, Premium 500 € для 25–34 лет — 267 €; Explorer больше не продаётся</span></li>
+    <li><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html" target="_blank" rel="noopener">ЕЦБ — референсный курс EUR/USD</a><span>10.12.2026: 1 € = 1,0855 $</span></li>
+    <li>Сертификат Genki Explorer и сравнительный документ GENKI (PDF)<span>Данные по Explorer: лимит, срок, стоматология, психиатрия, страховщик</span></li>
+  </ul>
+</section>
+</main>
+
+<footer class="wrap">Цены ориентировочные, до медицинской оценки, и не являются предложением страховщика. Окончательная цена и исключения — в сертификате после анкеты.</footer>
+<div class="sr" aria-live="polite" id="live"></div>
+
+<script>
+(function(){
+  /* навигация */
+  var links=[].slice.call(document.querySelectorAll('.topnav-inner a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){var y=window.scrollY+90,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('active',i===cur)});var act=links[cur];if(act&&act.scrollIntoView&&act.parentNode.scrollWidth>act.parentNode.clientWidth){var p=act.parentNode;var l=act.offsetLeft-p.clientWidth/2+act.clientWidth/2;p.scrollLeft=l}}
+  var tk=false;window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){onScroll();tk=false})}},{passive:true});onScroll();
+
+  /* надёжное появление */
+  function showAll(){document.querySelectorAll('.reveal').forEach(function(el){el.style.opacity=1})}
+  setTimeout(showAll,3000);
+  if('IntersectionObserver' in window){
+    window.__fallbackIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.style.transition='opacity .5s ease, transform .5s ease';e.target.style.opacity=1;window.__fallbackIO.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){window.__fallbackIO.observe(el)});
+  } else showAll();
+
+  /* данные: € в месяц; [Basic 0, 500, 1000], [Premium 0, 500, 1000]; null — нет в источниках */
+  var AGES=['до 19 лет','20–24 года','25–34 года','35–39 лет','40–44 года','45–49 лет','50–54 года','55 лет'];
+  var P=[
+    {b:[168,150,135],p:[222,null,183]},
+    {b:[189,171,156],p:[285,null,237]},
+    {b:[198,177,165],p:[297,267,246]},
+    {b:[228,204,186],p:[321,null,264]},
+    {b:[258,228,210],p:[393,null,318]},
+    {b:[324,285,258],p:[474,null,378]},
+    {b:[411,360,324],p:[591,null,468]},
+    {b:[531,468,414],p:[717,null,588]}
+  ];
+  var DED=[0,500,1000];
+  var NB=' ';
+  function grp(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,NB)}
+  function usd(eur){var c=Math.round(eur*10855/100);var w=Math.floor(c/100),f=String(c%100).padStart(2,'0');return '$'+grp(w)+','+f}
+  function eurf(n){return grp(n)+NB+'€'}
+  var age=2;
+
+  function renderPrices(){
+    var d=P[age];
+    ['b','p'].forEach(function(k){
+      d[k].forEach(function(m,i){
+        var pe=document.querySelector('[data-p="'+k+i+'"]'),se=document.querySelector('[data-s="'+k+i+'"]');
+        if(m==null){pe.className='price na-price';pe.textContent='Нет данных';se.innerHTML='Цена этой франшизы для возраста не опубликована';}
+        else{pe.className='price num';pe.innerHTML=usd(m)+'<small>/мес</small>';se.innerHTML='<b>'+usd(m*12)+'</b> в год · '+m+NB+'€/мес';}
+      });
+    });
+    var vals=d.b.concat(d.p),max=Math.max.apply(null,vals.filter(function(v){return v!=null}));
+    var rows=document.querySelectorAll('#priceBars .bar');
+    vals.forEach(function(v,i){
+      var r=rows[i],f=r.querySelector('.fill'),t=r.querySelector('.v');
+      if(v==null){f.style.width='0';t.textContent='нет данных';t.style.color='var(--label)'}
+      else{f.style.width=(v/max*100).toFixed(2)+'%';t.textContent=usd(v);t.style.color=''}
+    });
+    document.getElementById('barsAge').textContent='· '+AGES[age];
+    document.getElementById('p500note').hidden=(d.p[1]!=null);
+  }
+
+  var spend=document.getElementById('spend'),out=document.getElementById('spendOut');
+  function renderTotals(){
+    var x=+spend.value,d=P[age];
+    out.innerHTML=eurf(x)+' <small>('+usd(x)+')</small>';
+    var tot=[];
+    ['b','p'].forEach(function(k){d[k].forEach(function(m,i){tot.push(m==null?null:m*12+Math.min(x,DED[i]))})});
+    var ok=tot.filter(function(v){return v!=null}),max=Math.max.apply(null,ok),min=Math.min.apply(null,ok);
+    var rows=document.querySelectorAll('#totalBars .bar');
+    tot.forEach(function(v,i){
+      var r=rows[i],f=r.querySelector('.fill'),t=r.querySelector('.v');
+      if(v==null){r.classList.remove('is-best');f.style.width='0';t.textContent='нет данных';t.style.color='var(--label)';return}
+      var best=(v===min);
+      r.classList.toggle('is-best',best);
+      f.className='fill '+(best?'best':(i<3?'b':'p'));
+      f.style.width=(v/max*100).toFixed(2)+'%';
+      t.textContent=usd(v);t.style.color='';
+    });
+  }
+
+  var btns=[].slice.call(document.querySelectorAll('#ageSeg button'));
+  var live=document.getElementById('live');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    age=+b.getAttribute('data-age');
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    renderPrices();renderTotals();
+    live.textContent='Цены для возраста '+AGES[age];
+  })});
+  spend.addEventListener('input',renderTotals);
+  [].slice.call(document.querySelectorAll('.presets button')).forEach(function(b){b.addEventListener('click',function(){spend.value=b.getAttribute('data-v');renderTotals()})});
+  renderPrices();renderTotals();
+
+  /* пунктир доплаты на диаграмме окупаемости */
+  function placeMark(){
+    var bar=document.querySelector('#payBars .bar .track'),wrap=document.getElementById('payBars'),mk=document.getElementById('payMark');
+    if(!bar||!mk)return;
+    var wr=wrap.getBoundingClientRect(),tr=bar.getBoundingClientRect(),row=bar.parentNode.getBoundingClientRect();
+    mk.style.left=(tr.left-wr.left+tr.width*(1188/3000))+'px';
+    mk.style.top=(Math.min(row.top,tr.top)-wr.top-6)+'px';
+  }
+  placeMark();window.addEventListener('resize',placeMark);
+})();
+</script>
+<script type="module">
+try{
+  const { animate, inView, stagger } = await import("https://cdn.jsdelivr.net/npm/motion@11/+esm");
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.__fallbackIO) window.__fallbackIO.disconnect();
+    const target = (arg) => (arg && arg.target) || arg;
+    inView('.reveal', (arg) => { const el = target(arg); animate(el, { opacity: [0, 1], y: [18, 0] }, { duration: 0.5, ease: [0.22, 1, 0.36, 1] }); }, { margin: '0px 0px -8% 0px' });
+    inView('.bars', (arg) => { const el = target(arg); animate(el.querySelectorAll('.fill'), { scaleX: [0, 1] }, { duration: 0.6, delay: stagger(0.05), ease: [0.22, 1, 0.36, 1] }); });
+    inView('.tl', (arg) => { const el = target(arg); animate(el.querySelectorAll('.tl-fill'), { opacity: [0, 1], x: [-12, 0] }, { duration: 0.45, delay: stagger(0.05), ease: [0.22, 1, 0.36, 1] }); });
+  }
+}catch(e){document.querySelectorAll('.reveal').forEach(el=>el.style.opacity=1)}
+</script>
+</body>
+</html>
