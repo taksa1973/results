@@ -272,6 +272,7 @@ footer.site p + p{margin-top:8px}
 .req .req-col{display:flex; flex-direction:column}
 .req .req-col > .sign{margin-top:auto; padding-top:18px}
 @media print{#s14{break-inside:avoid-page}}
+@media (min-width:721px){.req-foot > .req-col:only-child{grid-column:2}}
 </style>
 </head>
 <body>
@@ -584,15 +585,6 @@ footer.site p + p{margin-top:8px}
           </div>
         </div>
         <div class="req no-break req-foot" style="margin-top:14px">
-          <div class="req-col">
-            <h3>Отметка о регистрации</h3>
-            <p class="rep hf">Зарегистрирован в <span class="f" contenteditable="true" role="textbox" aria-label="наименование органа местного самоуправления" data-ph="наименование органа местного самоуправления" style="--w:100%"></span></p>
-            <p class="rep hf">Дата <span class="f" contenteditable="true" role="textbox" aria-label="дата" data-ph="дата" style="--w:8em"></span> № <span class="f" contenteditable="true" role="textbox" aria-label="номер" data-ph="номер" style="--w:7em"></span></p>
-            <div class="sign hf">
-              <span class="f" contenteditable="false" data-ph="подпись, печать"></span>
-              <span class="f" contenteditable="true" role="textbox" aria-label="Должностное лицо" data-ph="должностное лицо"></span>
-            </div>
-          </div>
           <div class="req-col">
             <h3>Экземпляр получил</h3>
             <p class="rep">Второй экземпляр Договора и Соглашения о конфиденциальности получил(а).</p>
