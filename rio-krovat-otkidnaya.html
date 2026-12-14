@@ -102,13 +102,22 @@ ul.spec b{color:#fff;font-weight:600}
 .mini img{width:96px;height:96px;object-fit:contain;background:#F2F2F2;border-radius:10px;display:block}
 .mini h3{font-size:16px}
 .mini p{margin:0;color:var(--muted);font-size:15px}
+.kfig{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 16px}
+.kfig figure{margin:0;background:#F2F2F2;border-radius:14px;padding:10px;text-align:center}
+.kfig img{width:100%;height:auto;max-height:300px;object-fit:contain;display:block}
+.kfig figcaption{color:#555;font-size:12px;margin-top:6px}
+.shop h3{font-size:17px}
+.shop p{margin:0 0 8px;color:var(--muted);font-size:15px}
+.shop p b{color:#fff}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sub);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;margin:0 0 10px;color:#fff;font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+.copy{cursor:pointer;border:0;font-family:inherit}
 ol.src{color:var(--muted);font-size:14px;padding-left:20px}
 ol.src li{margin:4px 0}
 footer{padding:40px 0 60px;color:var(--label);font-size:13px}
 .reveal{opacity:1}
 .js-anim .reveal{opacity:0}
 @media (max-width:420px){.tile b{font-size:21px}.thumbs img{width:72px;height:56px}.pr b{font-size:17px}}
-@media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}.grid2,.feat{grid-template-columns:1fr}}
+@media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}.grid2,.feat,.kfig{grid-template-columns:1fr}}
 @media (max-width:640px){.hero-grid{grid-template-columns:1fr}.box{max-width:280px}h2{font-size:21px;align-items:flex-start}h2 .num{margin-top:1px}.mini{grid-template-columns:72px 1fr}.mini img{width:72px;height:72px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js-anim .reveal{opacity:1}}
 </style>
@@ -120,6 +129,7 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
     <a href="#belgrad">Что в Белграде</a>
     <a href="#varianty">Варианты</a>
     <a href="#sravnenie">Сравнение</a>
+    <a href="#korob">Короб для Prime</a>
     <a href="#sborka">Как собрать в Рио</a>
     <a href="#otbrosil">Что не подошло</a>
     <a href="#istochniki">Источники</a>
@@ -159,7 +169,7 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
     <li class="reveal"><b>Поворотная защёлка</b> на левой стойке, чёрные упоры вверху стоек, снизу кровать закрыта белой панелью</li>
   </ul>
   <div class="note"><b>Главная разница с Бразилией.</b> Здесь такие механизмы продают как «ferragem para cama retrátil» (фурнитура для встроенной кровати): рама с ламелями и амортизаторы приходят в коробке, а короб вокруг них делают из МДФ. Стальных стоек, как в Белграде, нет ни в одном комплекте. Задняя стенка у короба не обязательна (у Isobed прямо написано «fundo opcional»), поэтому, если её не делать, остаются две боковины и перекладины, почти как стойки в Белграде, только из МДФ.</div>
-  <div class="plain"><b>Матрас.</b> Если в Белграде матрас европейского размера 90×200, механизма под него в Бразилии я не нашёл: Orangebed Prime и Isobed рассчитаны на бразильский 88×188, Camaflage на 79×188 или 89×188. Толщина тоже ограничена: до 18&nbsp;см у Orangebed Prime, до 20&nbsp;см у Isobed Silver, до 30&nbsp;см у Camaflage.</div>
+  <div class="plain"><b>Матрас.</b> Если в Белграде матрас европейского размера 90×200, механизма под него в Бразилии я не нашёл: Orangebed Prime и Isobed рассчитаны на бразильский 88×188, Camaflage на 79×188 или 89×188. Толщина тоже ограничена: до 18&nbsp;см у Orangebed Prime по объявлению (в свежей инструкции до 20&nbsp;см), до 20&nbsp;см у Isobed Silver, до 30&nbsp;см у Camaflage.</div>
 </section>
 
 <section id="varianty">
@@ -185,7 +195,8 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
         <li><b>В сборе с коробом из МДФ 18&nbsp;мм:</b> высота 201&nbsp;см, ширина 99,6&nbsp;см, глубина 35&nbsp;см; в разложенном виде 209&nbsp;см от стены</li>
         <li><b>Гарантия:</b> 36 месяцев от производителя</li>
         <li><b>Срок:</b> товар под заказ, продавцу нужно 8 дней на подготовку, отправка из Сан-Паулу</li>
-        <li><b>МДФ в комплект не входит.</b> Orangebed — производитель из Бенту-Гонсалвиса (RS), продаёт через партнёров; в списке партнёров с доставкой по всей стране есть сеть GMAD, у неё магазины в Рио (<a href="#sborka">раздел&nbsp;4</a>)</li>
+        <li><b>Свежая инструкция Orangebed</b> (версия 02 на сайте производителя) даёт другие цифры: глубина короба 40&nbsp;см, матрас до 20&nbsp;см и до 10&nbsp;кг. Какая версия придёт от продавца, заранее не известно</li>
+        <li><b>МДФ в комплект не входит.</b> Список деталей короба, где их распилить в Рио и сколько это стоит — в <a href="#korob">разделе&nbsp;4</a></li>
       </ul>
       <div class="btns"><a class="btn" href="https://www.mercadolivre.com.br/kit-ferragens-cama-solteiro-vertical-prime-ksvp-orangebed/up/MLBU1326074808" target="_blank" rel="noopener">Mercado Livre, R$&nbsp;3&nbsp;316,11</a><a class="btn ghost" href="https://orangebed.com.br/revendas-autorizadas/" target="_blank" rel="noopener">Продавцы Orangebed</a></div>
     </article>
@@ -291,7 +302,7 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
       <thead><tr><th>Вариант</th><th>Рама</th><th>Подъём</th><th>Короб</th><th>Матрас</th><th>Гарантия</th><th>Цена</th><th>Доставка до Рио</th></tr></thead>
       <tbody>
         <tr class="ref"><td class="k">Белград, по фото</td><td>белая сталь, деревянные ламели</td><td>2 газовых</td><td>нет, стойки на стене</td><td>—</td><td>—</td><td class="n">—</td><td>—</td></tr>
-        <tr><td class="k">Orangebed Prime KSVP</td><td>белая сталь, ламели</td><td>2 газовых с фиксатором</td><td>МДФ 18&nbsp;мм, делает столяр</td><td>88×188, до 18&nbsp;см</td><td>36 мес.</td><td class="n">R$&nbsp;3&nbsp;316,11</td><td>бесплатно, 8 дней подготовка</td></tr>
+        <tr><td class="k">Orangebed Prime KSVP</td><td>белая сталь, ламели</td><td>2 газовых с фиксатором</td><td>МДФ 18&nbsp;мм, 11 деталей (<a href="#korob">раздел&nbsp;4</a>)</td><td>88×188, до 18&nbsp;см</td><td>36 мес.</td><td class="n">R$&nbsp;3&nbsp;316,11</td><td>бесплатно, 8 дней подготовка</td></tr>
         <tr><td class="k">Isobed Silver</td><td>серебристая сталь, ламели</td><td>2 газовых по 530&nbsp;Н</td><td>МДФ 18&nbsp;мм, делает столяр</td><td>88×188, до 20&nbsp;см</td><td>12 мес.</td><td class="n">R$&nbsp;2&nbsp;875 / 3&nbsp;201</td><td>сайт: R$&nbsp;298,36; ML: по договорённости</td></tr>
         <tr><td class="k">Camaflage</td><td>серебристая сталь, ламели</td><td>пружины</td><td>не нужен, крепится к полу</td><td>79 или 89×188, до 30&nbsp;см</td><td>12–24 мес.</td><td class="n">R$&nbsp;2&nbsp;374,70</td><td>по договорённости</td></tr>
         <tr><td class="k">Готовая на Orangebed Basic</td><td>нет, плита ДСП</td><td>2 газовых</td><td>в комплекте, ДСП 15&nbsp;мм</td><td>не указан</td><td>6 мес.</td><td class="n">R$&nbsp;3&nbsp;008</td><td>около 3,5 недели</td></tr>
@@ -299,22 +310,107 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
       </tbody>
     </table>
   </div>
-  <div class="note" style="margin-top:16px"><b>Что брать.</b> Если нужна такая же кровать по устройству (белая стальная рама, ламели, газ, ножки, защёлка), это Orangebed Prime за R$&nbsp;3&nbsp;316,11 с бесплатной доставкой и коробом от столяра. Isobed Silver устроен так же и с доставкой выходит на R$&nbsp;142,75 дешевле, но рама серебристая и гарантия 12 месяцев вместо 36. Если столяра звать не хочется, остаётся Camaflage: она дешевле и обходится без короба, зато поднимается на пружинах и спрятать её можно только в нишу или шкаф.</div>
+  <div class="note" style="margin-top:16px"><b>Что брать.</b> Если нужна такая же кровать по устройству (белая стальная рама, ламели, газ, ножки, защёлка), это Orangebed Prime за R$&nbsp;3&nbsp;316,11 с бесплатной доставкой и коробом из МДФ по списку из <a href="#korob">раздела&nbsp;4</a>: с двумя листами МДФ выходит около R$&nbsp;4&nbsp;186 плюс распил. Isobed Silver устроен так же и с доставкой выходит на R$&nbsp;142,75 дешевле, но рама серебристая и гарантия 12 месяцев вместо 36. Если столяра звать не хочется, остаётся Camaflage: она дешевле и обходится без короба, зато поднимается на пружинах и спрятать её можно только в нишу или шкаф.</div>
+</section>
+
+<section id="korob">
+  <h2><span class="num">4</span>Короб для Orangebed Prime</h2>
+  <p class="plain"><b>Готового короба под этот комплект в продаже нет.</b> В инструкции Orangebed детали короба прямо названы «peças não fornecidas» (не поставляются) и перечислены с размерами. Значит, короб — это 11 деталей из белого МДФ 18&nbsp;мм, которые распиловочная режет по списку ниже. Готовые кровати целиком на механизмах Orangebed продаёт Moduflexa, но только в Сан-Паулу (<a href="#otbrosil">раздел&nbsp;6</a>).</p>
+  <div class="tiles">
+    <div class="tile reveal"><b>11 деталей</b><small>МДФ 18&nbsp;мм по списку из инструкции Orangebed</small></div>
+    <div class="tile reveal"><b>2 листа</b><small>1850×2750&nbsp;мм: детали занимают 5,94&nbsp;м² из 10,2&nbsp;м², раскладку проверил</small></div>
+    <div class="tile reveal"><b>R$&nbsp;869,80</b><small>два таких листа в Leroy Merlin; доставка одного листа до Curicica R$&nbsp;98,61</small></div>
+    <div class="tile reveal"><b>R$&nbsp;4&nbsp;186</b><small>комплект Prime и два листа; распил и кромку распиловочная считает отдельно</small></div>
+  </div>
+
+  <div class="tblwrap reveal">
+    <table class="tbl">
+      <thead><tr><th>№</th><th>Деталь</th><th>Где стоит</th><th>Размер, мм</th><th>Шт.</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td class="k">Lateral, боковина</td><td>левая и правая стенки короба, на них крепятся оси механизма</td><td class="n">2010&nbsp;×&nbsp;400</td><td class="n">2</td></tr>
+        <tr><td class="n">2</td><td class="k">Painel cama, панель кровати</td><td>прикручивается к раме снизу; когда кровать поднята, это её лицевая сторона</td><td class="n">1944&nbsp;×&nbsp;465</td><td class="n">2</td></tr>
+        <tr><td class="n">3</td><td class="k">Barra união pés, планка ножек</td><td>соединяет две стальные ножки</td><td class="n">890&nbsp;×&nbsp;120</td><td class="n">1</td></tr>
+        <tr><td class="n">4</td><td class="k">Travessa inferior, нижняя перекладина</td><td>низ короба у пола</td><td class="n">960&nbsp;×&nbsp;320</td><td class="n">1</td></tr>
+        <tr><td class="n">5</td><td class="k">Tampo, крышка</td><td>верх короба</td><td class="n">960&nbsp;×&nbsp;400</td><td class="n">1</td></tr>
+        <tr><td class="n">6</td><td class="k">Fundo, задняя стенка</td><td>четыре панели сзади</td><td class="n">960&nbsp;×&nbsp;450</td><td class="n">4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="plain" style="margin-top:16px">Рама кровати с ламелями, ножки, оси, амортизаторы и крепёж для стены приходят в комплекте. Отдельно нужно купить <b>28 саморезов 4,0×45&nbsp;мм</b>, ими собирают короб: в инструкции они помечены «não incluso». Например, сотня Stein 4,0×45 на сайте Leroy Merlin стоит R$&nbsp;15,90 (продавец Gtn Shop, доставка отдельно). В боковинах сверлят отверстия ø35 и ø13&nbsp;мм под оси по схеме на странице 4 инструкции: это работа сборщика со сверлом Форстнера.</p>
+
+  <div class="kfig reveal">
+    <figure><a href="img/rio-krovat-otkidnaya/korob-detali.jpg" target="_blank" rel="noopener"><img src="img/rio-krovat-otkidnaya/korob-detali.jpg" alt="Страница 3 инструкции Orangebed Prime: шесть деталей короба из МДФ 18 мм с размерами" loading="lazy" width="760" height="1075"></a><figcaption>Список деталей короба, стр.&nbsp;3 инструкции Orangebed</figcaption></figure>
+    <figure><img src="img/rio-krovat-otkidnaya/korob-razmery.jpg" alt="Размеры собранной кровати Orangebed Prime: 99,6 см ширина, 201 см высота, 40 см глубина, 209 см в разложенном виде" loading="lazy" width="760" height="281"><figcaption>Размеры в сборе по инструкции: 99,6&nbsp;×&nbsp;201&nbsp;×&nbsp;40&nbsp;см, в разложенном виде 209&nbsp;см</figcaption></figure>
+  </div>
+
+  <div class="note"><b>Резать только после того, как придёт комплект.</b> Список выше взят из версии 02 инструкции на сайте Orangebed, там глубина короба 40&nbsp;см. В объявлении продавца на Mercado Livre указана глубина 35&nbsp;см, то есть могла приехать прежняя версия с другими размерами. В коробке лежит инструкция, и на её третьей странице свой список: заказывать распил надо по нему. Если размеры совпадают с таблицей, готовый текст для распиловочной ниже.</div>
+
+  <h3 style="margin-top:24px">Где распилить в Рио</h3>
+  <div class="grid2" style="margin-top:12px">
+    <article class="card shop reveal">
+      <div class="tags"><span class="tag t-ok">распил и кромка подтверждены</span></div>
+      <h3>Leo Madeiras Sampaio</h3>
+      <p>R. 24 de Maio, 735, Sampaio (Zona Norte) · <a href="tel:+552125014560">(21)&nbsp;2501-4560</a> · пн–пт 8:00–17:00, сб 8:00–12:00</p>
+      <p>На странице магазина в «Serviços realizados nessa loja» указаны распил листов, оклейка кромкой и план распила. МДФ продают сами. Цену распила на сайте не пишут.</p>
+      <div class="btns"><a class="btn ghost" href="https://lojas.leomadeiras.com.br/lojas/sampaio/" target="_blank" rel="noopener">Страница магазина</a></div>
+    </article>
+    <article class="card shop reveal">
+      <div class="tags"><span class="tag t-ok">распил и кромка подтверждены</span></div>
+      <h3>Leo Madeiras Duque de Caxias</h3>
+      <p>Av. Pelotas, 747, Jardim Gramacho · <a href="tel:+552126716492">(21)&nbsp;2671-6492</a> · пн–пт 8:00–17:00, сб 8:00–12:00</p>
+      <p>Те же услуги: распил, кромка, план распила. Подходит, если по пути.</p>
+      <div class="btns"><a class="btn ghost" href="https://lojas.leomadeiras.com.br/lojas/duque-de-caxias/" target="_blank" rel="noopener">Страница магазина</a></div>
+    </article>
+    <article class="card shop reveal">
+      <div class="tags"><span class="tag t-ok">рядом с Curicica</span><span class="tag t-warn">распил не указан</span></div>
+      <h3>Flaviense (сеть GMAD), Curicica</h3>
+      <p>Estr. dos Bandeirantes, 5124 · <a href="tel:+552130356909">(21)&nbsp;3035-6909</a> · пн–пт 8:00–18:00, сб 8:00–12:00 · <a href="https://api.redsync.com.br/l/b9H3iTHH" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p>Продаёт плиты, кромку и фурнитуру; у Flaviense своя доставка. GMAD входит в список продавцов Orangebed, так что здесь же можно спросить комплект KSVP. Но в списке GMAD «Corte» из штата Рио есть только магазин в Volta Redonda, поэтому режут ли в Curicica, надо спросить.</p>
+      <div class="btns"><a class="btn ghost" href="https://lojas.gmad.com.br/lojas/gmad-flaviense-jacarepagua-curicica-zona-oeste/" target="_blank" rel="noopener">Страница магазина</a></div>
+    </article>
+    <article class="card shop reveal">
+      <div class="tags"><span class="tag t-ok">рядом с Curicica</span><span class="tag t-warn">распил не указан</span></div>
+      <h3>Leo Madeiras Jacarepaguá</h3>
+      <p>Estr. dos Bandeirantes, 6373 · <a href="tel:+552138280870">(21)&nbsp;3828-0870</a> · пн–пт 8:00–17:00, сб 8:00–12:00</p>
+      <p>У этого магазина на сайте Leo блока с услугами нет, в отличие от Sampaio и Duque de Caxias. Перед поездкой стоит позвонить.</p>
+      <div class="btns"><a class="btn ghost" href="https://lojas.leomadeiras.com.br/lojas/jacarepagua/" target="_blank" rel="noopener">Страница магазина</a></div>
+    </article>
+  </div>
+
+  <div class="mini reveal" style="margin-top:16px">
+    <img src="img/rio-krovat-otkidnaya/mdf-18mm-list.jpg" alt="Белый лист МДФ 18 мм Flora" loading="lazy" width="96" height="96">
+    <div><h3>Лист МДФ 18&nbsp;мм белый, 1850×2750, Flora — R$&nbsp;434,90</h3><p>Ориентир по цене материала: Leroy Merlin, регион Рио, продаёт и доставляет сам, до Curicica за 4 дня и R$&nbsp;98,61 за один лист. Распиливает ли листы магазин Leroy Merlin в Барре и сколько это стоит, на сайте не сказано. <a href="https://www.leroymerlin.com.br/chapa-inteira-de-madeira-eucalipto%7Cmdf-18mm-185x275cm-branco-flora_92496110" target="_blank" rel="noopener">Leroy Merlin</a></p></div>
+  </div>
+  <div class="plain"><b>Распил с Mercado Livre не подходит.</b> Там много продавцов, которые режут МДФ по размерам, но длинные детали они не отправляют: Art Móveis Planejados пишет, что не может послать детали длиннее 170&nbsp;см, L.&nbsp;Fischer ограничивает 180×80&nbsp;см (в некоторые города 220×105&nbsp;см, по CEP). Боковины здесь 201&nbsp;см.</div>
+
+  <h3 style="margin-top:24px">Текст для распиловочной</h3>
+  <p class="plain" style="margin-top:8px">Отправьте в WhatsApp или прочитайте по телефону. Кромка заказана на все торцы, это около 38&nbsp;м.</p>
+  <pre class="msg" id="msg-corte">Olá! Gostaria de um orçamento de MDF branco 18 mm (2 faces), cortado sob medida, para a caixa de uma cama retrátil solteiro vertical (kit Orangebed Prime):
+
+1) 2010 x 400 mm — 2 peças (laterais)
+2) 1944 x 465 mm — 2 peças (painel da cama)
+3) 890 x 120 mm — 1 peça (barra união pés)
+4) 960 x 320 mm — 1 peça (travessa inferior)
+5) 960 x 400 mm — 1 peça (tampo)
+6) 960 x 450 mm — 4 peças (fundo)
+
+Com fita de borda branca em todas as bordas. Quanto fica o total (MDF + corte + fita)? Vocês entregam em Curicica, Jacarepaguá? Qual o prazo?</pre>
+  <div class="btns"><button class="btn copy" type="button" data-copy="msg-corte">Скопировать текст</button></div>
 </section>
 
 <section id="sborka">
-  <h2><span class="num">4</span>Как собрать в Рио</h2>
+  <h2><span class="num">5</span>Как собрать в Рио</h2>
   <ol class="steps">
     <li class="reveal"><b>Проверить стену и место.</b> Короб с кроватью обязательно крепится к стене кронштейнами из комплекта; продавец Orangebed Basic пишет, что стена должна быть капитальной (alvenaria — кирпич или блоки), не гипсокартон. Для Orangebed Prime нужно 201&nbsp;см по высоте, около 100&nbsp;см по ширине и 209&nbsp;см свободного пола перед стеной, чтобы кровать разложилась.</li>
     <li class="reveal"><b>Купить комплект.</b> Orangebed Prime на Mercado Livre или Isobed Silver на сайте Isobed. В обоих есть схема распила: какие детали из МДФ и какого размера.</li>
-    <li class="reveal"><b>Заказать распил МДФ по схеме.</b> Orangebed указывает сеть GMAD среди своих продавцов по всей Бразилии. В Рио магазины GMAD Flaviense: Campo Grande, Estrada da Caroba, 158, тел. (21)&nbsp;3035-6907, и Rocha, Av. Vinte e Quatro de Maio, 224/232, тел. (21)&nbsp;3035-6905; оба работают пн–пт 8:00–18:00, сб 8:00–12:00 (<a href="https://lojas.gmad.com.br/lojas/gmad-flaviense-campo-grande-rj/" target="_blank" rel="noopener">страница магазина</a>). Есть ли у них в наличии комплект KSVP и распилят ли МДФ по схеме, на сайте не написано — это надо спросить у магазина в WhatsApp.</li>
+    <li class="reveal"><b>Заказать распил МДФ по схеме.</b> Когда комплект придёт, сверить список деталей из коробки с таблицей в <a href="#korob">разделе&nbsp;4</a> и отправить его распиловочной. Там же магазины, где режут и клеят кромку, и готовый текст на португальском. Докупить 28 саморезов 4,0×45&nbsp;мм.</li>
     <li class="reveal"><b>Собрать вдвоём.</b> Isobed советует собирать вдвоём, а лучше позвать столяра или сборщика мебели. Понадобятся дрель, свёрла по дереву и бетону, сверло Форстнера, шуруповёрт. Если что-то непонятно, Isobed консультирует по сборке своей кровати в WhatsApp: (11)&nbsp;99303-6435.</li>
     <li class="reveal"><b>Матрас.</b> Брать 88×188 и не толще, чем допускает комплект. Isobed советует свои матрасы, которые, по их словам, не деформируются в вертикальном положении, например пружинный Duo Slim 20&nbsp;см.</li>
   </ol>
 </section>
 
 <section id="otbrosil">
-  <h2><span class="num">5</span>Что смотрел и почему не подошло</h2>
+  <h2><span class="num">6</span>Что смотрел и почему не подошло</h2>
   <div class="mini reveal">
     <img src="img/rio-krovat-otkidnaya/gcgar-1.jpg" alt="Комплект Gcgar: две тёмные стальные боковые пластины и два газовых амортизатора" loading="lazy" width="96" height="96">
     <div><h3>Gcgar V3.1, R$&nbsp;1&nbsp;578,90</h3><p>Только две боковые стальные пластины с осями и газовые амортизаторы, рамы с ламелями нет: всю кровать делают из МДФ. Гарантия 12 месяцев. <a href="https://www.mercadolivre.com.br/kit-de-ferragem-para-cama-retratil-solteiro-vertical-gcgar/up/MLBU1471987271" target="_blank" rel="noopener">Mercado Livre</a></p></div>
@@ -332,7 +428,7 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
 </section>
 
 <section id="istochniki">
-  <h2><span class="num">6</span>Источники</h2>
+  <h2><span class="num">7</span>Источники</h2>
   <ol class="src">
     <li><a href="https://www.mercadolivre.com.br/kit-ferragens-cama-solteiro-vertical-prime-ksvp-orangebed/up/MLBU1326074808" target="_blank" rel="noopener">Orangebed Prime KSVP на Mercado Livre</a> — цена, доставка, гарантия, технический лист с размерами</li>
     <li><a href="https://orangebed.com.br/revendas-autorizadas/" target="_blank" rel="noopener">Orangebed: авторизованные продавцы</a> — GMAD, Moduflexa, Italínea и другие</li>
@@ -341,7 +437,11 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
     <li><a href="https://www.isobed.com.br/ferragem-cama-retratil/linha-de-ferragem-new-white/ferragem-white-01-solteiro-vertical" target="_blank" rel="noopener">Isobed White 01 на сайте</a> и <a href="https://www.mercadolivre.com.br/ferragem-cama-retratil-solteiro-vertical-white-branco/p/MLB60060646" target="_blank" rel="noopener">на Mercado Livre</a></li>
     <li><a href="https://www.mercadolivre.com.br/cama-retratil-studio-camaflage-solteiro-89x188-vertical/up/MLBU799781010" target="_blank" rel="noopener">Camaflage 89×188 на Mercado Livre</a>, <a href="https://www.mercadolivre.com.br/cama-retratil-studio-camaflage-solteiro-078x188-vertical/up/MLBU3009184499" target="_blank" rel="noopener">78×188</a> и <a href="https://www.camaarticulada.com.br/camaflage-solteiro-vertical" target="_blank" rel="noopener">в магазине Saga Brasil</a></li>
     <li><a href="https://www.mercadolivre.com.br/cama-de-solteiro-vertical-embutida-branco-tx/up/MLBU3747571882" target="_blank" rel="noopener">Готовая кровать на Orangebed Basic, Small Home</a> и <a href="https://www.mercadolivre.com.br/cama-solteiro-de-abrir-vertical-articulavel-cor-branco-tx/up/MLBU3747592084" target="_blank" rel="noopener">такое же объявление с чертежом</a>; <a href="https://www.mercadolivre.com.br/kit-ferragens-cama-retratil-de-parede-universal-linha-basic/up/MLBU3717323122" target="_blank" rel="noopener">комплект Orangebed Basic</a> — требование к стене</li>
-    <li><a href="https://lojas.gmad.com.br/lojas/gmad-flaviense-campo-grande-rj/" target="_blank" rel="noopener">GMAD Flaviense Campo Grande</a> и <a href="https://lojas.gmad.com.br/lojas/gmad-flaviense-rocha-rj/" target="_blank" rel="noopener">Rocha</a> — адреса, телефоны, часы работы</li>
+    <li><a href="https://orangebed.com.br/wp-content/uploads/2026/10/Kit-para-cama-Solteiro-Vertical-retra%CC%81til-Prime.pdf" target="_blank" rel="noopener">Инструкция Orangebed Prime для односпальной вертикальной, версия 02 (PDF)</a> — список деталей короба, размеры в сборе, саморезы 4,0×45, отверстия под оси; <a href="https://orangebed.com.br/manuais/" target="_blank" rel="noopener">все инструкции Orangebed</a></li>
+    <li><a href="https://lojas.leomadeiras.com.br/lojas/sampaio/" target="_blank" rel="noopener">Leo Madeiras Sampaio</a>, <a href="https://lojas.leomadeiras.com.br/lojas/duque-de-caxias/" target="_blank" rel="noopener">Duque de Caxias</a>, <a href="https://lojas.leomadeiras.com.br/lojas/jacarepagua/" target="_blank" rel="noopener">Jacarepaguá</a> — адреса, часы, услуги магазинов</li>
+    <li><a href="https://lojas.gmad.com.br/lojas/gmad-flaviense-jacarepagua-curicica-zona-oeste/" target="_blank" rel="noopener">GMAD Flaviense Curicica</a>, <a href="https://lojas.gmad.com.br/centro-de-servicos/?servico=corte" target="_blank" rel="noopener">список магазинов GMAD с распилом</a>, <a href="https://www.flaviense.com.br/" target="_blank" rel="noopener">сайт Flaviense</a> — собственная доставка</li>
+    <li><a href="https://www.leroymerlin.com.br/chapa-inteira-de-madeira-eucalipto%7Cmdf-18mm-185x275cm-branco-flora_92496110" target="_blank" rel="noopener">Лист МДФ 18&nbsp;мм Flora в Leroy Merlin</a> — цена для региона Рио, доставка до CEP Curicica; <a href="https://www.leroymerlin.com.br/parafuso-chipboard-phillips-bicromatizado-stein-cento-4-0x45_1571724665" target="_blank" rel="noopener">саморезы Stein 4,0×45</a></li>
+    <li>Распил на Mercado Livre: <a href="https://www.mercadolivre.com.br/m-d-f-mdf-18mm-cortado-sob-medida-050m2-leia-descricao/up/MLBU4547405077" target="_blank" rel="noopener">Art Móveis Planejados</a> (не больше 170&nbsp;см), <a href="https://www.mercadolivre.com.br/mdf-18mm-branco-cortado-sob-medida/up/MLBU1342294320" target="_blank" rel="noopener">L.&nbsp;Fischer</a> (180×80&nbsp;см)</li>
     <li><a href="https://www.mercadolivre.com.br/kit-de-ferragem-para-cama-retratil-solteiro-vertical-gcgar/up/MLBU1471987271" target="_blank" rel="noopener">Gcgar V3.1</a>, <a href="https://www.mercadolivre.com.br/cama-de-solteiro-articulavel-branca-cm8015-tecno-mobili/up/MLBU1722963140" target="_blank" rel="noopener">Tecno Mobili CM8015</a>, <a href="https://www.amazon.com.br/dp/B0FJHQG8DM" target="_blank" rel="noopener">Art In Móveis CV1080 на Amazon</a></li>
     <li><a href="https://www.isobed.com.br/easybed-cama-retratil-completa/cama-embutida-easybed-classica" target="_blank" rel="noopener">Isobed EasyBed Clássica</a>, <a href="https://moduflexa.com.br/" target="_blank" rel="noopener">Moduflexa</a></li>
   </ol>
@@ -356,6 +456,12 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
   var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
   function onScroll(){var y=window.scrollY+90,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('active',i===cur)})}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-copy'));if(!el)return;var txt=el.innerText;
+    function ok(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать текст'},2000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fb()})}else{fb()}
+    function fb(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok()}catch(e){}}
+  })});
   function showAll(){document.querySelectorAll('.reveal').forEach(function(el){el.style.opacity=1})}
   setTimeout(showAll,3000);
   if(!('IntersectionObserver' in window)){showAll();return}
