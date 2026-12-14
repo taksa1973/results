@@ -15,8 +15,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 # (maps.app.goo.gl/PW7zwV4Cb1JzsKgD9) на /o-nas/keysy-i-otzyvy. Открывает карточку с окном отзыва.
 # Прежний вариант без кабинета: search.google.com/local/writereview?placeid=ChIJAV0CqmNLtUYRpZVnosd1WnI
 GOOGLE = 'https://g.page/r/CaWVZ6LHdVpyEAE/review'
-# Организация «Нэовэд» в Яндекс Картах, id 175160083981; add-review=true сразу открывает окно отзыва.
-YANDEX = 'https://yandex.ru/maps/org/175160083981/reviews/?add-review=true'
+# Официальная короткая ссылка из QR Яндекс Бизнеса («О компании» → «Промоматериалы»).
+# 302 → yandex.ru/maps/org/175160083981/reviews?utm_source=qr&utm_medium=qr_image&utm_campaign=v1:
+# карточка «Нэовэд» на вкладке «Отзывы» с кнопкой «Написать отзыв».
+# Прежний вариант без кабинета (сразу окно отзыва, параметр не описан в справке): https://yandex.ru/maps/org/175160083981/reviews/?add-review=true
+YANDEX = 'https://ya.cc/t/837q4pZNBpDiNM'
 
 DARK = '#110000'   # цвет текста сайта neoved
 CODES = [
@@ -79,8 +82,8 @@ def build():
         for f in files:
             z.write(f, f.name)
         z.writestr('ssylki.txt',
-                   'Google Карты, форма отзыва neoved:\n' + GOOGLE + '\n\n'
-                   'Яндекс Карты, форма отзыва «Нэовэд»:\n' + YANDEX + '\n')
+                   'Google Карты, отзыв о neoved (официальная ссылка из профиля компании):\n' + GOOGLE + '\n\n'
+                   'Яндекс Карты, отзывы «Нэовэд» (официальная ссылка из Яндекс Бизнеса):\n' + YANDEX + '\n')
     print('ZIP:', zpath.name, zpath.stat().st_size, 'байт')
 
 
