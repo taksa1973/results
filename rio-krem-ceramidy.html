@@ -116,6 +116,11 @@ ol.src li{margin:4px 0}
 footer{padding:40px 0 60px;color:var(--label);font-size:13px}
 .reveal{opacity:1}
 .js-anim .reveal{opacity:0}
+details.inci{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px;color:var(--muted);font-size:14px}
+details.inci summary{cursor:pointer;color:#fff;font-weight:600;min-height:32px;display:flex;align-items:center}
+details.inci summary:focus-visible{outline:2px solid var(--red-t);outline-offset:3px;border-radius:6px}
+details.inci p{margin:8px 0 4px;line-height:1.6;overflow-wrap:anywhere}
+.tbl td.y{color:#fff}
 @media (max-width:420px){.tile b{font-size:21px}.thumbs img{width:72px;height:56px}.pr b{font-size:17px}}
 @media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}.grid2,.feat,.kfig{grid-template-columns:1fr}}
 @media (max-width:640px){.hero-grid{grid-template-columns:1fr}.box{max-width:280px}h2{font-size:21px;align-items:flex-start}h2 .num{margin-top:1px}.mini{grid-template-columns:72px 1fr}.mini img{width:72px;height:72px}}
@@ -127,7 +132,8 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
 <nav class="topnav" aria-label="Разделы">
   <div class="topnav-inner">
     <a href="#sostav">Что в вашей банке</a>
-    <a href="#gde">Где купить</a>
+    <a href="#lico">Для лица</a>
+    <a href="#gde">Большие банки</a>
     <a href="#sravnenie">Сравнение</a>
     <a href="#otbrosil">Что не подошло</a>
     <a href="#istochniki">Источники</a>
@@ -138,9 +144,9 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
 <header class="hero">
   <div class="hero-grid">
     <div>
-      <div class="eyebrow">Рио · сухая кожа · без отдушки</div>
-      <h1>Крем <span>с церамидами</span> в Рио: где купить и чем заменить Face Facts</h1>
-      <p class="lead">У вас Face Facts Ceramide Moisturising Cream на 340&nbsp;мл. Это британская марка, а на банке наклейка импортёра для Чили и Мексики. В Бразилии этого крема я не нашёл: на Amazon.com.br по запросам «face facts ceramide» и «facefacts» нет ни одного товара марки, в аптеках Pacheco тоже нет. Ниже кремы, которые можно купить в Рио и которые ближе всего к нему по составу: церамиды, гиалуроновая кислота, без отдушки, для сухой кожи. Цены и сроки доставки взяты со страниц магазинов.</p>
+      <div class="eyebrow">Рио · лицо и тело · без отдушки</div>
+      <h1>Крем <span>с церамидами</span> в Рио: чем заменить Face Facts</h1>
+      <p class="lead">У вас Face Facts Ceramide Moisturising Cream на 340&nbsp;мл. Это британская марка, а на банке наклейка импортёра для Чили и Мексики. В Бразилии этого крема я не нашёл: на Amazon.com.br по запросам «face facts ceramide» и «facefacts» нет ни одного товара марки, в аптеках Pacheco тоже нет. Ниже замены с таким же простым составом, без отдушки и лишних добавок: сначала кремы для лица, потом большие банки для лица и тела. Цены и сроки доставки взяты со страниц магазинов.</p>
     </div>
     <figure class="box reveal">
       <img src="img/rio-krem-ceramidy/face-facts.jpg" alt="Белая банка Face Facts Ceramide Skin Barrier Complex Moisturising Cream: 5 церамид, гиалуроновая кислота и овёс, без отдушки" width="280" height="280">
@@ -148,9 +154,9 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
     </figure>
   </div>
   <div class="tiles">
-    <div class="tile reveal"><b>R$&nbsp;98,39</b><small>CeraVe 454&nbsp;г в Pacheco; забрать бесплатно в аптеке в Curicica в течение часа</small></div>
-    <div class="tile reveal"><b>R$&nbsp;45,90</b><small>Hidramais Ceramais 500&nbsp;г: заявлено 6 церамид, только для тела</small></div>
-    <div class="tile reveal"><b>R$&nbsp;58,99</b><small>Principia CH-03 454&nbsp;г на Amazon, доставка на следующий день</small></div>
+    <div class="tile reveal"><b>R$&nbsp;52,90</b><small>CeraVe 85&nbsp;г для лица и тела, без лишнего в составе; забрать в Pacheco в Curicica в течение часа</small></div>
+    <div class="tile reveal"><b>R$&nbsp;43,19</b><small>тот же крем CeraVe в банке 50&nbsp;г, Pacheco</small></div>
+    <div class="tile reveal"><b>R$&nbsp;98,39</b><small>CeraVe 454&nbsp;г, если крем нужен и для тела</small></div>
     <div class="tile reveal"><b>0</b><small>предложений Face Facts на Amazon.com.br и в Pacheco</small></div>
   </div>
 </header>
@@ -164,11 +170,114 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
     <li class="reveal"><b>Основа:</b> вода, минеральное масло (Paraffinum Liquidum), цетеариловый спирт, глицерин; витамин E (Tocopherol)</li>
     <li class="reveal"><b>Без отдушки</b> («Sin Perfume»), веганский, для сухой и очень сухой кожи <b>лица и тела</b></li>
   </ul>
+  <details class="inci">
+    <summary>Полный состав Face Facts, 20 ингредиентов</summary>
+    <p>Water (Aqua), Mineral Oil (Paraffinum Liquidum), Cetearyl Alcohol, Glycerin, Ceramide AP, Ceramide AS, Ceramide NP, Ceramide EOP, Ceramide NS, Avena Sativa (Oat) Meal Extract, Sodium Hyaluronate, Tocopherol, Glyceryl Stearate, Ceteareth-6, Steareth-20, Phenoxyethanol, C13-14 Isoalkane, Laureth-7, Polyacrylamide, Chlorphenesin</p>
+  </details>
   <div class="note"><b>Как искал замену.</b> Главное: церамиды в составе, без отдушки, для сухой кожи. Полного совпадения нет: ни у одного из найденных кремов нет пяти церамид вместе с овсом. Коллоидный овёс и церамида заявлены у бальзама Aveeno Calm + Restore Therapy, но на Amazon.com.br он стоит R$&nbsp;326,90, втрое дороже банки CeraVe на 454&nbsp;г, поэтому в подборку его не взял.</div>
 </section>
 
+<section id="lico">
+  <h2><span class="num">2</span>Для лица: такой же простой состав</h2>
+  <p class="plain">Сравнил полный состав Face Facts с кремами для лица, которые продаются в Рио. Лишним считал всё, чего нет у Face Facts: отдушку и эфирные масла, спирт-растворитель (Alcohol, Alcohol Denat.), красители, растительные масла и экстракты, дополнительные активы вроде ниацинамида, пантенола и мочевины. Цетеариловый и цетиловый спирты в этот список не входят: это жирные спирты-загустители, цетеариловый есть и в Face Facts.</p>
+  <div class="grid2">
+
+    <article class="card win reveal">
+      <div class="ph"><img src="img/rio-krem-ceramidy/cerave-85.jpg" alt="Белая банка CeraVe Creme Hidratante 85 г для сухой и очень сухой кожи, с надписями «sem perfume» и «com 3 ceramidas essenciais e ácido hialurônico»" loading="lazy" width="320" height="250"></div>
+      <div class="tags"><span class="tag t-ok">ничего лишнего</span><span class="tag t-ok">лицо и тело</span><span class="tag t-ok">без отдушки</span><span class="tag t-ok">3 церамиды и холестерин</span><span class="tag t-ok">самовывоз за час</span></div>
+      <h3>CeraVe Creme Hidratante, банка 85&nbsp;г или 50&nbsp;г</h3>
+      <div class="prices">
+        <div class="pr best"><span>Amazon, 85&nbsp;г, продаёт Apoteca Drugstore, отправляет Amazon</span><b>R$&nbsp;48,73 <small>по Pix; картой R$&nbsp;51,30</small></b></div>
+        <div class="pr"><span>Drogarias Pacheco, 85&nbsp;г</span><b>R$&nbsp;52,90</b></div>
+        <div class="pr"><span>Drogarias Pacheco, 50&nbsp;г</span><b>R$&nbsp;43,19 <small>было 47,99</small></b></div>
+      </div>
+      <ul class="spec">
+        <li><b>Тот же крем, что в банке 454&nbsp;г,</b> только меньше. В карточке Pacheco: «sem perfume, não comedogênica e hipoalergênica, pode ser aplicada no rosto e no corpo» — без отдушки, не забивает поры, гипоаллергенный, для лица и тела</li>
+        <li><b>Ничего сверх Face Facts:</b> ни отдушки, ни спирта-растворителя, ни растительных экстрактов, ни ниацинамида. INCIDecoder помечает состав как «alcohol-free» и «fragrance &amp; essential oil-free»</li>
+        <li><b>Чем отличается:</b> 3 церамиды (NP, AP, EOP) вместо 5, нет овса. Зато есть холестерин и фитосфингозин: холестерин вместе с церамидами входит в липидный слой кожи, фитосфингозин — основа, из которой кожа строит церамиды. Основа — вазелин, триглицериды и диметикон вместо минерального масла</li>
+        <li><b>Забрать в Pacheco:</b> «Retire na Loja» бесплатно, готово до 60 минут, в Curicica (Estrada dos Bandeirantes, 5210), Taquara 6 и Taquara 8. Доставка на CEP 22780-760 за 2 часа — R$&nbsp;8,90. Amazon привозит через 2 дня</li>
+        <li><b>За 100&nbsp;г:</b> 85&nbsp;г — R$&nbsp;57,33 на Amazon и R$&nbsp;62,24 в Pacheco, 50&nbsp;г — R$&nbsp;86,38. Банка 454&nbsp;г почти втрое дешевле за грамм (R$&nbsp;21,67), если крем нужен и для тела</li>
+        <li><b>Бразильский состав</b> на cerave.com.br не открывается. В выдаче поисковика по карточке Drogasil те же церамиды NP, AP и EOP, фитосфингозин, холестерин и гиалуроновая кислота. Список на банке стоит сверить с составом ниже</li>
+      </ul>
+      <details class="inci">
+        <summary>Полный состав, 24 ингредиента</summary>
+        <p>Aqua, Glycerin, Cetearyl Alcohol, Caprylic/Capric Triglyceride, Cetyl Alcohol, Ceteareth-20, Petrolatum, Potassium Phosphate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Dimethicone, Behentrimonium Methosulfate, Sodium Lauroyl Lactylate, Sodium Hyaluronate, Cholesterol, Phenoxyethanol, Disodium EDTA, Dipotassium Phosphate, Tocopherol, Phytosphingosine, Xanthan Gum, Ethylhexylglycerin</p>
+      </details>
+      <div class="btns"><a class="btn" href="https://www.drogariaspacheco.com.br/hidratante-cerave-para-pele-seca-e-extra-seca-85g/p" target="_blank" rel="noopener">Pacheco 85&nbsp;г, R$&nbsp;52,90</a><a class="btn ghost" href="https://www.drogariaspacheco.com.br/creme-hidratante-cerave-pele-seca-e-extra-seca-50g/p" target="_blank" rel="noopener">Pacheco 50&nbsp;г, R$&nbsp;43,19</a><a class="btn ghost" href="https://www.amazon.com.br/dp/B0H4X2Q2MJ" target="_blank" rel="noopener">Amazon 85&nbsp;г, R$&nbsp;48,73</a></div>
+    </article>
+
+    <article class="card reveal">
+      <div class="ph"><img src="img/rio-krem-ceramidy/cerave-pm.jpg" alt="Белый тюбик-флакон CeraVe PM Loção Facial Hidratante 52 мл для нормальной и сухой кожи: 3 церамиды, ниацинамид и гиалуроновая кислота, без отдушки" loading="lazy" width="102" height="250"></div>
+      <div class="tags"><span class="tag t-ok">для лица</span><span class="tag t-ok">лёгкий лосьон</span><span class="tag t-ok">3 церамиды</span><span class="tag t-ok">без отдушки</span><span class="tag t-warn">+ ниацинамид</span></div>
+      <h3>CeraVe PM Loção Facial Hidratante, 52&nbsp;мл</h3>
+      <div class="prices">
+        <div class="pr best"><span>Amazon, продаёт и отправляет Amazon</span><b>R$&nbsp;87,99</b></div>
+        <div class="pr"><span>Drogarias Pacheco</span><b>R$&nbsp;117,90</b></div>
+      </div>
+      <ul class="spec">
+        <li><b>Как крем CeraVe, но легче:</b> те же 3 церамиды, холестерин, фитосфингозин и гиалуроновая кислота, но без вазелина и цетилового спирта. Текстура «ultraleve»; в карточке Pacheco: «sem perfume, oil-free e não comedogênica», для нормальной и сухой кожи</li>
+        <li><b>Сверх Face Facts:</b> ниацинамид (в карточке Pacheco «Com Niacinamida»)</li>
+        <li><b>Amazon:</b> 12&nbsp;303 оценки, в среднем 4,8. В наличии 5 штук, привезут примерно через 2 недели; бесплатная доставка показана для первого заказа</li>
+        <li><b>За 100&nbsp;мл:</b> R$&nbsp;169,21 на Amazon</li>
+      </ul>
+      <details class="inci">
+        <summary>Полный состав, 24 ингредиента</summary>
+        <p>Aqua, Glycerin, Caprylic/Capric Triglyceride, Niacinamide, Cetearyl Alcohol, Potassium Phosphate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Dimethicone, Ceteareth-20, Behentrimonium Methosulfate, Sodium Lauroyl Lactylate, Sodium Hyaluronate, Cholesterol, Phenoxyethanol, Disodium EDTA, Dipotassium Phosphate, Caprylyl Glycol, Phytosphingosine, Xanthan Gum, Polyglyceryl-3 Diisostearate, Ethylhexylglycerin</p>
+      </details>
+      <div class="btns"><a class="btn" href="https://www.amazon.com.br/dp/B096XPFVLL" target="_blank" rel="noopener">Amazon, R$&nbsp;87,99</a><a class="btn ghost" href="https://www.drogariaspacheco.com.br/locao-facial-hidratante-cerave-pele-normal-a-seca-52ml/p" target="_blank" rel="noopener">Pacheco, R$&nbsp;117,90</a></div>
+    </article>
+
+    <article class="card reveal">
+      <div class="ph"><img src="img/rio-krem-ceramidy/toleriane.jpg" alt="Белый тюбик La Roche-Posay Toleriane Sensitive, увлажняющий крем для чувствительной кожи лица" loading="lazy" width="232" height="250"></div>
+      <div class="tags"><span class="tag t-ok">для лица</span><span class="tag t-ok">18 ингредиентов</span><span class="tag t-ok">без отдушки</span><span class="tag t-warn">1 церамида</span><span class="tag t-warn">+ ниацинамид</span><span class="tag t-warn">дорого</span></div>
+      <h3>La Roche-Posay Toleriane Sensitive, 40&nbsp;мл</h3>
+      <div class="prices">
+        <div class="pr best"><span>Drogarias Pacheco</span><b>R$&nbsp;179,89 <small>было 207,99</small></b></div>
+      </div>
+      <ul class="spec">
+        <li><b>Самый короткий состав из найденных:</b> 18 ингредиентов по официальному сайту La Roche-Posay Бразилия. Ни отдушки, ни спирта, ни масел и экстрактов. Основа — сквалан и диметикон, без минерального масла</li>
+        <li><b>Сверх Face Facts:</b> ниацинамид</li>
+        <li><b>Меньше, чем у Face Facts:</b> одна церамида (NP), нет гиалуроновой кислоты и овса</li>
+        <li><b>Испытание производителя:</b> на 54 женщинах с чувствительной кожей, 4 недели, 2 раза в день; сухости на 55% меньше</li>
+        <li><b>Забрать в Pacheco</b> в Curicica бесплатно, до 60 минут. На Amazon у карточки нет кнопки покупки, только предложения других продавцов, поэтому цену оттуда не беру</li>
+        <li><b>За 100&nbsp;мл:</b> R$&nbsp;449,73 — в 7 раз дороже CeraVe 85&nbsp;г</li>
+      </ul>
+      <details class="inci">
+        <summary>Полный состав, 18 ингредиентов</summary>
+        <p>Aqua, Glycerin, Squalane, Dimethicone, Zea Mays Starch, Niacinamide, Ammonium Polyacryloyldimethyl Taurate, Myristyl Myristate, Stearic Acid, Ceramide NP, Potassium Cetyl Phosphate, Glyceryl Stearate SE, Sodium Hydroxide, Myristic Acid, Palmitic Acid, Capryloyl Glycine, Caprylyl Glycol, Xanthan Gum</p>
+      </details>
+      <div class="btns"><a class="btn" href="https://www.drogariaspacheco.com.br/creme-facial-hidr-la-roche-posay-toleraine-sensitive-40ml-loreal-brasil/p" target="_blank" rel="noopener">Pacheco, R$&nbsp;179,89</a></div>
+    </article>
+
+  </div>
+
+  <h3 style="margin-top:24px">Состав: Face Facts и кремы для лица</h3>
+  <div class="tblwrap reveal">
+    <table class="tbl">
+      <thead><tr><th></th><th>Face Facts, ваш</th><th>CeraVe Creme</th><th>CeraVe PM</th><th>Toleriane Sensitive</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Церамиды</td><td class="y">5: AP, AS, NP, EOP, NS</td><td class="y">3: NP, AP, EOP</td><td class="y">3: NP, AP, EOP</td><td>1: NP</td></tr>
+        <tr><td class="k">Другие липиды кожи</td><td>нет</td><td class="y">холестерин, фитосфингозин</td><td class="y">холестерин, фитосфингозин</td><td class="y">стеариновая, миристиновая, пальмитиновая кислоты</td></tr>
+        <tr><td class="k">Гиалуроновая кислота</td><td class="y">да</td><td class="y">да</td><td class="y">да</td><td>нет</td></tr>
+        <tr><td class="k">Овёс</td><td class="y">да</td><td>нет</td><td>нет</td><td>нет</td></tr>
+        <tr><td class="k">Ниацинамид</td><td>нет</td><td>нет</td><td class="y">да</td><td class="y">да</td></tr>
+        <tr><td class="k">Отдушка, эфирные масла</td><td>нет</td><td>нет</td><td>нет</td><td>нет</td></tr>
+        <tr><td class="k">Спирт-растворитель</td><td>нет</td><td>нет</td><td>нет</td><td>нет</td></tr>
+        <tr><td class="k">Основа</td><td>минеральное масло</td><td>вазелин, триглицериды, диметикон</td><td>триглицериды, диметикон</td><td>сквалан, диметикон</td></tr>
+        <tr><td class="k">Консервирующие компоненты</td><td>феноксиэтанол, хлорфенезин</td><td>феноксиэтанол, этилгексилглицерин</td><td>феноксиэтанол, этилгексилглицерин, каприлилгликоль</td><td>каприлилгликоль</td></tr>
+        <tr><td class="k">Ингредиентов</td><td class="n">20</td><td class="n">24</td><td class="n">24</td><td class="n">18</td></tr>
+        <tr><td class="k">Куда</td><td>лицо и тело</td><td>лицо и тело</td><td>лицо</td><td>лицо</td></tr>
+        <tr><td class="k">Цена</td><td class="n">—</td><td class="n">R$&nbsp;43,19–52,90</td><td class="n">R$&nbsp;87,99</td><td class="n">R$&nbsp;179,89</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="plain" style="margin-top:12px">Составы: Face Facts — INCIDecoder, совпадает с этикеткой на вашей банке; CeraVe Creme и CeraVe PM — INCIDecoder, версии для США и Европы; Toleriane — официальный сайт La Roche-Posay Бразилия.</p>
+  <div class="note"><b>Что брать для лица.</b> Состава строго лучше, чем у Face Facts, я не нашёл: пяти церамид с овсом нет ни у кого. Ближе всех — CeraVe Creme Hidratante в маленькой банке: такой же простой состав без отдушки и лишних активов, для лица и тела, забрать в Pacheco в Curicica в течение часа за R$&nbsp;52,90 (85&nbsp;г) или R$&nbsp;43,19 (50&nbsp;г). Если на лице он покажется тяжёлым, легче CeraVe PM: те же церамиды без вазелина, но с ниацинамидом. У Toleriane Sensitive самый короткий состав, но церамида одна, тоже есть ниацинамид, и стоит он в 7 раз дороже за 100&nbsp;мл.</div>
+</section>
+
 <section id="gde">
-  <h2><span class="num">2</span>Где купить в Рио</h2>
+  <h2><span class="num">3</span>Большие банки: лицо и тело</h2>
+  <p class="plain">Если крем нужен и для тела, выгоднее большая банка. Для лица из этого списка подходят CeraVe и Vitalizy, остальные в карточках указаны для тела.</p>
   <div class="grid2">
 
     <article class="card win reveal">
@@ -266,7 +375,7 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
 </section>
 
 <section id="sravnenie">
-  <h2><span class="num">3</span>Сравнение</h2>
+  <h2><span class="num">4</span>Сравнение больших банок</h2>
   <div class="tblwrap reveal">
     <table class="tbl">
       <thead><tr><th>Крем</th><th>Церамиды</th><th>Гиалуроновая кислота</th><th>Овёс</th><th>Отдушка</th><th>Куда</th><th>Объём</th><th>Цена</th><th>За 100&nbsp;г</th></tr></thead>
@@ -285,7 +394,21 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
 </section>
 
 <section id="otbrosil">
-  <h2><span class="num">4</span>Что смотрел и почему не подошло</h2>
+  <h2><span class="num">5</span>Что смотрел и почему не подошло</h2>
+  <h3 style="margin:0 0 10px">Кремы для лица: церамиды есть, но много добавок</h3>
+  <div class="mini reveal">
+    <img src="img/rio-krem-ceramidy/creamy-skin-repair.jpg" alt="Серо-синий тюбик Creamy Ceramide Skin Repair 40 г" loading="lazy" width="96" height="96">
+    <div><h3>Creamy Ceramide Skin Repair, 40&nbsp;г — R$&nbsp;59,84</h3><p>Церамиды NP, AP и EOP и холестерин есть, но в составе больше 30 ингредиентов, среди них масло жожоба, пантенол, сквалан и серебро. <a href="https://www.amazon.com.br/dp/B0H88FRBCV" target="_blank" rel="noopener">Amazon</a>, <a href="https://incidecoder.com/products/creamy-ceramide-skin-repair" target="_blank" rel="noopener">состав на INCIDecoder</a></p></div>
+  </div>
+  <div class="mini reveal">
+    <img src="img/rio-krem-ceramidy/sallve-reparador.jpg" alt="Синий тюбик Sallve Hidratante Reparador 40 г" loading="lazy" width="96" height="96">
+    <div><h3>Sallve Hidratante Reparador, 40&nbsp;г — R$&nbsp;53,99</h3><p>Одна церамида (NP), а сверху пантенол, бисаболол, масла ши и подсолнечника, гидроксиэтилмочевина; 28 ингредиентов. <a href="https://www.amazon.com.br/dp/B0BLSZXHRB" target="_blank" rel="noopener">Amazon</a>, <a href="https://incidecoder.com/products/sallve-hidratante-reparador" target="_blank" rel="noopener">состав на INCIDecoder</a></p></div>
+  </div>
+  <div class="mini reveal">
+    <img src="img/rio-krem-ceramidy/cerave-ha-water-gel.jpg" alt="Синяя банка CeraVe HA Water Gel 85 г" loading="lazy" width="96" height="96">
+    <div><h3>CeraVe HA Water Gel, 85&nbsp;г — R$&nbsp;99,90 в Pacheco</h3><p>Те же 3 церамиды, но добавлены ниацинамид, медь (Copper PCA) и глюкозид сафлора; 31 ингредиент. В выдаче Amazon R$&nbsp;61,35. <a href="https://www.drogariaspacheco.com.br/hidratante-facial-cerave-ha-water-gel-85g/p" target="_blank" rel="noopener">Pacheco</a>, <a href="https://www.amazon.com.br/dp/B0GV1JNJ3S" target="_blank" rel="noopener">Amazon</a>, <a href="https://incidecoder.com/products/cerave-ha-water-gel" target="_blank" rel="noopener">состав на INCIDecoder</a></p></div>
+  </div>
+  <h3 style="margin:18px 0 10px">Кремы для тела</h3>
   <div class="mini reveal">
     <img src="img/rio-krem-ceramidy/epidrat.jpg" alt="Банка Mantecorp Epidrat Corpo Intensivo 500 г с фиолетовой крышкой" loading="lazy" width="96" height="96">
     <div><h3>Mantecorp Epidrat Corpo Intensivo, 500&nbsp;г — R$&nbsp;86,37</h3><p>Церамида NP и гиалуроновая кислота есть, но в составе отдушка (Parfum), а у Face Facts её нет. <a href="https://www.amazon.com.br/dp/B0CGVVS66V" target="_blank" rel="noopener">Amazon</a>, <a href="https://incidecoder.com/products/mantecorp-hidratante-corporal-epidrat-corpo-intensivo" target="_blank" rel="noopener">состав на INCIDecoder</a></p></div>
@@ -304,10 +427,14 @@ footer{padding:40px 0 60px;color:var(--label);font-size:13px}
 </section>
 
 <section id="istochniki">
-  <h2><span class="num">5</span>Источники</h2>
+  <h2><span class="num">6</span>Источники</h2>
   <ol class="src">
     <li>Этикетка вашей банки Face Facts Ceramide Moisturising Cream 340&nbsp;мл — состав и назначение; <a href="https://www.boozyshop.com/products/face-facts-ceramide-skin-barrier-complex-moisturising-cream" target="_blank" rel="noopener">Boozyshop</a> — фото британской банки 454&nbsp;мл; <a href="https://facefacts.me/" target="_blank" rel="noopener">facefacts.me</a> — минимальный заказ £50</li>
     <li><a href="https://www.drogariaspacheco.com.br/cerave-creme-hidratante-453g-loreal-brasil/p" target="_blank" rel="noopener">Drogarias Pacheco, CeraVe 454&nbsp;г</a> — цена, описание, самовывоз и доставка на CEP 22780-760; <a href="https://www.drogariaspacheco.com.br/face%20facts?_q=face%20facts&amp;map=ft" target="_blank" rel="noopener">поиск Pacheco «face facts»</a> — пусто; <a href="https://www.drogariaspacheco.com.br/creme%20ceramidas?_q=creme%20ceramidas&amp;map=ft" target="_blank" rel="noopener">выдача Pacheco по запросу «creme ceramidas»</a> — банки 200 и 85&nbsp;г</li>
+    <li>Drogarias Pacheco, кремы для лица: <a href="https://www.drogariaspacheco.com.br/hidratante-cerave-para-pele-seca-e-extra-seca-85g/p" target="_blank" rel="noopener">CeraVe 85&nbsp;г</a>, <a href="https://www.drogariaspacheco.com.br/creme-hidratante-cerave-pele-seca-e-extra-seca-50g/p" target="_blank" rel="noopener">CeraVe 50&nbsp;г</a>, <a href="https://www.drogariaspacheco.com.br/locao-facial-hidratante-cerave-pele-normal-a-seca-52ml/p" target="_blank" rel="noopener">CeraVe PM 52&nbsp;мл</a>, <a href="https://www.drogariaspacheco.com.br/creme-facial-hidr-la-roche-posay-toleraine-sensitive-40ml-loreal-brasil/p" target="_blank" rel="noopener">Toleriane Sensitive 40&nbsp;мл</a>, <a href="https://www.drogariaspacheco.com.br/hidratante-facial-cerave-ha-water-gel-85g/p" target="_blank" rel="noopener">CeraVe HA Water Gel</a> — цены, описание, самовывоз и доставка на CEP 22780-760</li>
+    <li><a href="https://www.laroche-posay.com.br/toleriane/sensitive" target="_blank" rel="noopener">La Roche-Posay Бразилия, Toleriane Sensitive</a> — полный состав и испытание производителя</li>
+    <li>INCIDecoder, полные составы: <a href="https://incidecoder.com/products/face-facts-ceramide-moisturising-body-cream" target="_blank" rel="noopener">Face Facts Ceramide Moisturising Cream</a>, <a href="https://incidecoder.com/products/cerave-moisturizing-cream" target="_blank" rel="noopener">CeraVe Moisturizing Cream</a>, <a href="https://incidecoder.com/products/cerave-pm-facial-moisturizing-lotion" target="_blank" rel="noopener">CeraVe PM</a>, <a href="https://incidecoder.com/products/cerave-ha-water-gel" target="_blank" rel="noopener">CeraVe HA Water Gel</a>, <a href="https://incidecoder.com/products/creamy-ceramide-skin-repair" target="_blank" rel="noopener">Creamy Ceramide Skin Repair</a>, <a href="https://incidecoder.com/products/sallve-hidratante-reparador" target="_blank" rel="noopener">Sallve Hidratante Reparador</a></li>
+    <li>Amazon.com.br, кремы для лица: <a href="https://www.amazon.com.br/dp/B0H4X2Q2MJ" target="_blank" rel="noopener">CeraVe 85&nbsp;г</a>, <a href="https://www.amazon.com.br/dp/B096XPFVLL" target="_blank" rel="noopener">CeraVe PM</a>, <a href="https://www.amazon.com.br/dp/B07942ZQBT" target="_blank" rel="noopener">Toleriane Sensitive</a>, <a href="https://www.amazon.com.br/dp/B0H88FRBCV" target="_blank" rel="noopener">Creamy Skin Repair</a>, <a href="https://www.amazon.com.br/dp/B0BLSZXHRB" target="_blank" rel="noopener">Sallve Hidratante Reparador</a> — цены, продавцы, сроки на CEP 22780-760</li>
     <li><a href="https://www.cerave.com.br/todos-os-produtos/creme-hidratante" target="_blank" rel="noopener">CeraVe Бразилия, Creme Hidratante</a> и <a href="https://www.cerave.com.br/ingredientes" target="_blank" rel="noopener">ингредиенты CeraVe</a> — 3 церамиды, гиалуроновая кислота, MVE</li>
     <li>Amazon.com.br: <a href="https://www.amazon.com.br/dp/B07XP8K162" target="_blank" rel="noopener">CeraVe 454&nbsp;г</a>, <a href="https://www.amazon.com.br/dp/B07M9CRZZZ" target="_blank" rel="noopener">CeraVe 200&nbsp;г</a>, <a href="https://www.amazon.com.br/dp/B0HJ9487WB" target="_blank" rel="noopener">Hidramais Ceramais</a>, <a href="https://www.amazon.com.br/dp/B0HMDN1K1H" target="_blank" rel="noopener">Principia CH-03</a>, <a href="https://www.amazon.com.br/dp/B0FHZ5FJPT" target="_blank" rel="noopener">Creamy 400&nbsp;мл</a>, <a href="https://www.amazon.com.br/dp/B0D3C3G3R7" target="_blank" rel="noopener">Creamy 200&nbsp;мл</a>, <a href="https://www.amazon.com.br/dp/B0H4J9TTJ3" target="_blank" rel="noopener">Vitalizy Cetalizy</a> — цены, продавцы, сроки на CEP 22780-760; <a href="https://www.amazon.com.br/s?k=face+facts+ceramide" target="_blank" rel="noopener">поиск «face facts ceramide»</a></li>
     <li><a href="https://www.hidramais.com.br/creme-hidratante-ceramais-hidramais-500g/p" target="_blank" rel="noopener">Hidramais, Creme Hidratante Ceramais 500&nbsp;г</a> — цена, состав по описанию, «Fragrância: Neutro», «Área de Aplicação: Corporal»</li>
