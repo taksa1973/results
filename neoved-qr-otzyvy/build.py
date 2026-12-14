@@ -10,10 +10,11 @@ from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
 
-# Карточка neoved в Google: feature id 0x46b54b63aa025d01:0x725a75c7a26795a5
-# (тот же, что у ссылки «Открыть профиль» maps.app.goo.gl/PW7zwV4Cb1JzsKgD9 на /o-nas/keysy-i-otzyvy).
-# Place ID проверен: maps/search/?api=1&query_place_id=... открывает карточку neoved.
-GOOGLE = 'https://search.google.com/local/writereview?placeid=ChIJAV0CqmNLtUYRpZVnosd1WnI'
+# Официальная ссылка на отзыв из профиля компании в Google (Get more reviews).
+# В ней зашит CID 0x725a75c7a26795a5 — карточка neoved, та же, что у «Открыть профиль»
+# (maps.app.goo.gl/PW7zwV4Cb1JzsKgD9) на /o-nas/keysy-i-otzyvy. Открывает карточку с окном отзыва.
+# Прежний вариант без кабинета: search.google.com/local/writereview?placeid=ChIJAV0CqmNLtUYRpZVnosd1WnI
+GOOGLE = 'https://g.page/r/CaWVZ6LHdVpyEAE/review'
 # Организация «Нэовэд» в Яндекс Картах, id 175160083981; add-review=true сразу открывает окно отзыва.
 YANDEX = 'https://yandex.ru/maps/org/175160083981/reviews/?add-review=true'
 
