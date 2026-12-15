@@ -6,7 +6,7 @@
 <title>Cartões — португальский по карточкам</title>
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
-<meta name="description" content="Карточки для изучения бразильского португальского: картинка, три языка, подсказки, озвучка и статистика прогресса.">
+<meta name="description" content="Карточки для изучения бразильского португальского: картинка, три языка, озвучка и статистика прогресса.">
 <meta name="theme-color" content="#F5F5F7">
 <link rel="manifest" href="cartoes-pt.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -184,18 +184,10 @@ h2{font-size:20px;font-weight:600;letter-spacing:-.015em}
 .flip.is-back .face.front{pointer-events:none;visibility:hidden}
 .face{transition:visibility 0s linear .28s}   /* переключаем ровно на середине поворота */
 
-/* верхняя панель карточки: подсказка + звук */
+/* верхняя панель карточки: звук */
 .face-top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:flex-start;
-  justify-content:space-between;padding:14px 16px;gap:12px;pointer-events:none}
+  justify-content:flex-end;padding:14px 16px;gap:12px;pointer-events:none}
 .face-top>*{pointer-events:auto}
-.hint-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:11px;
-  font-size:13.5px;font-weight:500;min-height:40px;
-  background:var(--glass);
-  border:1px solid var(--border);color:var(--text-2);box-shadow:var(--shadow-sm);
-  transition:color .18s ease,border-color .18s ease}
-.hint-btn:hover{color:var(--text);border-color:var(--border-strong)}
-.hint-text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;font-weight:600;
-  letter-spacing:.14em;color:var(--blue)}
 .sound-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;
   background:var(--glass);
   border:1px solid var(--border);color:var(--blue);box-shadow:var(--shadow-sm);
@@ -771,7 +763,7 @@ function streak(){
 /* ═══════════════ СЕССИЯ ═══════════════
    session = { queue:[id…], i, know:[id…], dont:[id…], mode, undo:[…] }
    queue строится один раз → за подход карточка не повторяется. */
-let hinted = false, flipped = false, busy = false;
+let flipped = false, busy = false;
 
 document.addEventListener('click', e => {
   const m = e.target.closest('[data-mode]');
@@ -798,7 +790,7 @@ document.getElementById('drop-btn').onclick = () => {
 function showCard(){
   const ss = S.session;
   if(!ss || ss.i >= ss.queue.length) return finish();
-  flipped = false; hinted = false; busy = false;
+  flipped = false; busy = false;
   if(typeof closeSpoiler === 'function') closeSpoiler();   // новое слово — снова под спойлером
   const flip = document.getElementById('flip');
   flip.classList.remove('is-back','swipe-ok','swipe-no');
@@ -810,15 +802,6 @@ function showCard(){
   document.getElementById('n-dont').textContent = ss.dont.length;
   document.getElementById('btn-undo').disabled = !ss.undo.length;
   document.getElementById('btn-shuffle').disabled = ss.i >= ss.queue.length - 1;
-}
-
-/* Подсказка: первая буква + точки по числу оставшихся букв.
-   Даём её по русскому переводу — португальское слово на лицевой стороне и так видно. */
-function hintOf(text){
-  return text.split(/([\s,;/()])/).map(p => {
-    if(!p || /^[\s,;/()]$/.test(p)) return p;
-    return p[0] + '·'.repeat(Math.max(0, p.length - 1));
-  }).join('');
 }
 
 /* ─── Символы вместо фото ───
@@ -869,11 +852,8 @@ function posTag(c){
   const col = POS_COLOR[c.pos] || 'var(--gray)', soft = POS_SOFT[c.pos] || 'var(--gray-soft)';
   return `<span class="pos-tag" style="background:${soft};color:${col}">${POS_RU[c.pos]||c.pos}</span>`;
 }
-function topBar(c, showHint){
+function topBar(c){
   return `<div class="face-top">
-    ${showHint ? `<button class="hint-btn" data-hint aria-label="Показать первую букву слова">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
-        <span data-hint-slot>Показать подсказку</span></button>` : '<span></span>'}
     <button class="sound-btn" data-say="${esc(c.pt)}" aria-label="Прослушать произношение" title="Прослушать">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
     </button></div>`;
@@ -882,7 +862,7 @@ function frontHTML(c){
   const foot = `<div class="foot">${posTag(c)}<span class="tap-hint">
       <span class="kbd-only"><span class="kbd">Пробел</span> или</span> нажми карточку, чтобы перевернуть</span></div>`;
   if(c.icon){
-    return topBar(c,true) + iconHTML(c.icon) + wordFront(c) + foot;
+    return topBar(c) + iconHTML(c.icon) + wordFront(c) + foot;
   }
   if(c.image){
     // подпись показываем только у заимствованных фото — там она обязательна
@@ -891,7 +871,7 @@ function frontHTML(c){
     const cr = borrowed
       ? `<div class="credit">${esc(c.credit.author||'')} · ${esc(c.credit.source)}${c.credit.license?' · '+esc(c.credit.license):''}</div>`
       : '';
-    return topBar(c,true) + `<div class="pic">
+    return topBar(c) + `<div class="pic">
       <img class="bg" src="${esc(imgSrc(c.image))}" alt="" aria-hidden="true" loading="lazy">
       <img class="fg" src="${esc(imgSrc(c.image))}" alt="Иллюстрация к слову ${esc(c.pt)}" loading="lazy"
            onerror="this.parentNode.querySelectorAll('img').forEach(i=>i.style.display='none');this.parentNode.querySelector('.ph').hidden=false">
@@ -905,7 +885,7 @@ function frontHTML(c){
     const re = new RegExp('(^|[\\s«"(])(' + escRe(w) + ')($|[\\s,.!?»")])','i');
     phrase = re.test(ex.pt) ? esc(ex.pt).replace(re, (_,a,m,b) => a + '<b>' + m + '</b>' + b) : esc(ex.pt);
   }
-  return topBar(c,true) + `<div class="noimg-front">
+  return topBar(c) + `<div class="noimg-front">
     <button class="spoiler big-sp" data-spoiler type="button" aria-label="Показать слово">
       <span class="sp-text big">${esc(c.pt)}</span>
       <span class="sp-cover" aria-hidden="true"></span><span class="sp-timer" aria-hidden="true"></span>
@@ -941,7 +921,7 @@ function noteHTML(c){
 function backHTML(c){
   const ex = (c.examples||[]).map(e =>
     `<div class="ex-i"><div class="p">${esc(e.pt)}</div><div class="e">${esc(e.en)}</div></div>`).join('');
-  return topBar(c,false) + `<div class="back-in">
+  return topBar(c) + `<div class="back-in">
     <div class="word-pt"><span class="w">${esc(c.pt)}</span></div>
     <div class="trs">
       <div class="tr"><span class="lang">RU</span><span class="val">${esc(c.ru)}</span></div>
@@ -959,24 +939,12 @@ function doFlip(){
   document.getElementById('flip').classList.add('is-back');
 }
 document.getElementById('flip').addEventListener('click', e => {
-  // кнопки внутри карточки (звук, подсказка, спойлер) не переворачивают её
-  if(e.target.closest('[data-say]') || e.target.closest('[data-hint]')
-     || e.target.closest('[data-spoiler]')) return;
+  // кнопки внутри карточки (звук, спойлер) не переворачивают её
+  if(e.target.closest('[data-say]') || e.target.closest('[data-spoiler]')) return;
   doFlip();
 });
 document.getElementById('flip').addEventListener('keydown', e => {
   if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); doFlip(); }
-});
-
-/* подсказка */
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-hint]');
-  if(!b) return;
-  e.stopPropagation();
-  const c = BY_ID[S.session.queue[S.session.i]];
-  b.querySelector('[data-hint-slot]').innerHTML =
-    `<span class="hint-text">${esc(hintOf(c.ru))}</span>`;
-  hinted = true;
 });
 
 /* ─── Спойлер: открыть слово на 5 секунд ───

@@ -425,8 +425,8 @@ function mountCallView(){
   const lead = home.querySelector('.lead') || home.querySelector('h1');
   const card = h(`<button class="card pt-homecall" data-go="call" aria-label="Открыть звонки с персонажами">
       <div class="pt-homecall-av" id="pt-homecall-av" aria-hidden="true"></div>
-      <div class="pt-homecall-tx"><b>Поговорить с персонажем</b>
-        <span>Видеозвонок по-португальски с Биа, Каю, Пеппой, Стичем, Лунтиком, Пикачу или вашим персонажем</span></div>
+      <div class="pt-homecall-tx"><b>Поговорить с&nbsp;персонажем</b>
+        <span>На португальском</span></div>
       <span class="pt-homecall-go" aria-hidden="true">${I(IC.phone, 20)}</span></button>`);
   lead.after(card);
 }
