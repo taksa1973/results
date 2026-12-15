@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Магазин на Mercado Livre с нуля</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="description" content="Полный план выхода на Mercado Livre в Бразилии: кто может открыть компанию, какая форма и налоги, бюджет первого этапа, комиссии и доставка, пошаговый запуск, покупка готового магазина, кто помогает.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js-anim')</script>
+<style>
+:root{
+  --bg:#000;--card:#121212;--sub:#1A1A1A;--line:#262626;--line2:#3A3A3A;
+  --ink:#F5F5F5;--head:#FFF;--muted:#C4C4C8;--label:#8E8E93;
+  --red:#9B1C1C;--red-h:#B42323;--red-t:#E05252;--red-bg:#241010;--red-bd:#4D1B1B;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--red-t);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--red-t);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+nav.topnav{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:1080px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topnav-inner::-webkit-scrollbar{display:none}
+.topnav-inner a{flex:none;color:var(--muted);padding:14px 11px;font-size:14px;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+.topnav-inner a:hover{color:#fff;text-decoration:none}
+.topnav-inner a.active{color:#fff;border-bottom-color:var(--red-t)}
+header.hero{padding:48px 0 12px}
+.eyebrow{color:var(--red-t);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.08;margin:10px 0 14px;color:var(--head);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1 span{color:var(--red-t)}
+.lead{color:var(--muted);max-width:620px;font-size:17px;margin:0}
+.hero-grid{display:grid;grid-template-columns:1fr 350px;gap:36px;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tile b{display:block;font-size:25px;color:#fff;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.tile small{color:var(--label);font-size:13px;display:block;margin-top:4px;line-height:1.45}
+/* чек */
+.check{background:#F5F5F5;color:#111;border-radius:6px 6px 0 0;padding:20px 20px 26px;font-size:14px;position:relative;font-variant-numeric:tabular-nums;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.check h2{display:block;font-size:15px;color:#111;margin:0 0 2px;font-weight:800}
+.check p{margin:0 0 12px;color:#555;font-size:13px;line-height:1.4}
+.check dl{margin:0;border-top:1px dashed #999}
+.check dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #C9C9C9}
+.check dt{color:#333}
+.check dd{margin:0;font-weight:700;white-space:nowrap}
+.check dl .tot{border-bottom:0;padding-top:10px;font-size:17px}
+.check dl .tot dt,.check dl .tot dd{font-weight:800;color:#9B1C1C}
+section{padding:46px 0 8px;scroll-margin-top:56px}
+section>h2{display:flex;align-items:center;gap:12px;font-size:26px;color:#fff;margin:0 0 10px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2 .num{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;background:#fff;color:#000;border-radius:8px;font-size:15px;font-weight:800;flex:none}
+.intro{color:var(--muted);max-width:760px;margin:0 0 18px}
+h3{color:#fff;font-size:18px;margin:0 0 6px;line-height:1.3}
+.sub-h{color:#fff;font-size:17px;font-weight:700;margin:28px 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;transition:transform .2s ease,box-shadow .2s ease;display:flex;flex-direction:column;min-width:0}
+.card:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.card.win{border-color:var(--red-bd);background:linear-gradient(180deg,#160B0B,var(--card) 55%)}
+.card p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.card p:last-child{margin-bottom:0}
+.card p b,.plain b,.intro b{color:#fff;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;margin:0 6px 8px 0;align-self:flex-start}
+.t-ok{background:#2A2A2A;color:#fff;box-shadow:inset 0 0 0 1px #5A5A5F}
+.t-warn{background:var(--red-bg);color:var(--red-t)}
+.t-bad{background:var(--red);color:#fff}
+.t-n{background:var(--sub);color:var(--muted)}
+ul.spec{margin:6px 0 12px;padding-left:18px;color:var(--muted);font-size:15px}
+ul.spec li{margin:4px 0}
+ul.spec b{color:#fff;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:12px;background:#fff;color:#000;font:700 15px/1.2 Inter,system-ui,sans-serif;border:0;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--red);color:#fff;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost:hover,.btn.ghost[aria-pressed=true]{background:var(--red);box-shadow:none}
+.note{background:var(--red-bg);border:1px solid var(--red-bd);border-radius:14px;padding:14px 16px;color:var(--ink);font-size:15px;margin:16px 0}
+.note b{color:var(--red-t)}
+.plain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:15px;margin:16px 0}
+/* таблицы */
+.tblwrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);margin:0 0 16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+.tbl th{background:#1F1F1F;color:#fff;text-align:left;font-weight:600;padding:10px;vertical-align:bottom}
+.tbl td{padding:10px;border-top:1px solid var(--line);vertical-align:top;color:var(--muted)}
+.tbl td.n,.tbl th.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl td.n{color:#fff}
+.tbl td.k{color:#fff;font-weight:600}
+.tbl tr.sum td{background:var(--sub);color:#fff;font-weight:700}
+.tbl small{color:var(--label);display:block;font-size:13px;line-height:1.45}
+.tbl .hot{color:var(--red-t);font-weight:700}
+/* шаги */
+.steps{list-style:none;margin:0;padding:0;border-left:2px solid var(--line2);margin-left:14px}
+.steps li{position:relative;padding:0 0 24px 32px}
+.steps li>i{position:absolute;left:-16px;top:0;font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#fff;color:#000;font-weight:800;font-size:14px}
+.steps h3{padding-top:2px}
+.steps p{margin:0 0 6px;color:var(--muted);font-size:15px;max-width:780px}
+.steps p b{color:#fff;font-weight:600}
+.steps .when{color:var(--red-t);font-size:13px;font-weight:600}
+/* калькуляторы */
+.calc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:1.15fr 1fr;gap:28px;margin:0 0 16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.field label{display:block;font-size:13px;color:var(--label);margin-bottom:5px;line-height:1.35}
+.field input,.field select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:#000;color:#fff;font:600 16px Inter,system-ui,sans-serif;padding:8px 12px;font-variant-numeric:tabular-nums}
+.field.full{grid-column:1/-1}
+.checks{grid-column:1/-1;display:grid;gap:2px}
+.checks label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;color:var(--muted);cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:#E05252;flex:none}
+.presets{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.out dl{margin:0}
+.out dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.out dt{color:var(--muted)}
+.out dd{margin:0;color:#fff;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.out .big{display:block;font-size:34px;font-weight:800;color:#fff;line-height:1.15;font-variant-numeric:tabular-nums}
+.out .cap{color:var(--label);font-size:13px;margin:0 0 12px}
+.out .say{margin:12px 0 0;color:var(--muted);font-size:14px}
+.out .neg{color:var(--red-t)}
+/* сообщения */
+.msg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px}
+.msg pre{white-space:pre-wrap;word-break:break-word;background:#000;border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.55 Inter,system-ui,sans-serif;color:var(--ink);margin:10px 0 12px}
+.msg p{margin:0;color:var(--muted);font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 12px}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;color:#fff;min-height:44px}
+details>div{padding:0 16px 16px}
+ol.src{color:var(--muted);font-size:14px;padding-left:20px;margin:0}
+ol.src li{margin:6px 0}
+footer{padding:36px 0 60px;color:var(--label);font-size:13px}
+.reveal{opacity:1}
+.js-anim .reveal{opacity:0}
+@media (max-width:960px){.grid3{grid-template-columns:1fr 1fr}.hero-grid{grid-template-columns:1fr 310px;gap:24px}}
+@media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.calc{grid-template-columns:1fr}}
+@media (max-width:740px){.hero-grid{grid-template-columns:1fr}.check{max-width:420px}.grid3{grid-template-columns:1fr}section>h2{font-size:22px;align-items:flex-start}}
+@media (max-width:420px){.tile b{font-size:20px}.calc{padding:16px}.fields{gap:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js-anim .reveal{opacity:1}}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Разделы">
+  <div class="topnav-inner">
+    <a href="#glavnoe">Главное</a>
+    <a href="#kto">Кто открывает</a>
+    <a href="#forma">Форма и налоги</a>
+    <a href="#byudzhet">Бюджет</a>
+    <a href="#komissii">Комиссии</a>
+    <a href="#tovar">Товар</a>
+    <a href="#plan">План запуска</a>
+    <a href="#gotovyy">Готовый магазин</a>
+    <a href="#pomosch">Кто поможет</a>
+    <a href="#global">Без компании в Бразилии</a>
+    <a href="#soobscheniya">Сообщения</a>
+    <a href="#istochniki">Источники</a>
+  </div>
+</nav>
+
+<main class="wrap">
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Бразилия · маркетплейс</div>
+      <h1>Магазин на Mercado Livre: <span>от компании до первых продаж</span></h1>
+      <p class="lead">Кто может открыть компанию, какую форму выбрать, сколько денег нужно на первый этап, что забирает площадка и кому можно отдать работу. Расчёты сделаны для Рио-де-Жанейро, отличия Сан-Паулу указаны отдельно.</p>
+    </div>
+    <div class="check" role="group" aria-label="Пример расчёта одной продажи">
+      <h2>Продажа за R$ 149</h2>
+      <p>Товар 0,5–1 кг, обычное объявление, закупка R$ 60</p>
+      <dl>
+        <div><dt>Закупка</dt><dd>R$ 60,00</dd></div>
+        <div><dt>Доставка</dt><dd>R$ 19,05</dd></div>
+        <div><dt>Комиссия 12%</dt><dd>R$ 17,88</dd></div>
+        <div><dt>Реклама и возвраты 7%</dt><dd>R$ 10,43</dd></div>
+        <div><dt>Налог 4%</dt><dd>R$ 5,96</dd></div>
+        <div><dt>Упаковка</dt><dd>R$ 2,00</dd></div>
+        <div class="tot"><dt>Остаётся</dt><dd>R$ 33,68</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><b>≈ R$ 3 550</b><small>компания, магазин и три месяца обязательных платежей, без товара</small></div>
+    <div class="tile"><b>4%</b><small>налог с оборота, пока он не больше R$ 180 000 в год</small></div>
+    <div class="tile"><b>10–14%</b><small>комиссия обычного объявления, в объявлении с рассрочкой <span style="white-space:nowrap">15–19%</span></small></div>
+    <div class="tile"><b>до 45 дней</b><small>открытие компании, по данным самого Mercado Livre</small></div>
+  </div>
+</header>
+
+<section id="glavnoe">
+  <h2><span class="num">1</span>Главное</h2>
+  <div class="grid2">
+    <div class="card win reveal">
+      <span class="tag t-ok">Рекомендую</span>
+      <h3>Открыть свою LTDA с одним участником</h3>
+      <p>LTDA — аналог российского ООО. Владелец живёт в Бразилии и имеет карту резидента CRNM, компания платит единый налог Simples Nacional. Это самый дешёвый законный путь: налог начинается с 4%, работают накладные, склад Mercado Livre и льготы малого бизнеса.</p>
+    </div>
+    <div class="card reveal">
+      <span class="tag t-bad">Нельзя</span>
+      <h3>Купить готовый аккаунт</h3>
+      <p>Условия Mercado Livre прямо запрещают продажу, аренду и передачу аккаунта, за это его закрывают. Законно можно купить только компанию целиком, вместе с её долгами. Такие объявления, которые я нашёл, стоят от R$ 1 млн. Подробности в <a href="#gotovyy">разделе 8</a>.</p>
+    </div>
+    <div class="card reveal">
+      <span class="tag t-ok">Можно отдать</span>
+      <h3>Запуск под ключ</h3>
+      <p>Компанию открывает онлайн-бухгалтерия, сама услуга открытия бесплатна при годовом обслуживании. Магазин с нуля помогают собрать агентства: нашлись предложения за R$ 3 997 и R$ 6 300. Подробности в <a href="#pomosch">разделе 9</a>.</p>
+    </div>
+    <div class="card reveal">
+      <span class="tag t-warn">Решить первым</span>
+      <h3>На кого оформлять и что продавать</h3>
+      <p>От владельца зависит налог: если хотя бы один участник живёт за границей, Simples недоступен всей компании. От товара зависят сертификаты и прибыль. Пока эти два вопроса открыты, платить никому не нужно.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kto">
+  <h2><span class="num">2</span>Кто может открыть компанию</h2>
+  <p class="intro">Гражданство не мешает. Важно, где человек живёт: от этого зависят документы и налог.</p>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:760px">
+    <thead><tr><th>Кто</th><th>Можно ли</th><th>Что понадобится</th><th>Налог</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Иностранец с ВНЖ Бразилии</td><td><span class="tag t-ok">Да, лучший вариант</span></td><td>CPF (налоговый номер), CRNM (карта резидента), бразильский адрес, аккаунт gov.br. Если карта ещё оформляется, реестр принимает подтверждение поданной заявки вместе с действующим паспортом.</td><td>Simples, от 4%</td></tr>
+      <tr><td class="k">Гражданин Бразилии</td><td><span class="tag t-ok">Да</span></td><td>CPF, удостоверение личности, адрес</td><td>Simples, от 4%</td></tr>
+      <tr><td class="k">Иностранец, который живёт за границей</td><td><span class="tag t-warn">Да, но дороже</span></td><td>CPF через консульство Бразилии (бесплатно, лично, по записи). Если он же директор, нужна доверенность на представителя в Бразилии: право получать судебные и административные уведомления не меньше чем на 3 года после окончания полномочий.</td><td>Simples запрещён, только общие режимы</td></tr>
+      <tr><td class="k">Компания в другой стране</td><td><span class="tag t-warn">Другая программа</span></td><td>Продажа из-за границы через Global Selling, без бразильской компании. Подробности в <a href="#global">разделе 10</a>.</td><td>По стране компании</td></tr>
+      <tr><td class="k">Номинальный владелец, «на знакомого»</td><td><span class="tag t-bad">Нет</span></td><td>Условия Mercado Livre запрещают скрывать, кто на самом деле управляет аккаунтом, и вести через него чужие продажи</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <div class="plain"><b>Если владелец уже участвует в другой компании.</b> Предупредите бухгалтера. Simples недоступен, когда владелец держит больше 10% в другой фирме и общий оборот компаний выше R$ 4,8 млн в год. Открыть MEI участнику или директору другой фирмы нельзя совсем.</div>
+  <div class="plain"><b>Санкции.</b> Mercado Livre не регистрирует людей из списков OFAC и террористических списков ООН и запрещает товары из Кубы, Ирана, Северной Кореи и Крыма. Российского гражданства в этом перечне нет. <a href="https://www.mercadolivre.com.br/ajuda/23300">Правило на сайте Mercado Livre</a></div>
+</section>
+
+<section id="forma">
+  <h2><span class="num">3</span>Какая форма и какие налоги</h2>
+  <p class="intro">Торговать можно и как частное лицо, по одному CPF. Но тогда закрыты встроенные накладные и ограничена доставка Mercado Livre, поэтому для магазина нужна компания.</p>
+  <div class="grid2">
+    <div class="card win reveal">
+      <span class="tag t-ok">Для Рио и для роста</span>
+      <h3>LTDA с одним участником</h3>
+      <ul class="spec">
+        <li><b>Оборот:</b> до R$ 360 000 в год микропредприятие (ME), до R$ 4,8 млн малое (EPP)</li>
+        <li><b>Регистрация:</b> R$ 650 в Рио, около R$ 219 в Сан-Паулу для ME и EPP</li>
+        <li><b>Бухгалтер</b> нужен постоянно, от R$ 245 в месяц</li>
+        <li><b>Накладные NF-e</b> выставляются прямо в Mercado Livre бесплатно</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <span class="tag t-warn">В Рио неудобно</span>
+      <h3>MEI, аналог самозанятого</h3>
+      <ul class="spec">
+        <li><b>Оборот:</b> R$ 81 000 в 2026 году, R$ 110 000 в 2027-м. На 2028 год закон даёт R$ 140 000, если расход заложат в бюджет</li>
+        <li><b>Платёж:</b> R$ 82,05 в месяц, регистрация бесплатная</li>
+        <li><b>Иностранцу</b> нужна карта CRNM, временный документ DPRNM или справка беженца, туристу не подойдёт</li>
+        <li><b>Рио, Парана, Пара, Риу-Гранди-ду-Сул:</b> по справке Mercado Livre, штат не даёт MEI регистрацию для NF-e, на отправки приходится оформлять разовые накладные</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub-h">Simples Nacional: налог на торговлю</h3>
+  <p class="intro">Один платёж DAS в месяц заменяет федеральные налоги и налог штата. Ставка растёт плавно: считается по обороту за 12 месяцев.</p>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:520px">
+    <thead><tr><th>Оборот за 12 месяцев</th><th class="n">В среднем за месяц</th><th class="n">Реальная ставка</th><th class="n">Налог в месяц</th></tr></thead>
+    <tbody>
+      <tr><td class="k">до R$ 180 000</td><td class="n">до R$ 15 000</td><td class="n">4,00%</td><td class="n">до R$ 600</td></tr>
+      <tr><td class="k">R$ 360 000</td><td class="n">R$ 30 000</td><td class="n">5,65%</td><td class="n">R$ 1 695</td></tr>
+      <tr><td class="k">R$ 720 000</td><td class="n">R$ 60 000</td><td class="n">7,58%</td><td class="n">R$ 4 545</td></tr>
+      <tr><td class="k">R$ 1 800 000</td><td class="n">R$ 150 000</td><td class="n">9,45%</td><td class="n">R$ 14 175</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2">
+    <div class="plain" style="margin:0"><b>Что изменится в 2027 году.</b> В Бразилии вводят новые налоги CBS и IBS. Компания на Simples по умолчанию платит их внутри того же платежа DAS. Отдельный учёт можно выбрать, но для продаж обычным покупателям смысл этого шага должен посчитать бухгалтер.</div>
+    <div class="plain" style="margin:0"><b>Если Simples недоступен.</b> По правилам 2026 года торговля на Lucro Presumido платит 5,93% федеральных налогов с оборота (IRPJ 1,2%, CSLL 1,08%, PIS 0,65%, COFINS 3%) и отдельно ICMS штата. Сам Mercado Livre налоги с продаж не удерживает.</div>
+  </div>
+  <div class="plain"><b>Вывод прибыли.</b> Владельцу, который живёт в Бразилии, можно выплачивать до R$ 50 000 в месяц без удержания. С прибыли, отправленной за границу, удерживают 10% с любой суммы. Если нерезидент вкладывает от US$ 100 000 одним переводом, компания сообщает об этом в Центробанк Бразилии через систему SCE-IED.</div>
+</section>
+
+<section id="byudzhet">
+  <h2><span class="num">4</span>Бюджет первого этапа</h2>
+  <p class="intro">Первая таблица показывает обязательные и возможные платежи. Товар, рекламу и упаковку задаёте в калькуляторе ниже: там стоят мои ориентиры, а не цены с рынка.</p>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:680px">
+    <thead><tr><th>Платёж</th><th class="n">Сумма</th><th>Когда и зачем</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Регистрация LTDA в JUCERJA</td><td class="n">R$ 650</td><td>Один раз. <a href="https://www.jucerja.rj.gov.br/Arquivo/Download/11963?mostraArquivo=False">Официальный тариф на 2026 год</a>, каждый год его пересматривают.</td></tr>
+      <tr><td class="k">Разрешение на деятельность, Рио</td><td class="n">≈ R$ 1 200</td><td>Один раз. Оценка <a href="https://www.contabilizei.com.br/contabilidade-online/quanto-custa-abrir-empresa-no-rio-de-janeiro/">Contabilizei</a>, точная сумма будет в квитанции мэрии (DARM).</td></tr>
+      <tr><td class="k">Открытие компании бухгалтером</td><td class="n">R$ 0</td><td>У Contabilizei бесплатно при обслуживании от 12 месяцев, у Agilize входит в тариф. Цифровая подпись e-CNPJ A1 тоже входит, отдельно в JUCERJA она стоит R$ 163,99 в год.</td></tr>
+      <tr><td class="k">Депозит программы Decola</td><td class="n">R$ 250</td><td>Один раз, возвращается полностью при хорошей работе. Даёт новичку зелёную репутацию.</td></tr>
+      <tr><td class="k">Бухгалтерия для торговли</td><td class="n">от R$ 245 / мес</td><td>Contabilizei R$ 245, Agilize R$ 269</td></tr>
+      <tr><td class="k">Юридический адрес</td><td class="n">R$ 60 / мес</td><td>Если нельзя зарегистрировать компанию по своему адресу. У Agilize R$ 60–80.</td></tr>
+      <tr><td class="k">Пенсионный взнос директора</td><td class="n">R$ 178,31 / мес</td><td>11% с зарплаты директора, здесь взят минимум R$ 1 621. Когда минимальная зарплата изменится, вырастет и взнос.</td></tr>
+      <tr class="sum"><td>Три месяца без товара</td><td class="n">R$ 3 550</td><td>650 + 1 200 + 250 + 3 × 483,31</td></tr>
+      <tr><td class="k">Товарный знак в INPI</td><td class="n">R$ 440</td><td>По желанию, за один класс, со скидкой для ME и EPP. Без скидки R$ 880. Выдача свидетельства бесплатна.</td></tr>
+      <tr><td class="k">Свои штрихкоды GS1</td><td class="n">R$ 927,50</td><td>Только для товара под своей маркой. Дальше R$ 489 в год при обороте до R$ 300 000.</td></tr>
+      <tr><td class="k">Программа учёта</td><td class="n">от R$ 55 / мес</td><td>На старте не нужна. Позже <a href="https://olist.com/planos/">Olist</a> от R$ 55 или <a href="https://www.bling.com.br/planos-e-precos">Bling</a> от R$ 60 при оплате за год.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub-h">Калькулятор бюджета на три месяца</h3>
+  <div class="calc" id="calcB">
+    <div class="fields">
+      <div class="presets" role="group" aria-label="Готовые варианты">
+        <button type="button" class="btn ghost" data-p="test" aria-pressed="false">Проба</button>
+        <button type="button" class="btn ghost" data-p="work" aria-pressed="true">Рабочий старт</button>
+        <button type="button" class="btn ghost" data-p="help" aria-pressed="false">С наставником</button>
+      </div>
+      <div class="field"><label for="bGoods">Первая партия товара, R$</label><input id="bGoods" type="number" inputmode="decimal" min="0" step="500" value="20000"></div>
+      <div class="field"><label for="bPack">Упаковка, R$</label><input id="bPack" type="number" inputmode="decimal" min="0" step="100" value="1000"></div>
+      <div class="field"><label for="bAds">Реклама в месяц, R$</label><input id="bAds" type="number" inputmode="decimal" min="0" step="50" value="1000"></div>
+      <div class="field"><label for="bHelp">Помощь с магазином</label><select id="bHelp"><option value="0">Делаем сами</option><option value="3997">Impulsiona, R$ 3 997</option><option value="6300">Mercato Flux, R$ 6 300</option></select></div>
+      <div class="checks">
+        <label><input type="checkbox" id="bAddr" checked>Юридический адрес, R$ 60 в месяц</label>
+        <label><input type="checkbox" id="bInpi" checked>Товарный знак, R$ 440</label>
+        <label><input type="checkbox" id="bGs1">Свои штрихкоды, R$ 927,50</label>
+      </div>
+    </div>
+    <div class="out" aria-live="polite">
+      <span class="big" id="bTotal">R$ 27 990</span>
+      <p class="cap" id="bConv">≈ US$ 4 837 · ≈ 404 500 ₽</p>
+      <dl>
+        <div><dt>Регистрация и разрешение</dt><dd id="bReg">R$ 1 850</dd></div>
+        <div><dt>Депозит Decola</dt><dd>R$ 250</dd></div>
+        <div><dt>Обязательные платежи, 3 мес.</dt><dd id="bMon">R$ 1 450</dd></div>
+        <div><dt>Товар и упаковка</dt><dd id="bG">R$ 21 000</dd></div>
+        <div><dt>Реклама, 3 мес.</dt><dd id="bA">R$ 3 000</dd></div>
+        <div><dt>Знак, коды, наставник</dt><dd id="bX">R$ 440</dd></div>
+      </dl>
+      <p class="say">Комиссия, доставка и налог сюда не входят: они вычитаются из каждой продажи. Курс: <a href="https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes">Центробанк Бразилии</a>, R$ 5,79 за доллар, и <a href="https://www.cbr.ru/currency_base/daily/">ЦБ РФ</a>, 14,45 ₽ за реал.</p>
+    </div>
+  </div>
+</section>
+
+<section id="komissii">
+  <h2><span class="num">5</span>Что забирает Mercado Livre</h2>
+  <p class="intro">Разместить объявление бесплатно. С каждой продажи удерживают комиссию и доставку, налог вы платите сами.</p>
+  <div class="grid2">
+    <div class="card reveal"><h3>Clássico, 10–14%</h3><p>Обычное объявление. Покупатель не получает рассрочку без процентов. Точный процент зависит от категории.</p></div>
+    <div class="card reveal"><h3>Premium, 15–19%</h3><p>Рассрочка без процентов за счёт комиссии: до 10 платежей, а с картой Mercado Pago до 12. Имеет смысл для дорогих товаров, у которых покупатель смотрит на платёж в месяц.</p></div>
+  </div>
+
+  <h3 class="sub-h">Доставка за счёт продавца</h3>
+  <p class="intro">Эта таблица действует для склада Full, забора курьером и сдачи в пункт. Она подходит и новичку без репутации. С жёлтой, оранжевой и красной репутацией доставка дороже.</p>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:720px" id="shipT">
+    <thead><tr><th>Вес</th><th class="n">до 18,99*</th><th class="n">19–48,99</th><th class="n">49–78,99</th><th class="n">79–99,99</th><th class="n">100–119,99</th><th class="n">120–149,99</th><th class="n">150–199,99</th><th class="n">от 200</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="intro" style="font-size:14px">Цены в реалах. * Для товаров дешевле R$ 19 доставка не может стоить больше половины цены. Вес берут больший из двух: реальный или объёмный (длина × ширина × высота в сантиметрах, делённая на 6 000). <a href="https://www.mercadolivre.com.br/ajuda/40538">Полная официальная таблица</a></p>
+
+  <div class="note"><b>Ценовая яма от R$ 79 до R$ 86.</b> С R$ 79 продавец обязан дать быструю бесплатную доставку, и она резко дорожает: для товара 0,5–1 кг с R$ 8,45 до R$ 14,45. Поэтому при цене R$ 78,90 после комиссии 12%, налога и доставки остаётся больше, чем при R$ 85. Ставьте либо до R$ 78,99, либо от R$ 87.</div>
+
+  <h3 class="sub-h">Калькулятор прибыли с одной продажи</h3>
+  <div class="calc" id="calcP">
+    <div class="fields">
+      <div class="field"><label for="pPrice">Цена продажи, R$</label><input id="pPrice" type="number" inputmode="decimal" min="0" step="1" value="149"></div>
+      <div class="field"><label for="pCost">Закупка за штуку, R$</label><input id="pCost" type="number" inputmode="decimal" min="0" step="1" value="60"></div>
+      <div class="field full"><label for="pW">Вес с упаковкой</label><select id="pW"></select></div>
+      <div class="field"><label for="pCom">Комиссия, %</label><input id="pCom" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="12"></div>
+      <div class="field"><label for="pTax">Налог, %</label><input id="pTax" type="number" inputmode="decimal" min="0" max="40" step="0.1" value="4"></div>
+      <div class="field"><label for="pAds">Реклама, % от цены</label><input id="pAds" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="5"></div>
+      <div class="field"><label for="pRet">Запас на возвраты, %</label><input id="pRet" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="2"></div>
+      <div class="field full"><label for="pPack">Упаковка за штуку, R$</label><input id="pPack" type="number" inputmode="decimal" min="0" step="0.5" value="2"></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <span class="big" id="pProfit">R$ 33,68</span>
+      <p class="cap" id="pMargin">остаётся с продажи, это 22,6% от цены</p>
+      <dl>
+        <div><dt>Закупка и упаковка</dt><dd id="pO1">R$ 62,00</dd></div>
+        <div><dt>Доставка</dt><dd id="pO2">R$ 19,05</dd></div>
+        <div><dt>Комиссия</dt><dd id="pO3">R$ 17,88</dd></div>
+        <div><dt>Реклама и возвраты</dt><dd id="pO4">R$ 10,43</dd></div>
+        <div><dt>Налог</dt><dd id="pO5">R$ 5,96</dd></div>
+      </dl>
+      <p class="say" id="pSay">Чтобы окупить обязательные R$ 483 в месяц, нужно 15 продаж.</p>
+      <p class="say">Реклама, возвраты и упаковка здесь взяты примерно. Точную комиссию категории показывает <a href="https://www.mercadolivre.com.br/simulador-de-custos">симулятор Mercado Livre</a> после входа.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-h">Как отправлять заказы</h3>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:680px">
+    <thead><tr><th>Способ</th><th>Как работает</th><th>Доплаты</th><th>Когда выбирать</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Пункт Agência</td><td>Упаковываете сами и сдаёте в ближайший пункт</td><td>Только таблица выше</td><td>На старте</td></tr>
+      <tr><td class="k">Flex</td><td>Своя или нанятая курьерская доставка в день заказа</td><td>R$ 6,25–7,75 со штуки дешевле R$ 79. Площадка возвращает часть денег за доставку.</td><td>Товар и покупатели в одном городе</td></tr>
+      <tr><td class="k">Склад Full</td><td>Партия лежит у Mercado Livre, он сам упаковывает и доставляет</td><td>Хранение за штуку в день: маленький товар R$ 0,007, средний 0,015, большой 0,050, огромный 0,107</td><td>Когда продажи стабильны</td></tr>
+    </tbody>
+  </table></div>
+  <div class="plain"><b>Full для компании из Рио.</b> В справке Mercado Livre была инструкция: продавцам из Рио для Full нужен филиал в Сан-Паулу. Сейчас эта страница не открывается, поэтому правило надо подтвердить в поддержке. Если весь товар сразу поедет на Full, сравните регистрацию в Сан-Паулу: накладную выставляет тот штат, где товар лежит физически.</div>
+</section>
+
+<section id="tovar">
+  <h2><span class="num">6</span>Что можно продавать</h2>
+  <p class="intro">Первая партия проще всего из Бразилии: у местного оптовика товар уже растаможен и приходит с накладной, которую вы ставите на приход.</p>
+  <div class="grid3">
+    <div class="card reveal"><span class="tag t-ok">Проще всего</span><h3>Товары без сертификата</h3><p>Проверьте у бухгалтера код товара и налог штата, у поставщика запросите накладную. Своя марка снижает конкуренцию в одной карточке, но требует штрихкодов и товарного знака.</p></div>
+    <div class="card reveal"><span class="tag t-warn">Нужны документы</span><h3>Электроника, детское, косметика, еда</h3><p>Всё со связью требует номер Anatel. Товары, которые контролирует Inmetro, продают с его знаком в объявлении. Косметика, еда и медтовары проходят через Anvisa.</p></div>
+    <div class="card reveal"><span class="tag t-bad">Не браться</span><h3>Лекарства, копии, серый импорт</h3><p>Объявления удаляют, аккаунт ограничивают. В марте 2026 года Anvisa нашла на складе Mercado Livre больше двух тысяч нарушений, а в 2025-м Anatel оштрафовала площадку на R$ 6,27 млн за технику без сертификата.</p></div>
+  </div>
+  <div class="plain"><b>Свой импорт.</b> Компании нужен допуск RADAR. Он бесплатный, срок по сайту правительства до 10 дней. Небольшая компания получает ограниченный вариант: ввоз до US$ 50 000 или до US$ 150 000 за полгода, лимит зависит от её финансов. Пошлины, таможенный брокер и сертификаты считаются отдельно под конкретный товар, поэтому начинать с импорта не советую.</div>
+</section>
+
+<section id="plan">
+  <h2><span class="num">7</span>План запуска по шагам</h2>
+  <p class="intro">По этим шагам от решения до первых продаж выходит примерно два-три месяца. Больше всего времени занимает открытие компании.</p>
+  <ol class="steps">
+    <li class="reveal"><i>1</i><h3>Выбрать товар и посчитать прибыль</h3><span class="when">1–2 недели, до любых платежей</span><p>Возьмите 3–5 товаров, найдите их цены на площадке и прогоните через калькулятор. Оставьте те, где после всех вычетов остаётся хотя бы 20%. Проверьте, нужен ли сертификат.</p></li>
+    <li class="reveal"><i>2</i><h3>Собрать документы владельца</h3><span class="when">от одного дня, у нерезидента дольше</span><p>CPF, CRNM, подтверждение адреса, аккаунт <a href="https://www.gov.br/governodigital/pt-br/identidade/conta-gov-br">gov.br</a> уровня «серебро» или «золото». Нерезидент получает CPF лично в <a href="https://www.gov.br/pt-br/servicos/inscrever-no-cpf-no-exterior">консульстве Бразилии</a>: анкета FCPF, паспорт, свидетельство о рождении или браке.</p></li>
+    <li class="reveal"><i>3</i><h3>Открыть компанию через бухгалтерию</h3><span class="when">от 24 часов до 45 дней</span><p>Бухгалтер готовит устав, регистрирует его в JUCERJA, получает CNPJ (номер компании), регистрацию в налоговой штата и разрешение мэрии. Код деятельности нужен торговый: с кодом перевозчика доставка Mercado Livre не подключится. Сразу попросите подать заявление на Simples.</p></li>
+    <li class="reveal"><i>4</i><h3>Включить накладные</h3><span class="when">несколько дней</span><p>Нужны цифровая подпись e-CNPJ A1 и допуск к NF-e в налоговой штата. Без накладной нельзя распечатать этикетку, а объявления ставят на паузу.</p></li>
+    <li class="reveal"><i>5</i><h3>Создать аккаунт компании на Mercado Livre</h3><span class="when">до 2 рабочих дней на проверку</span><p>Регистрируйте сразу <a href="https://www.mercadolivre.com.br/hub/registration?contextual=company">как компанию</a>. Проверку проходит только директор: устав, удостоверение личности, фото лица. Там же открывается счёт Mercado Pago, куда приходят деньги.</p></li>
+    <li class="reveal"><i>6</i><h3>Закупить пробную партию</h3><span class="when">1–2 недели</span><p>Лучше 3–5 товаров по 20–30 штук, чем один большой заказ. Обязательно с накладной поставщика на ваш CNPJ.</p></li>
+    <li class="reveal"><i>7</i><h3>Сделать объявления</h3><span class="when">3–5 дней</span><p>Название с точной моделью, все характеристики, размеры и вес уже в упаковке, свои фото, штрихкод. Вес измерьте честно: площадка перемеряет посылку и может пересчитать доставку.</p></li>
+    <li class="reveal"><i>8</i><h3>Включить программу Decola</h3><span class="when">до первых продаж</span><p>Вы оставляете R$ 250 депозита и сразу получаете светло-зелёную репутацию, до R$ 250 на рекламу и доступ к скидкам. Программа длится до года и прекращается, если проблемных продаж больше пяти. <a href="https://vendedores.mercadolivre.com.br/nota/impulsione-suas-vendas-com-o-programa-decola">Условия Decola</a></p></li>
+    <li class="reveal"><i>9</i><h3>Набрать первые 10 продаж</h3><span class="when">первый месяц</span><p>После десятой продажи появляется своя репутация. Отправляйте в срок не меньше 97% заказов в неделю и отвечайте в течение часа. Деньги приходят через несколько дней после доставки, новичкам дольше, поэтому держите запас на вторую закупку.</p></li>
+    <li class="reveal"><i>10</i><h3>Вырасти до Full и MercadoLíder</h3><span class="when">с четвёртого месяца</span><p>Значок MercadoLíder поднимает объявления в поиске. Нужно 230 продаж и R$ 37 000 оборота примерно за три месяца, меньше 1% жалоб и аккаунт старше четырёх месяцев.</p></li>
+  </ol>
+  <div class="plain"><b>Магазин готов, когда:</b> компания платит Simples, накладная выставляется в один клик, директор прошёл проверку, есть хотя бы 5 объявлений с вашими фото, товар лежит упакованным, а в калькуляторе у каждого товара прибыль.</div>
+</section>
+
+<section id="gotovyy">
+  <h2><span class="num">8</span>Можно ли купить готовый магазин</h2>
+  <div class="note"><b>Аккаунт продать нельзя.</b> Цитата из условий в редакции от 9 декабря 2026 года: «A conta é pessoal, única e intransferível… expressamente proibida sua venda, aluguel, locação, cessão temporária ou definitiva». То есть аккаунт личный и непередаваемый, а продажа, аренда и любая уступка запрещены. Наказание там же: блокировка или немедленное закрытие. <a href="https://www.mercadolivre.com.br/ajuda/991">Условия Mercado Livre</a></div>
+  <p class="intro"><b>Что остаётся.</b> Можно купить доли в компании, которой принадлежит аккаунт. Владелец аккаунта, то есть CNPJ, при этом не меняется, меняются участник и директор. Прямого разрешения или запрета на такую сделку в условиях я не нашёл, поэтому письменный ответ поддержки нужен до оплаты.</p>
+  <h3 class="sub-h">Сколько просят продавцы</h3>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:680px">
+    <thead><tr><th>Объявление</th><th class="n">Цена</th><th>Что заявляет продавец</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><a href="https://www.queroumnegocio.com.br/anuncio/vendo-ecommerce-de-moda-com-fabricacao-propria-loja-oficial-mercado-livre-30621">Одежда, своё производство</a></td><td class="n">R$ 1 000 000</td><td>Официальный магазин на Mercado Livre, оборот около R$ 300 000 в месяц</td></tr>
+      <tr><td class="k"><a href="https://www.queroumnegocio.com.br/anuncio/vendo-empresa-e-commerce-mercado-livre-faturamento-15m-ano-cnpj-30669">Товары для бассейна, с CNPJ</a></td><td class="n">R$ 1 200 000</td><td>Оборот около R$ 1,5 млн за год</td></tr>
+      <tr><td class="k"><a href="https://www.queroumnegocio.com.br/anuncio/e-commerce-mercadol%C3%ADder-platinum-com-full-20501">Спортивное питание, Platinum и Full</a></td><td class="n">R$ 2 000 000</td><td>Оборот R$ 350 000, прибыль R$ 50 000 в месяц. Окупаемость 40 месяцев.</td></tr>
+      <tr><td class="k"><a href="https://www.queroumnegocio.com.br/anuncio/vendo-loja-com-2-contas-no-ml-e-shopee-com-faturamento-mensal-de-11-milhao-30845">Два аккаунта и Shopee</a></td><td class="n">R$ 3 000 000</td><td>Оборот около R$ 1,1 млн в месяц, прибыль не указана</td></tr>
+      <tr><td class="k">«Продаю аккаунт Mercado Livre»</td><td class="n">R$ 300 000</td><td><span class="hot">Ровно то, что запрещено.</span> После блокировки останетесь без денег и без магазина.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="intro" style="font-size:14px">Это слова продавцов с сайта объявлений, цифры никто не подтверждал.</p>
+  <div class="grid2">
+    <div class="card reveal"><h3>Чем рискует покупатель</h3><ul class="spec">
+      <li>Налоговые, трудовые и судебные долги остаются в компании и становятся вашей проблемой</li>
+      <li>Если новый участник живёт за границей, компания теряет Simples</li>
+      <li>Репутация зависит от прежних поставщиков и людей</li>
+      <li>Оборот мог держаться на рекламе или распродаже в минус</li></ul></div>
+    <div class="card reveal"><h3>Что запросить до сделки</h3><ul class="spec">
+      <li>Справки об отсутствии долгов: федеральные, штата, города, трудовые</li>
+      <li>Отчёты Mercado Livre и Mercado Pago за 12 месяцев, показанные вживую из кабинета</li>
+      <li>Платежи DAS и выписки банка, сверенные с продажами</li>
+      <li>Договор через юриста: часть денег удерживается на случай старых долгов</li></ul></div>
+  </div>
+  <div class="plain"><b>Вывод.</b> Для первого магазина покупка не окупает риска: своя компания с тремя месяцами платежей стоит около R$ 3 550, а найденные готовые бизнесы начинаются от миллиона. Покупка имеет смысл, только если нужны сразу большой оборот, поставщики и команда.</div>
+</section>
+
+<section id="pomosch">
+  <h2><span class="num">9</span>Кто помогает с открытием</h2>
+  <h3 class="sub-h" style="margin-top:8px">Компания и бухгалтерия</h3>
+  <p class="intro">Обеих Mercado Livre сам называет партнёрами по открытию CNPJ.</p>
+  <div class="grid2">
+    <div class="card win reveal"><span class="tag t-ok">Дешевле</span><h3><a href="https://www.contabilizei.com.br/">Contabilizei</a></h3><p><b>R$ 245 в месяц</b> для торговли. Открытие и цифровая подпись бесплатно при договоре от 12 месяцев, адрес ещё R$ 60 в месяц.</p></div>
+    <div class="card reveal"><h3><a href="https://agilize.com.br/planos/">Agilize</a></h3><p>Тарифы для торговли: <b>R$ 269</b> (до 100 накладных), <b>R$ 359</b> (без лимита накладных), <b>R$ 550</b> (личный менеджер). Открытие и подпись входят.</p></div>
+  </div>
+  <h3 class="sub-h">Магазин под ключ</h3>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:720px">
+    <thead><tr><th>Кто</th><th class="n">Цена</th><th>Что входит</th><th>Кому подходит</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><a href="https://lp.agenciaimpulsiona.com.br/starter-a1/">Impulsiona, Starter</a></td><td class="n">R$ 3 997<small>или 12 × R$ 401,31</small></td><td>Три месяца, шесть личных встреч: товары и поставщики, настройка аккаунта, объявления, реклама, помощь с CNPJ через партнёра</td><td>Новичку, который готов делать сам под контролем</td></tr>
+      <tr><td class="k"><a href="https://mercatoflux.com.br/">Mercato Flux, с нуля</a></td><td class="n">R$ 6 300<small>или 4 × R$ 1 710</small></td><td>Обычный план на 120 дней: расчёт цен, предложение, приоритеты, реклама, разовая помощь на запуске</td><td>Когда товар уже выбран</td></tr>
+      <tr><td class="k"><a href="https://loja.polivision.com.br/implantacao-mercado-livre">Polivision</a></td><td class="n">по запросу</td><td>Настройка аккаунта, 10 объявлений, 30 дней поддержки. Срок до 30 дней.</td><td>Нужна только разовая настройка</td></tr>
+      <tr><td class="k"><a href="https://engenhariadoecommerce.com.br/">Engenharia do Ecommerce</a></td><td class="n">по запросу</td><td>Полное ведение: поиск, реклама, Full, финансы</td><td>Оборот от R$ 50 000 в месяц, для старта рано</td></tr>
+    </tbody>
+  </table></div>
+  <p class="intro" style="font-size:14px">Состав и цены взяты с сайтов самих агентств. Отзывы и качество работы я не проверял, перед оплатой посмотрите компанию на <a href="https://www.reclameaqui.com.br/">Reclame Aqui</a> и попросите два контакта клиентов.</p>
+  <div class="note"><b>Пароль никому не отдавать.</b> Условия запрещают делиться входом. Агентству дают доступ через «Contas Colaboradoras»: вы приглашаете человека по почте и отмечаете, что ему можно. Аккаунт и компания всегда оформлены на вас.</div>
+  <div class="plain"><b>Бесплатно.</b> У Mercado Livre есть <a href="https://vendedores.mercadolivre.com.br/">центр обучения продавцов</a> на португальском: регистрация, накладные, объявления, реклама.</div>
+</section>
+
+<section id="global">
+  <h2><span class="num">10</span>Продавать без компании в Бразилии</h2>
+  <p class="intro"><a href="https://global-selling.mercadolibre.com/landing/about">Global Selling</a> позволяет иностранной компании продавать в Бразилию, Мексику, Чили, Колумбию, Аргентину, Уругвай и Перу с одного аккаунта.</p>
+  <div class="grid2">
+    <div class="card reveal"><h3>Условия для Бразилии</h3><ul class="spec">
+      <li><b>Комиссия:</b> 12,5% обычное объявление, 16,5% с рассрочкой</li>
+      <li><b>Доплата:</b> R$ 9,60 со штуки дешевле R$ 79</li>
+      <li><b>Выплаты:</b> в долларах раз в две недели на банковский счёт или Payoneer, минимум US$ 500</li>
+      <li><b>Отправка покупателю:</b> из Китая, Гонконга или США</li></ul></div>
+    <div class="card reveal"><h3>Когда подходит</h3><p>Если уже есть компания за границей и товар лежит в Китае или США. Доставка дольше, а покупатель платит импортные налоги, поэтому с местными магазинами по цене конкурировать труднее.</p><p>Список допустимых стран и отношение к российским компаниям на открытых страницах не указаны. Это нужно спросить до регистрации.</p></div>
+  </div>
+  <div class="plain"><b>Если магазин нужен и ради ВНЖ.</b> Для резидентства инвестора правило 2017 года требует вложить в бразильскую компанию от R$ 500 000, а для инновационного проекта от R$ 150 000. В 2024 году документ меняли, и свежую редакцию я открыть не смог, поэтому сумму подтверждайте у миграционного юриста.</div>
+</section>
+
+<section id="soobscheniya">
+  <h2><span class="num">11</span>Готовые сообщения</h2>
+  <p class="intro">Скопируйте и вставьте свои данные вместо текста в скобках.</p>
+  <div class="msg"><h3>Бухгалтерии</h3><p>Спрашиваем цену, срок и всё, что зависит от статуса владельца.</p>
+<pre id="m1">Olá! Quero abrir uma LTDA de um único sócio no Rio de Janeiro para vender produtos no Mercado Livre, no Simples Nacional.
+O sócio é estrangeiro, [residente no Brasil com CRNM / residente no exterior].
+Produtos: [categoria]. Faturamento previsto: R$ [valor] por mês.
+
+Por favor, me informem:
+1. Valor total da abertura, com JUCERJA, taxa da prefeitura e certificado digital A1.
+2. Mensalidade do plano de comércio e quantas notas fiscais estão incluídas.
+3. Prazo até ter CNPJ, inscrição estadual e autorização para emitir NF-e.
+4. Posso usar meu endereço residencial ou preciso de endereço fiscal?
+5. Qual CNAE e quais impostos se aplicam aos meus produtos, incluindo ICMS-ST?
+6. Para usar o Mercado Envios Full, preciso de filial em São Paulo?</pre>
+    <button type="button" class="btn" data-copy="m1">Скопировать</button></div>
+  <div class="msg"><h3>Поддержке Mercado Livre</h3><p>Проверяем документ иностранца и Full до регистрации.</p>
+<pre id="m2">Olá! Vou abrir uma conta de empresa (LTDA, Rio de Janeiro). O representante legal é estrangeiro residente no Brasil.
+1. A CRNM é aceita na validação de identidade, no lugar de RG ou CNH?
+2. Empresa com sede no Rio de Janeiro pode usar o Full sem filial em outro estado?
+3. Qual é o prazo atual de liberação do dinheiro para vendedor novo?
+Obrigado!</pre>
+    <button type="button" class="btn" data-copy="m2">Скопировать</button></div>
+  <div class="msg"><h3>Поддержке, если покупаете компанию</h3><p>Ответ сохраните и приложите к договору.</p>
+<pre id="m3">Olá! Estou avaliando a compra de quotas de uma empresa que já vende no Mercado Livre. O CNPJ titular da conta continua o mesmo; mudam o sócio e o representante legal.
+1. Essa operação é permitida pelos Termos e Condições?
+2. A reputação e o Full são mantidos?
+3. Quais documentos devo enviar para atualizar o representante legal?
+Preciso da resposta por escrito, por favor.</pre>
+    <button type="button" class="btn" data-copy="m3">Скопировать</button></div>
+</section>
+
+<section id="istochniki">
+  <h2><span class="num">12</span>Что уточнить и источники</h2>
+  <div class="card reveal" style="margin-bottom:16px"><h3>Что не удалось подтвердить</h3><ul class="spec">
+    <li><b>Сбор мэрии Рио.</b> R$ 1 200 — оценка бухгалтерии, официальной таблицы я не нашёл.</li>
+    <li><b>CRNM при проверке директора.</b> Mercado Livre называет RG или CNH, про карту иностранца там не написано.</li>
+    <li><b>Full для Рио без филиала.</b> Старая инструкция требует филиал, новой в открытом доступе нет.</li>
+    <li><b>Срок выплаты новичку.</b> В справке площадки встречаются разные числа, точная дата видна в каждой продаже.</li>
+    <li><b>Счёт в банке для россиянина.</b> Не проверял, спросите у банка заранее. Для старта деньги принимает Mercado Pago.</li></ul></div>
+  <details><summary>Словарь: что значат бразильские названия</summary><div><div class="tblwrap" style="margin:0"><table class="tbl"><tbody>
+    <tr><td class="k">CPF</td><td>налоговый номер человека</td></tr>
+    <tr><td class="k">CRNM</td><td>карта резидента для иностранца</td></tr>
+    <tr><td class="k">CNPJ</td><td>номер компании, аналог ИНН и ОГРН</td></tr>
+    <tr><td class="k">Contrato social</td><td>устав LTDA</td></tr>
+    <tr><td class="k">JUCERJA, JUCESP</td><td>реестры компаний штатов Рио и Сан-Паулу</td></tr>
+    <tr><td class="k">Inscrição estadual</td><td>регистрация в налоговой штата, без неё нет накладных</td></tr>
+    <tr><td class="k">NF-e</td><td>электронная накладная на товар</td></tr>
+    <tr><td class="k">DAS</td><td>ежемесячный платёж по Simples</td></tr>
+    <tr><td class="k">Pró-labore</td><td>зарплата директора-владельца</td></tr>
+    <tr><td class="k">ICMS</td><td>налог штата на продажу товара</td></tr>
+  </tbody></table></div></div></details>
+  <details open><summary>Источники</summary><div><ol class="src">
+    <li>Mercado Livre: <a href="https://www.mercadolivre.com.br/ajuda/870">комиссии</a>, <a href="https://www.mercadolivre.com.br/ajuda/40538">доставка</a>, <a href="https://www.mercadolivre.com.br/ajuda/4726">Flex</a>, <a href="https://www.mercadolivre.com.br/ajuda/24253">хранение Full</a>, <a href="https://www.mercadolivre.com.br/ajuda/22737">рассрочка Premium</a>, <a href="https://www.mercadolivre.com.br/ajuda/864">MercadoLíder</a>, <a href="https://www.mercadolivre.com.br/ajuda/991">условия</a>, <a href="https://www.mercadolivre.com.br/ajuda/25781">доступ сотрудникам</a></li>
+    <li>Mercado Livre продавцам: <a href="https://vendedores.mercadolivre.com.br/nota/como-validar-passo-a-passo-a-identidade-da-sua-empresa">регистрация компании</a>, <a href="https://vendedores.mercadolivre.com.br/nota/abra-sua-empresa-e-utilize-os-servicos-de-envios-do-mercado-livre">открытие CNPJ и партнёры</a>, <a href="https://vendedores.mercadolivre.com.br/nota/como-ser-mei-microempreendedor-individual">ограничения MEI</a>, <a href="https://www.mercadolivre.com.br/emitir-nota-fiscal/">накладные</a></li>
+    <li>Законы: <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm">LC 123/2006</a> (Simples, статьи 3, 17, 18-A), <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp238.htm">LC 238/2026</a> (новые лимиты MEI), <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp155.htm">LC 155/2016</a> (ставки), <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm">Lei 15.270/2025</a> (дивиденды)</li>
+    <li>Регистрация LTDA и иностранцы: <a href="https://goias.gov.br/juceg/wp-content/uploads/sites/42/2021/09/AnexoIVLtdanovondice28dez2022-ef9.pdf">руководство DREI, приложение IV к IN 81</a></li>
+    <li>MEI для иностранца: <a href="https://www.gov.br/pt-br/servicos/realizar-registro-como-microempreendedor-individual-mei">gov.br</a>. Платёж 2026 года: <a href="https://sermei.com.br/mei/das/">таблица DAS</a></li>
+    <li>Реестры: <a href="https://www.jucerja.rj.gov.br/Arquivo/Download/11963?mostraArquivo=False">тарифы JUCERJA</a>, <a href="https://www.jucerja.rj.gov.br/Servicos/EmissaoCertificado">цифровая подпись</a>, <a href="https://infora.com.br/alteracao-contratual-jucesp">тарифы JUCESP</a> (вторичный источник)</li>
+    <li>Налоговая реформа: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/simples-nacional-2027-entenda-os-novos-prazos-e-faca-sua-escolha-com-consciencia-e-tranquilidade">Receita Federal о Simples в 2027 году</a></li>
+    <li>Lucro Presumido: <a href="https://jornalcontabil.com.br/noticia/lucro-presumido-como-funciona-e-quando-vale-a-pena/">Jornal Contábil</a>. Взнос директора: <a href="https://lemosdemiranda.adv.br/inss-sobre-pro-labore/">Lemos de Miranda</a></li>
+    <li>Марка и штрихкоды: <a href="https://www.gov.br/inpi/pt-br/servicos/custos-e-pagamento/NovaTabeladeRetribuiesINPI_MARCAS_Final_20_dez_25.pdf">тарифы INPI</a>, <a href="https://www.gs1br.org/tabela-de-valores">GS1 Brasil</a>, <a href="https://yav.com.br/blog/codigo-de-barras-gtin-marketplace/">разбор взносов GS1</a></li>
+    <li>Импорт: <a href="https://www.gov.br/pt-br/servicos/credenciar-pessoa-juridica-no-siscomex">допуск RADAR</a>, <a href="https://www.normasbrasil.com.br/norma/instrucao-normativa-1984-2020_403421.html">IN RFB 1.984/2020</a>. Капитал нерезидента: <a href="https://www.gov.br/pt-br/servicos/Declarar-capitais-estrangeiros-decorrentes-de-investimento-estrangeiro-direto-SCE-IED">SCE-IED</a></li>
+    <li>Сертификаты: <a href="https://global-selling.mercadolibre.com/help/1072">правила Mercado Livre</a>, <a href="https://olhardigital.com.br/2026/03/19/medicina-e-saude/anvisa-apreende-mais-de-2-mil-itens-irregulares-no-mercado-livre/">проверка Anvisa</a>, <a href="https://www.mobiletime.com.br/noticias/13/10/2025/anatel-multa-mercado-livre/">штраф Anatel</a></li>
+    <li>Покупка компании: <a href="https://taxup.com.br/comprar-quotas-ou-ativos-riscos-tributarios/">налоговые риски</a>. ВНЖ инвестора: <a href="https://www.contabeis.com.br/legislacao/2531041/resolucao-normativa-cni-13-2017/">RN 13/2017</a></li>
+  </ol></div></details>
+</section>
+</main>
+<footer class="wrap">Это справочный материал, а не юридическая консультация. Тарифы меняются, перед оплатой сверяйте сумму по ссылке.</footer>
+
+<script>
+(function(){
+  /* официальная таблица доставки, mercadolivre.com.br/ajuda/40538 */
+  var S=[["до 0,3 кг",5.65,6.85,8.15,12.95,14.95,16.95,19.05,21.65],["0,3–0,5 кг",5.95,6.95,8.25,13.85,16.15,18.15,20.45,23.25],["0,5–1 кг",6.05,7.15,8.45,14.45,16.85,19.05,21.35,24.45],["1–1,5 кг",6.15,7.35,8.65,14.75,17.15,19.45,21.75,25.45],["1,5–2 кг",6.25,7.45,8.75,15.05,17.65,19.85,22.25,25.55],["2–3 кг",6.35,8.65,9.15,16.45,19.15,21.65,24.35,27.05],["3–4 кг",6.45,8.75,9.75,17.85,20.75,23.35,26.35,29.25],["4–5 кг",6.55,8.85,10.25,19.75,22.85,26.05,29.25,32.45],["5–6 кг",6.65,8.95,10.35,25.95,29.15,33.35,36.45,40.85],["6–7 кг",6.75,9.05,10.45,27.55,31.65,36.75,40.85,45.25],["7–8 кг",6.85,9.25,10.55,29.45,34.35,39.25,44.15,49.35],["8–9 кг",6.95,9.35,10.65,30.25,35.25,40.35,45.35,50.75],["9–10 кг",7.05,9.45,10.85,38.25,45.05,51.95,58.75,65.85]];
+  var T=[19,49,79,100,120,150,200];
+  var nf=function(v,d){return v.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d})};
+  var R=function(v,d){return (v<0?'−':'')+'R$ '+nf(Math.abs(v),d==null?2:d)};
+  var $=function(i){return document.getElementById(i)};
+  var val=function(i){var x=parseFloat(String($(i).value).replace(',','.'));return isFinite(x)&&x>0?x:0};
+  var tb=document.querySelector('#shipT tbody');
+  S.forEach(function(r,i){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td class="k">'+r[0]+'</td>'+r.slice(1).map(function(v){return '<td class="n">'+nf(v,2)+'</td>'}).join('');
+    tb.appendChild(tr);
+    var o=document.createElement('option');o.value=i;o.textContent=r[0];if(i===2)o.selected=true;$('pW').appendChild(o);
+  });
+  function ship(p,w){var c=0;while(c<T.length&&p>=T[c])c++;var v=S[w][c+1];return p<19?Math.min(v,p/2):v}
+  var FIX=245+60+178.31;
+  function profit(){
+    var p=val('pPrice'),c=val('pCost'),k=val('pPack'),s=ship(p,+$('pW').value),
+        com=p*val('pCom')/100,tax=p*val('pTax')/100,ad=p*(val('pAds')+val('pRet'))/100,
+        m=p-c-k-s-com-tax-ad;
+    $('pProfit').textContent=R(m);$('pProfit').classList.toggle('neg',m<0);
+    $('pMargin').textContent=p?(m<0?'убыток с каждой продажи':'остаётся с продажи, это '+nf(m/p*100,1)+'% от цены'):'укажите цену';
+    $('pO1').textContent=R(c+k);$('pO2').textContent=R(s);$('pO3').textContent=R(com);$('pO4').textContent=R(ad);$('pO5').textContent=R(tax);
+    $('pSay').textContent=m>0?'Чтобы окупить обязательные R$ '+nf(FIX,0)+' в месяц, нужно продаж: '+Math.ceil(FIX/m)+'.':'При таких цифрах товар брать не стоит: поднимите цену или снизьте закупку.';
+  }
+  ['pPrice','pCost','pW','pCom','pTax','pAds','pRet','pPack'].forEach(function(i){$(i).addEventListener('input',profit)});
+
+  function budget(){
+    var reg=650+1200,mon=3*(245+178.31+($('bAddr').checked?60:0)),g=val('bGoods')+val('bPack'),a=3*val('bAds'),
+        x=(+$('bHelp').value)+($('bInpi').checked?440:0)+($('bGs1').checked?927.5:0),t=reg+250+mon+g+a+x;
+    $('bTotal').textContent=R(t,0);
+    $('bConv').textContent='≈ US$ '+nf(t/5.7868,0)+' · ≈ '+nf(Math.round(t*14.4515/100)*100,0)+' ₽';
+    $('bReg').textContent=R(reg,0);$('bMon').textContent=R(mon,0);$('bG').textContent=R(g,0);$('bA').textContent=R(a,0);$('bX').textContent=R(x,0);
+  }
+  var P={test:[5000,300,250,0,false],work:[20000,1000,1000,0,true],help:[20000,1000,1000,3997,true]};
+  var pb=document.querySelectorAll('[data-p]');
+  pb.forEach(function(b){b.addEventListener('click',function(){
+    var v=P[b.dataset.p];$('bGoods').value=v[0];$('bPack').value=v[1];$('bAds').value=v[2];$('bHelp').value=v[3];$('bInpi').checked=v[4];$('bGs1').checked=false;$('bAddr').checked=true;
+    pb.forEach(function(o){o.setAttribute('aria-pressed',o===b)});budget();
+  })});
+  ['bGoods','bPack','bAds','bHelp','bAddr','bInpi','bGs1'].forEach(function(i){$(i).addEventListener('input',function(){pb.forEach(function(o){o.setAttribute('aria-pressed','false')});budget()})});
+  profit();budget();
+
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var el=$(b.dataset.copy),done=function(ok){b.textContent=ok?'Скопировано':'Выделено, нажмите Ctrl+C';setTimeout(function(){b.textContent='Скопировать'},2200)};
+    var sel=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok)};
+    if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(el.textContent).then(function(){done(true)},sel);else sel();
+  })});
+
+  var links=[].slice.call(document.querySelectorAll('.topnav-inner a')),box=document.querySelector('.topnav-inner'),cur;
+  function spy(){
+    var y=scrollY+90,act=links[0];
+    links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s&&s.offsetTop<=y)act=a});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)act=links[links.length-1];
+    if(act!==cur){cur=act;links.forEach(function(a){a.classList.toggle('active',a===act)});box.scrollLeft=act.offsetLeft-box.offsetLeft-16}
+  }
+  addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+<script type="module">
+const els=[...document.querySelectorAll('.reveal')];
+const show=e=>{e.style.opacity='1'};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setTimeout(()=>els.forEach(e=>{if(getComputedStyle(e).opacity==='0'&&!e.dataset.in)show(e)}),3000);
+if(calm){els.forEach(show)}else{
+  try{
+    const {animate,inView}=await import('https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm');
+    inView('.reveal',a=>{const e=a.target||a;if(e.dataset.in)return;e.dataset.in='1';animate(e,{opacity:[0,1],y:[18,0]},{duration:.45,ease:'easeOut'}).finished?.then(()=>{show(e);e.style.transform=''})},{margin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.btn').forEach(b=>b.addEventListener('pointerdown',()=>animate(b,{scale:[1,.97,1]},{duration:.2})));
+  }catch(err){
+    const io=new IntersectionObserver(r=>r.forEach(x=>{if(x.isIntersecting){x.target.style.transition='opacity .4s';show(x.target);io.unobserve(x.target)}}));
+    els.forEach(e=>io.observe(e));
+  }
+}
+</script>
+</body>
+</html>
