@@ -8971,7 +8971,8 @@
   },
   "sources": [
    "extra4"
-  ]
+  ],
+  "note": "trabalho remoto — удалёнка, удалённая работа"
  },
  {
   "id": 422,
@@ -19681,5 +19682,523 @@
    "extra17"
   ],
   "note": "estou com sede — я хочу пить; голодный — com fome"
+ },
+ {
+  "id": 975,
+  "pt": "altura",
+  "en": "height",
+  "ru": "рост; высота",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a woman standing with her back flat against a white wall that has a tall vertical measuring scale printed on it, a doctor's hand pressing a small flat board down on the top of her head to measure how tall she is",
+  "image": "cartoes-img/рост, высота — altura.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "qual é a sua altura? — какой у тебя рост?"
+ },
+ {
+  "id": 976,
+  "pt": "equipe",
+  "en": "team, crew",
+  "ru": "команда, бригада",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a team of five construction workers in matching orange vests and white helmets standing shoulder to shoulder and smiling at the camera",
+  "image": "cartoes-img/команда, бригада — equipe.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "рабочая команда; спортивная — чаще time"
+ },
+ {
+  "id": 977,
+  "pt": "roubada",
+  "en": "robbed; stolen",
+  "ru": "ограбленная; украденная",
+  "pos": "adjectives",
+  "examples": [],
+  "imgQuery": "a shocked woman standing on a city street staring into her wide-open empty handbag, realising that her wallet has been stolen",
+  "image": "cartoes-img/ограбленная, украденная — roubada.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "fui roubada — меня ограбили (говорит женщина), мужчина — fui roubado; в сленге que roubada! — ну и подстава!"
+ },
+ {
+  "id": 978,
+  "pt": "natureza",
+  "en": "nature",
+  "ru": "природа",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a deer drinking from a clear stream in a wild green forest with ferns and moss-covered rocks, no people",
+  "image": "cartoes-img/природа — natureza.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ]
+ },
+ {
+  "id": 979,
+  "pt": "de lavada",
+  "en": "by a landslide",
+  "ru": "с разгромным счётом, всухую",
+  "pos": "phrases",
+  "examples": [],
+  "imgQuery": "a large electronic football stadium scoreboard with glowing yellow digits showing the final score 7 : 0, dark evening sky behind, nothing else on the board",
+  "image": "cartoes-img/с разгромным счётом, всухую — de lavada.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "ganhar de lavada — разгромить: ganhamos de lavada, 7 a 0",
+  "fix": "в списке было «by far»: «намного, с отрывом» при сравнении — de longe; de lavada говорят о разгромной победе"
+ },
+ {
+  "id": 980,
+  "pt": "ensino médio completo",
+  "en": "completed high school",
+  "ru": "полное среднее образование",
+  "pos": "phrases",
+  "examples": [],
+  "imgQuery": "four eighteen-year-old high school seniors, young adults, in matching navy school blazers standing on the school steps, each holding up a closed paper scroll tied with a red ribbon and laughing",
+  "image": "cartoes-img/полное среднее образование — ensino médio completo.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "ensino médio — старшие классы; ensino superior — высшее образование"
+ },
+ {
+  "id": 981,
+  "pt": "enchente",
+  "en": "flood",
+  "ru": "наводнение, паводок",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a swollen muddy brown river raging right up to the deck of a small bridge and carrying broken tree trunks after days of heavy rain",
+  "image": "cartoes-img/наводнение, паводок — enchente.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "то же стихийное бедствие — inundação; подтопление улиц — alagamento"
+ },
+ {
+  "id": 982,
+  "pt": "abrigo",
+  "en": "shelter",
+  "ru": "приют, убежище",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a school gymnasium turned into an emergency shelter, long rows of camp beds with grey blankets and a few families sitting on them",
+  "image": "cartoes-img/приют, убежище — abrigo.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ]
+ },
+ {
+  "id": 983,
+  "pt": "desabrigado",
+  "en": "displaced, left homeless",
+  "ru": "оставшийся без жилья",
+  "pos": "adjectives",
+  "examples": [],
+  "imgQuery": "a sad man wrapped in a blanket sitting on a suitcase in front of the ruins of his collapsed house",
+  "image": "cartoes-img/оставшийся без жилья — desabrigado.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "кто после бедствия живёт у родных или друзей — desalojado"
+ },
+ {
+  "id": 984,
+  "pt": "desaparecido",
+  "en": "missing",
+  "ru": "пропавший без вести",
+  "pos": "adjectives",
+  "examples": [],
+  "imgQuery": "a worried woman touching a black-and-white portrait photograph of a missing young man taped to a lamppost on a street, the sheet shows only the photo",
+  "image": "cartoes-img/пропавший без вести — desaparecido.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "desaparecer — исчезать, пропадать"
+ },
+ {
+  "id": 985,
+  "pt": "frente fria",
+  "en": "cold front",
+  "ru": "холодный фронт",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a gigantic dark grey shelf cloud rolling in from the sea over an empty beach, palm trees bending in the strong wind",
+  "image": "cartoes-img/холодный фронт — frente fria.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ]
+ },
+ {
+  "id": 986,
+  "pt": "ceder",
+  "en": "to yield; to recede",
+  "ru": "уступать; отступать, спадать (о воде)",
+  "pos": "verbs",
+  "examples": [],
+  "imgQuery": "the outside wall of a white house with a sharp horizontal brown mud line at chest height left by floodwater that has receded, wet mud and puddles on the ground",
+  "image": "cartoes-img/уступать, отступать, спадать — ceder.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "a água cedeu — вода спала, ещё говорят a água baixou; o teto cedeu — потолок обвалился"
+ },
+ {
+  "id": 987,
+  "pt": "telhado",
+  "en": "roof",
+  "ru": "крыша",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "the sloping red clay tile roof of a house against a clear blue sky, close view of the rows of tiles",
+  "image": "cartoes-img/крыша — telhado.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "telha — черепица"
+ },
+ {
+  "id": 988,
+  "pt": "recomeçar",
+  "en": "to start over",
+  "ru": "начать заново",
+  "pos": "verbs",
+  "examples": [],
+  "imgQuery": "a man laying the first row of new bricks for a house wall on a clean foundation, a heap of rubble of the old destroyed house behind him",
+  "image": "cartoes-img/начать заново — recomeçar.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ]
+ },
+ {
+  "id": 989,
+  "pt": "reerguer-se",
+  "en": "to get back on one's feet",
+  "ru": "снова подняться, встать на ноги",
+  "pos": "verbs",
+  "examples": [],
+  "imgQuery": "a fallen runner pushing himself up from a red running track with both hands, one knee still on the ground, determined face",
+  "image": "cartoes-img/снова подняться, встать на ноги — reerguer-se.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "a cidade se reergueu — город восстановился"
+ },
+ {
+  "id": 990,
+  "pt": "Defesa Civil",
+  "en": "Civil Defense",
+  "ru": "гражданская оборона, служба спасения при бедствиях",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "two rescue workers in plain orange uniforms and helmets helping an elderly woman out of an inflatable boat on a flooded street",
+  "image": "cartoes-img/гражданская оборона, служба спасения при бедстви — Defesa Civil.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "в Бразилии предупреждает о ливнях и оползнях, помогает пострадавшим; телефон 199"
+ },
+ {
+  "id": 991,
+  "pt": "tocar",
+  "en": "to touch; to play; to ring",
+  "ru": "трогать, касаться; играть (на инструменте); звонить (о телефоне)",
+  "pos": "verbs",
+  "examples": [],
+  "imgQuery": "one fingertip gently touching the calm surface of water, circular ripples spreading out from it, close-up",
+  "image": "cartoes-img/трогать, касаться, играть — tocar.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "não toque! — не трогай!; tocar violão — играть на гитаре; o telefone está tocando — телефон звонит"
+ },
+ {
+  "id": 992,
+  "pt": "razão",
+  "en": "reason",
+  "ru": "причина; разум",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a car mechanic under an open car bonnet pointing with his finger at a cracked leaking rubber hose, showing the owner why the car broke down",
+  "image": "cartoes-img/причина, разум — razão.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "você tem razão — ты прав; por essa razão — по этой причине"
+ },
+ {
+  "id": 993,
+  "pt": "empregar",
+  "en": "to employ",
+  "ru": "нанимать, давать работу",
+  "pos": "verbs",
+  "examples": [],
+  "imgQuery": "a factory manager in a white shirt handing a folded blue work uniform and a yellow helmet to a newly hired adult woman of about thirty-five at the factory entrance, both smiling",
+  "image": "cartoes-img/нанимать, давать работу — empregar.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "emprega — (он, она) нанимает: a fábrica emprega 200 pessoas — на заводе работают 200 человек"
+ },
+ {
+  "id": 994,
+  "pt": "alta hospitalar",
+  "en": "hospital discharge",
+  "ru": "выписка из больницы",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a happy recovered patient with a bouquet of flowers and a small bag walking out of the sunny hospital entrance while a nurse in blue scrubs waves goodbye",
+  "image": "cartoes-img/выписка из больницы — alta hospitalar.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "receber alta — выписаться; na alta — при выписке",
+  "fix": "в списке было «Pelo alta — on admission»: alta — это выписка, а не поступление; поступление в больницу — internação"
+ },
+ {
+  "id": 995,
+  "pt": "falso",
+  "en": "fake, false",
+  "ru": "фальшивый, поддельный; ложный",
+  "pos": "adjectives",
+  "examples": [],
+  "imgQuery": "one fake gold bar with its golden coating scratched and peeling off at the corner, revealing dull grey metal underneath, close-up",
+  "image": "cartoes-img/фальшивый, поддельный, ложный — falso.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ]
+ },
+ {
+  "id": 996,
+  "pt": "teste",
+  "en": "test",
+  "ru": "тест, проверка",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a hand with a pencil filling in a small round bubble on a multiple-choice answer sheet made only of rows of empty circles, close-up",
+  "image": "cartoes-img/тест, проверка — teste.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "testar — проверять"
+ },
+ {
+  "id": 997,
+  "pt": "terceiro",
+  "en": "third",
+  "ru": "третий",
+  "pos": "adjectives",
+  "examples": [],
+  "imgQuery": "a smiling athlete with a bronze medal standing on the lowest step of a winners' podium, the step marked with one large digit 3",
+  "image": "cartoes-img/третий — terceiro.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "первый — primeiro, второй — segundo"
+ },
+ {
+  "id": 998,
+  "pt": "troco",
+  "en": "change (money)",
+  "ru": "сдача (деньги)",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "a cashier's hand dropping several coins into a customer's open palm over a shop counter, close-up",
+  "image": "cartoes-img/сдача — troco.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "pode ficar com o troco — сдачи не надо; trocar — менять"
+ },
+ {
+  "id": 999,
+  "pt": "útil",
+  "en": "useful",
+  "ru": "полезный",
+  "pos": "adjectives",
+  "examples": [],
+  "imgQuery": "a red multi-tool pocket knife with all its blades, scissors, screwdriver and corkscrew fanned open on a plain table",
+  "image": "cartoes-img/полезный — útil.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "dia útil — рабочий день",
+  "fix": "в списке было «util»: пишется útil, мн. úteis"
+ },
+ {
+  "id": 1000,
+  "pt": "convite",
+  "en": "invitation",
+  "ru": "приглашение",
+  "pos": "nouns",
+  "examples": [],
+  "imgQuery": "an elegant blank ivory wedding invitation card with a satin ribbon bow half pulled out of its open envelope, two dried flowers beside it, no writing",
+  "image": "cartoes-img/приглашение — convite.webp",
+  "credit": {
+   "author": "",
+   "url": "",
+   "source": "FLUX.2 klein (Cloudflare Workers AI)",
+   "license": "сгенерировано ИИ"
+  },
+  "sources": [
+   "extra18"
+  ],
+  "note": "convidar — приглашать"
  }
 ]
