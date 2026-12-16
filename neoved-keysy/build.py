@@ -1,9 +1,9 @@
-# Собирает блок «Кейсы» (аккордеон, 6 кейсов) для страницы https://neoved.io/o-nas/keysy-i-otzyvy
+# Собирает блок «Кейсы» (аккордеон, 8 кейсов) для страницы https://neoved.io/o-nas/keysy-i-otzyvy
 # по макету Zero-блока rec4163341301 на странице /mezhdunarodnyy-platezh-v-kriptovalyute
 # (anton 03.11.2026: макет обновлён — отступы и скругления; стрелки и свёрнутые карточки
 # с макета убраны, но в блоке остаются как были; галочка — с сайта; порядок и номера кейсов —
-# как на странице кейсов; блок ставится на страницу кейсов) и тестовую копию страницы кейсов,
-# где шесть Zero-блоков с кейсами заменены этим блоком.
+# как на странице кейсов; блок стоит на странице кейсов в T123 rec5512553401) и тестовую копию
+# страницы кейсов, где код этого T123 заменён свежим.
 #
 # Запуск из корня репозитория:  python neoved-keysy/build.py            (block.html + тест)
 #                                python neoved-keysy/build.py --no-test  (только block.html)
@@ -23,12 +23,13 @@ OUT_BLOCK = HERE / 'block.html'
 OUT_TEST = ROOT / 'neoved-keysy-test.html'
 SRC_URL = 'https://neoved.io/o-nas/keysy-i-otzyvy'
 MOCK_URL = 'https://neoved.io/mezhdunarodnyy-platezh-v-kriptovalyute'  # макет: Zero-блок rec4163341301
-# Zero-блоки «Кейс 1» … «Кейс 6» на странице кейсов — в тестовой копии на их месте стоит наш блок
-CASE_RECS = ['rec3704438401', 'rec3747679601', 'rec3747729401', 'rec3747798901', 'rec3748110201', 'rec3748693601']
+# T123 с этим блоком на боевой странице кейсов — в тестовой копии его код заменяется свежим
+CASE_REC = 'rec5512553401'
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36'
 
 # ───────────────────────── данные кейсов (со страницы /o-nas/keysy-i-otzyvy) ─────────────────────────
-# Порядок и номера — как на странице кейсов («Кейс 1» … «Кейс 6»), anton 03.11.2026.
+# Порядок и номера — как на странице кейсов, anton 03.11.2026. 16.12.2026 по ТЗ из Notion добавлены
+# кейс 6 (резидент Сколково) и кейс 8 (eSIM); поставщик в Китае сдвинулся с 6 на 7.
 CASES = [
     dict(
         title='Как ИП оплатил разработку ПО в Европе, когда три банка отказали',
@@ -125,6 +126,29 @@ CASES = [
         author='Студия 3D-графики и анимации',
     ),
     dict(
+        title='Как резидент Сколково оплачивает доступ к графическим нейросетям через криптоэквайринг',
+        tags=['Резидент Сколково, AI-платформа и генерация контента'],
+        kind='оплата сервисов в криптовалюте',
+        task='оплачивать доступ к нейросетям и токенам зарубежных поставщиков — Higgsfield, APIMART и Kie.ai. '
+             'До обращения клиенту было сложно выстроить понятную и регулярную оплату зарубежных AI-сервисов '
+             'в USD/EUR для пополнения рабочих балансов.',
+        steps=['Обращение клиента на оплату фиатом переквалифицировали в оплату сервиса через криптоэквайринг '
+               'по временной платежной ссылке;',
+               'Уточнили возможность поставщиков принимать оплату в USDT TRC-20 или USDC ERC-20;',
+               'Согласовали схему расчетов с ООО через банк-партнер в России;',
+               'Клиент ежемесячно перечисляет RUB на расчетный счет neoved для оплаты токенов;',
+               'Мы день в день оплачиваем обновляемую платежную ссылку поставщика по поручению клиента;',
+               'Компания получает от нас акт, отчет, хэш транзакции и квитанции сервиса для бухучета.'],
+        stats=[('2 000 000 ₽', 'сумма в месяц'), ('10 часов', 'исполнение'), ('1,75%', 'комиссия')],
+        changed='вместо повторных попыток провести платеж в USD/EUR клиент получил рабочую цепочку — '
+                'счет ООО в России → RUB → криптоэквайринг USDT TRC-20 / USDC ERC-20.',
+        quote='«При обращении мы даже не знали, что существуют легальные методы оплаты подобных продуктов '
+              'с публичной офертой без инвойса и отдельного прямого договора с продавцом. Благодарим neoved '
+              'за разработанную схему и профессиональную ежемесячную поддержку»',
+        author='Резидент Сколково, AI-платформа и генерация контента',
+        verified='Проверено: Ольга Юркина, эксперт по НДС neoved',
+    ),
+    dict(
         title='Как дистрибьютор оборудования для фитнес-клубов платит поставщику в Китае',
         tags=['ИП, малый бизнес, дистрибуция оборудования для фитнес-клубов'],
         kind='международный платеж',
@@ -141,6 +165,23 @@ CASES = [
                 'сроки отгрузки и складские остатки.',
         quote='«Спасибо, за спокойствие. Одной проблемой меньше»',
         author='ИП, дистрибуция оборудования для фитнес-клубов',
+    ),
+    dict(
+        title='Как ИП оплачивает доступ к международным eSIM по публичной оферте',
+        tags=['ИП Сабадах В.&nbsp;В.'],
+        kind='оплата сервисов в криптовалюте',
+        task='оплачивать услуги международных eSIM-провайдеров — eSIM Access (Гонконг) и Keepgo (США). '
+             'Ранее клиент проводил SWIFT-платежи через другого платежного агента. Команда neoved предложила '
+             'альтернативную модель расчетов по публичной оферте, позволяющую сократить сроки оплаты в несколько раз.',
+        steps=['Разобрали текущую схему расчетов и согласовали оплату через криптоэквайринг;',
+               'Подобрали договорную модель для оплаты услуг по публичной оферте;',
+               'Определили поставщика цифровой валюты с учетом юрисдикций получателей;',
+               'Рекомендовали клиенту банк для проведения платежей в рамках согласованной модели;',
+               'Провели оплату первому поставщику и повторили операцию для второго по отработанной схеме.'],
+        stats=[('950 000 ₽', 'общая сумма'), ('20 часов', 'исполнение'), ('2,5%', 'комиссия')],
+        changed='вместо классических SWIFT-переводов клиент получил рабочую цепочку оплаты зарубежных сервисов '
+                'по публичной оферте — счет ИП в России → RUB → USDT TRC-20 / USDC ERC-20 → криптоэквайринг поставщика.',
+        verified='Проверено: Андрей Лаптев, менеджер по развитию neoved',
     ),
 ]
 
@@ -170,7 +211,7 @@ def typo(s):
     s = re.sub(r'(^|\s)(' + NUMHEAD + r') (?=\d)', lambda m: m.group(1) + m.group(2) + NB, s, flags=re.I)
     s = re.sub(r'\b(USDT|USDC) (?=(?:TRC|ERC)-)', r'\1' + NB, s)
     s = re.sub(r'\b(Google|TikTok) (?=Ads)', r'\1' + NB, s)
-    s = re.sub(r'\b(Google Ads|TikTok Ads) / ', lambda m: m.group(1) + NB + '/ ', s)
+    s = s.replace(' / ', NB + '/ ')
     return s.replace(NB, '&nbsp;')
 
 
@@ -209,6 +250,7 @@ CSS = '''
 .nk-h:focus-visible{outline:2px solid #C9C9C9;outline-offset:-8px}
 .nk-t{flex:1 1 auto;min-width:0;min-height:56px;font-size:25px;line-height:1.1;font-weight:500;letter-spacing:-.5px;color:#110000}
 .nk-red{color:#EE0000}
+.nk-nb{white-space:nowrap}
 .nk-a{flex:none;width:19px;height:12px;margin-top:10px;background:ARROW center/contain no-repeat;transition:transform .3s ease}
 .nk-c[data-open] .nk-a{transform:rotate(180deg)}
 .nk-b{position:relative;z-index:1;display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s linear .3s}
@@ -291,7 +333,9 @@ if(top<100){window.scrollBy({top:top-100,behavior:`smooth`});}
 
 def esc(s):
     # кавычек в текстах быть не должно: проверяется ниже для всего блока
-    return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('&amp;nbsp;', '&nbsp;')
+    s = s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('&amp;nbsp;', '&nbsp;')
+    # «TRC-20», «ERC-20», «AI-сервисов», «IT-компания» не рвать по дефису на переносе строки
+    return re.sub(r'\b((?:TRC|ERC)-20|(?:AI|IT|3D)-[а-яё]+)', r'<span class=nk-nb>\1</span>', s)
 
 
 def card_html(i, c, is_open):
@@ -308,11 +352,12 @@ def card_html(i, c, is_open):
                     for v, cap in c['stats'])
     parts.append(f'<div class=nk-r><div class=nk-l>Результат:</div><div class=nk-s>{stats}</div></div>')
     parts.append(f'<p class=nk-p data-m><span class=nk-i>Что изменилось:</span> {esc(typo(c["changed"]))}</p>')
-    # Галочка с сайта стоит справа в строке автора цитаты и в строке «Проверено: …» — как на странице кейсов
+    # Галочка с сайта стоит справа в строке автора цитаты или в строке «Проверено: …» — как на странице кейсов;
+    # если есть и то и другое (кейс 6), галочка одна — у «Проверено»
     if c.get('quote'):
         parts.append(f'<blockquote class=nk-q><p class=nk-qt>{esc(typo(c["quote"]))}</p>'
-                     f'<footer class=nk-qa><span>{esc(typo(c["author"]))}</span>{check}</footer></blockquote>')
-    elif c.get('verified'):
+                     f'<footer class=nk-qa><span>{esc(typo(c["author"]))}</span>{"" if c.get("verified") else check}</footer></blockquote>')
+    if c.get('verified'):
         parts.append(f'<div class=nk-v><span>{esc(typo(c["verified"]))}</span>{check}</div>')
     body = ''.join(parts)
     opn = ' data-open' if is_open else ''
@@ -359,17 +404,14 @@ def build_test(block):
     # на тестовой копии берём тот же Onest с Google Fonts (на самом сайте строка не нужна)
     html = html.replace('</head>', '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
                         '<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet">\n</head>', 1)
-    # шесть Zero-блоков «Кейс 1» … «Кейс 6» заменяем одним блоком T123 с нашим кодом
-    s = html.index(f'<div id="{CASE_RECS[0]}"')
-    last = html.index(f'<div id="{CASE_RECS[-1]}"')
-    assert s < last, 'блоки кейсов идут не по порядку'
-    e = html.index('<div id="rec', last + 10)
-    for rec in CASE_RECS[1:]:
-        assert s < html.index(f'<div id="{rec}"') < e, f'{rec} вне заменяемого участка'
-    rec = (f'<div id="{CASE_RECS[0]}" class="r t-rec" data-record-type="131" data-test-insert="neoved-keysy">'
-           ' <!-- T123 --> <div class="t123"> <div class="t-container_100 t123__centeredContainer"> <div class="t-width t-width_100 ">'
-           ' <!-- nominify begin -->\n' + block + '<!-- nominify end --> </div> </div> </div> </div>\n')
-    html = html[:s] + rec + html[e:]
+    # в T123 с кейсами меняем старый код (от <style> до последнего </script> блока) на свежий
+    s = html.index(f'<div id="{CASE_REC}"')
+    e = html.index('<div id="rec', s + 10)
+    rec = html[s:e]
+    assert 'class=nk>' in rec, f'в {CASE_REC} нет блока кейсов'
+    i, j = rec.index('<style>'), rec.rindex('</script>') + len('</script>')
+    html = html[:s] + rec[:i] + block.strip() + rec[j:] + html[e:]
+    assert html.count('class=nk>') == 1
     OUT_TEST.write_text(html, encoding='utf-8')
     print(f'{OUT_TEST.name}: {len(html)//1024} КБ (исходник {n0//1024} КБ)')
 
