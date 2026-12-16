@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Магазин на Wildberries с нуля</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="description" content="Полный план выхода на Wildberries в России: кто может открыть магазин, ИП, УСН или АУСН, бюджет первого этапа, комиссии и доставка, механика продаж, штрафы и подводные камни, биржа карточек, кто помогает.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js-anim')</script>
+<style>
+:root{
+  --bg:#000;--card:#121212;--sub:#1A1A1A;--line:#262626;--line2:#3A3A3A;
+  --ink:#F5F5F5;--head:#FFF;--muted:#C4C4C8;--label:#8E8E93;
+  --red:#9B1C1C;--red-h:#B42323;--red-t:#E05252;--red-bg:#241010;--red-bd:#4D1B1B;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--red-t);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--red-t);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+nav.topnav{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:1080px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topnav-inner::-webkit-scrollbar{display:none}
+.topnav-inner a{flex:none;color:var(--muted);padding:14px 11px;font-size:14px;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+.topnav-inner a:hover{color:#fff;text-decoration:none}
+.topnav-inner a.active{color:#fff;border-bottom-color:var(--red-t)}
+header.hero{padding:48px 0 12px}
+.eyebrow{color:var(--red-t);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.08;margin:10px 0 14px;color:var(--head);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1 span{color:var(--red-t)}
+.lead{color:var(--muted);max-width:620px;font-size:17px;margin:0}
+.hero-grid{display:grid;grid-template-columns:1fr 350px;gap:36px;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tile b{display:block;font-size:25px;color:#fff;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.tile small{color:var(--label);font-size:13px;display:block;margin-top:4px;line-height:1.45}
+/* чек */
+.check{background:#F5F5F5;color:#111;border-radius:6px 6px 0 0;padding:20px 20px 26px;font-size:14px;position:relative;font-variant-numeric:tabular-nums;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100% repeat-x;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100% repeat-x}
+.check h2{display:block;font-size:15px;color:#111;margin:0 0 2px;font-weight:800}
+.check p{margin:0 0 12px;color:#555;font-size:13px;line-height:1.4}
+.check dl{margin:0;border-top:1px dashed #999}
+.check dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #C9C9C9}
+.check dt{color:#333}
+.check dd{margin:0;font-weight:700;white-space:nowrap}
+.check dl .tot{border-bottom:0;padding-top:10px;font-size:17px}
+.check dl .tot dt,.check dl .tot dd{font-weight:800;color:#9B1C1C}
+section{padding:46px 0 8px;scroll-margin-top:56px}
+section>h2{display:flex;align-items:center;gap:12px;font-size:26px;color:#fff;margin:0 0 10px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2 .num{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;background:#fff;color:#000;border-radius:8px;font-size:15px;font-weight:800;flex:none}
+.intro{color:var(--muted);max-width:760px;margin:0 0 18px}
+h3{color:#fff;font-size:18px;margin:0 0 6px;line-height:1.3}
+.sub-h{color:#fff;font-size:17px;font-weight:700;margin:28px 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;transition:transform .2s ease,box-shadow .2s ease;display:flex;flex-direction:column;min-width:0}
+.card:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.card.win{border-color:var(--red-bd);background:linear-gradient(180deg,#160B0B,var(--card) 55%)}
+.card p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.card p:last-child{margin-bottom:0}
+.card p b,.plain b,.intro b{color:#fff;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;margin:0 6px 8px 0;align-self:flex-start}
+.t-ok{background:#2A2A2A;color:#fff;box-shadow:inset 0 0 0 1px #5A5A5F}
+.t-warn{background:var(--red-bg);color:var(--red-t)}
+.t-bad{background:var(--red);color:#fff}
+.t-n{background:var(--sub);color:var(--muted)}
+ul.spec{margin:6px 0 12px;padding-left:18px;color:var(--muted);font-size:15px}
+ul.spec li{margin:4px 0}
+ul.spec b{color:#fff;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:12px;background:#fff;color:#000;font:700 15px/1.2 Inter,system-ui,sans-serif;border:0;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--red);color:#fff;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost:hover,.btn.ghost[aria-pressed=true]{background:var(--red);box-shadow:none}
+.note{background:var(--red-bg);border:1px solid var(--red-bd);border-radius:14px;padding:14px 16px;color:var(--ink);font-size:15px;margin:16px 0}
+.note b{color:var(--red-t)}
+.plain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:15px;margin:16px 0}
+/* таблицы */
+.tblwrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);margin:0 0 16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+.tbl th{background:#1F1F1F;color:#fff;text-align:left;font-weight:600;padding:10px;vertical-align:bottom}
+.tbl td{padding:10px;border-top:1px solid var(--line);vertical-align:top;color:var(--muted)}
+.tbl td.n,.tbl th.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl td.n{color:#fff}
+.tbl td.k{color:#fff;font-weight:600}
+.tbl tr.sum td{background:var(--sub);color:#fff;font-weight:700}
+.tbl small{color:var(--label);display:block;font-size:13px;line-height:1.45}
+.tbl .hot{color:var(--red-t);font-weight:700}
+/* шаги */
+.steps{list-style:none;margin:0;padding:0;border-left:2px solid var(--line2);margin-left:14px}
+.steps li{position:relative;padding:0 0 24px 32px}
+.steps li>i{position:absolute;left:-16px;top:0;font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#fff;color:#000;font-weight:800;font-size:14px}
+.steps h3{padding-top:2px}
+.steps p{margin:0 0 6px;color:var(--muted);font-size:15px;max-width:780px}
+.steps p b{color:#fff;font-weight:600}
+.steps .when{color:var(--red-t);font-size:13px;font-weight:600}
+/* калькуляторы */
+.calc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:1.15fr 1fr;gap:28px;margin:0 0 16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.field label{display:block;font-size:13px;color:var(--label);margin-bottom:5px;line-height:1.35}
+.field input,.field select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:#000;color:#fff;font:600 16px Inter,system-ui,sans-serif;padding:8px 12px;font-variant-numeric:tabular-nums}
+.field.full{grid-column:1/-1}
+.checks{grid-column:1/-1;display:grid;gap:2px}
+.checks label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;color:var(--muted);cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:#E05252;flex:none}
+.presets{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.out dl{margin:0}
+.out dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.out dt{color:var(--muted)}
+.out dd{margin:0;color:#fff;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.out .big{display:block;font-size:34px;font-weight:800;color:#fff;line-height:1.15;font-variant-numeric:tabular-nums}
+.out .cap{color:var(--label);font-size:13px;margin:0 0 12px}
+.out .say{margin:12px 0 0;color:var(--muted);font-size:14px}
+.out .neg{color:var(--red-t)}
+/* сообщения */
+.msg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px}
+.msg pre{white-space:pre-wrap;word-break:break-word;background:#000;border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.55 Inter,system-ui,sans-serif;color:var(--ink);margin:10px 0 12px}
+.msg p{margin:0;color:var(--muted);font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 12px}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;color:#fff;min-height:44px}
+details>div{padding:0 16px 16px}
+ol.src{color:var(--muted);font-size:14px;padding-left:20px;margin:0}
+ol.src li{margin:6px 0}
+footer{padding:36px 0 60px;color:var(--label);font-size:13px}
+.reveal{opacity:1}
+.js-anim .reveal{opacity:0}
+@media (max-width:960px){.grid3{grid-template-columns:1fr 1fr}.hero-grid{grid-template-columns:1fr 310px;gap:24px}}
+@media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.calc{grid-template-columns:1fr}}
+@media (max-width:740px){.hero-grid{grid-template-columns:1fr}.check{max-width:420px}.grid3{grid-template-columns:1fr}section>h2{font-size:22px;align-items:flex-start}}
+@media (max-width:420px){.tile b{font-size:20px}.calc{padding:16px}.fields{gap:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js-anim .reveal{opacity:1}}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Разделы">
+  <div class="topnav-inner">
+    <a href="#glavnoe">Главное</a>
+    <a href="#kto">Кто открывает</a>
+    <a href="#forma">Форма и налоги</a>
+    <a href="#byudzhet">Бюджет</a>
+    <a href="#komissii">Комиссии</a>
+    <a href="#mehanika">Механика продажи</a>
+    <a href="#riski">Подводные камни</a>
+    <a href="#tovar">Товар</a>
+    <a href="#plan">План запуска</a>
+    <a href="#gotovyy">Готовый магазин</a>
+    <a href="#pomosch">Кто поможет</a>
+    <a href="#sravnenie">WB и Mercado Livre</a>
+    <a href="#soobscheniya">Сообщения</a>
+    <a href="#istochniki">Источники</a>
+  </div>
+</nav>
+
+<main class="wrap">
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Россия · маркетплейс</div>
+      <h1>Магазин на Wildberries: <span>от ИП до первых продаж</span></h1>
+      <p class="lead">Кто может открыть магазин, какой налог выбрать, сколько денег нужно на первый этап, что забирает площадка и на чём теряют деньги новички. Тарифы и штрафы взяты из справки и оферты самого Wildberries.</p>
+      <p class="lead" style="font-size:15px;margin-top:12px">Такой же разбор для Бразилии: <a href="mercado-livre-magazin-s-nulya.html">магазин на Mercado Livre</a></p>
+    </div>
+    <div class="check" role="group" aria-label="Пример расчёта одной продажи">
+      <h2>Продажа за 1 500 ₽</h2>
+      <p>Кружка, коробка 2 литра, склад WB, забирают 70% заказов</p>
+      <dl>
+        <div><dt>Комиссия 37,5%</dt><dd>563 ₽</dd></div>
+        <div><dt>Закупка</dt><dd>350 ₽</dd></div>
+        <div><dt>Доставка с отказами</dt><dd>171 ₽</dd></div>
+        <div><dt>Реклама 10%</dt><dd>150 ₽</dd></div>
+        <div><dt>Налог 6%</dt><dd>90 ₽</dd></div>
+        <div><dt>Приём оплаты 2,5%</dt><dd>38 ₽</dd></div>
+        <div><dt>Упаковка и хранение</dt><dd>38 ₽</dd></div>
+        <div class="tot"><dt>Остаётся</dt><dd>100 ₽</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><b>≈ 26 000 ₽</b><small>вход на площадку, взносы ИП за три месяца и бухгалтерия на год, без товара</small></div>
+    <div class="tile"><b>до 43,5%</b><small>комиссия со склада WB, со своего склада до 48%</small></div>
+    <div class="tile"><b>до 30 дней</b><small>от продажи до денег на вашем счёте</small></div>
+    <div class="tile"><b>0 ₽</b><small>регистрация ИП, если подавать документы онлайн</small></div>
+  </div>
+</header>
+
+<section id="glavnoe">
+  <h2><span class="num">1</span>Главное</h2>
+  <div class="grid2">
+    <div class="card win reveal">
+      <span class="tag t-ok">Рекомендую</span>
+      <h3>Открыть ИП</h3>
+      <p>Регистрация бесплатна онлайн, можно перепродавать чужой товар, деньги выводятся на обычный счёт. Налог выбирают по обороту: до 830 000 ₽ в год дешевле АУСН 8%, выше дешевле УСН 6%. Расчёт в <a href="#forma">разделе 3</a>.</p>
+    </div>
+    <div class="card reveal">
+      <span class="tag t-bad">Нельзя</span>
+      <h3>Купить чужой кабинет</h3>
+      <p>Магазин навсегда привязан к ИНН, передать его другой фирме или ИП нельзя. Зато у Wildberries есть официальная биржа карточек: товар переезжает к вам вместе с отзывами и рейтингом. Подробности в <a href="#gotovyy">разделе 10</a>.</p>
+    </div>
+    <div class="card reveal">
+      <span class="tag t-warn">Главный риск</span>
+      <h3>Отказы на пункте выдачи</h3>
+      <p>За доставку платит продавец, даже если покупатель не забрал товар: сначала туда, потом обратно. При выкупе 35% доставка одной продажи в три с лишним раза дороже, чем при 90%.</p>
+    </div>
+    <div class="card reveal">
+      <span class="tag t-warn">Решить первым</span>
+      <h3>Какой товар</h3>
+      <p>С октября 2026 года карточку без нужного сертификата или кода маркировки блокируют, а товар возвращают за ваш счёт. Сначала документы и расчёт прибыли, потом закупка.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kto">
+  <h2><span class="num">2</span>Кто может открыть магазин</h2>
+  <p class="intro">Wildberries пускает ИП, компании и самозанятых. Все они должны быть <b>налоговыми резидентами России</b>.</p>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:760px">
+    <thead><tr><th>Кто</th><th>Можно ли</th><th>Условия</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Гражданин России, ИП</td><td><span class="tag t-ok">Да, лучший вариант</span></td><td>Паспорт, ИНН, счёт в банке. Пошлина 800 ₽ только при бумажной подаче, онлайн 0 ₽.</td></tr>
+      <tr><td class="k">Самозанятый</td><td><span class="tag t-warn">Только своё производство</span></td><td>Перепродавать чужой товар нельзя. Нельзя и то, что требует маркировки или сертификата. Доход до 2,4 млн ₽ в год, налог 4% с людей и 6% с компаний.</td></tr>
+      <tr><td class="k">ООО</td><td><span class="tag t-ok">Да</span></td><td>Имеет смысл, если есть партнёр или вы планируете продать бизнес. Пошлина 4 000 ₽ на бумаге, онлайн 0 ₽.</td></tr>
+      <tr><td class="k">Иностранец с ВНЖ или РВП</td><td><span class="tag t-ok">Да, как ИП</span></td><td>Налоговая требует документ о праве жить в России. С РВП работать можно только в регионе, где его выдали.</td></tr>
+      <tr><td class="k">Иностранец без ВНЖ</td><td><span class="tag t-warn">Только через ООО</span></td><td>Может быть участником. Чтобы самому стать директором, гражданину страны вне ЕАЭС нужно разрешение на работу.</td></tr>
+      <tr><td class="k">Иностранная компания</td><td><span class="tag t-warn">Если страна в списке</span></td><td>Регистрируется сама, если её страна есть в списке стран WB Partners. Российские филиалы иностранных компаний не принимают.</td></tr>
+      <tr><td class="k">Человек без ИП и самозанятости</td><td><span class="tag t-bad">Нет</span></td><td>Регистрацию не пройти</td></tr>
+    </tbody>
+  </table></div>
+  <div class="plain"><b>Регистрируйте магазин на себя и на свой телефон.</b> Владельца проверяют по реестрам налоговой и платежом со счёта с тем же ИНН. Менеджеру даётся отдельный доступ, а не ваш номер.</div>
+</section>
+
+<section id="forma">
+  <h2><span class="num">3</span>Какая форма и какие налоги</h2>
+  <p class="intro">Для перепродажи выбор между ИП и ООО. На старте проще ИП: меньше отчётов, деньги сразу ваши.</p>
+  <div class="note"><b>Налог считают с полной цены, а не с выплаты.</b> Товар продали за 1 500 ₽, на счёт пришло 700 ₽, налог 6% всё равно берут с 1 500 ₽. На УСН «доходы» и АУСН «доходы» комиссию и доставку вычесть нельзя.</div>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:760px">
+    <thead><tr><th>Режим</th><th>Ставка</th><th>Взносы за себя</th><th>Когда выбирать</th></tr></thead>
+    <tbody>
+      <tr><td class="k">УСН «доходы»</td><td>6% с оборота, в части регионов меньше</td><td>57 390 ₽ в 2026 году, 61 154 ₽ в 2027-м и ещё 1% с дохода выше 300 000 ₽. ИП без сотрудников вычитает их из налога полностью.</td><td>Оборот выше 830 000 ₽ в год</td></tr>
+      <tr><td class="k">УСН «доходы минус расходы»</td><td>15% с прибыли, в регионах от 5%</td><td>Те же</td><td>Закупка и комиссия съедают больше 60% цены, и на всё есть документы</td></tr>
+      <tr><td class="k">АУСН «доходы»</td><td>8% с оборота</td><td>0 ₽</td><td>Старт с небольшим оборотом. Нужен счёт в уполномоченном банке, доход до 60 млн ₽, до 5 сотрудников. Режим введён до конца 2027 года.</td></tr>
+      <tr><td class="k">АУСН «доходы минус расходы»</td><td>20% с прибыли, но не меньше 3% оборота</td><td>0 ₽</td><td>Низкая наценка и небольшой оборот</td></tr>
+      <tr><td class="k">Патент</td><td>—</td><td>—</td><td>Для продаж на маркетплейсе не подходит</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub-h">Сколько заплатит ИП без сотрудников за 2027 год</h3>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:520px">
+    <thead><tr><th>Оборот за год</th><th class="n">УСН 6% с взносами</th><th class="n">АУСН 8%</th><th>Дешевле</th></tr></thead>
+    <tbody>
+      <tr><td class="k">300 000 ₽</td><td class="n">61 154 ₽</td><td class="n">24 000 ₽</td><td>АУСН</td></tr>
+      <tr><td class="k">600 000 ₽</td><td class="n">64 154 ₽</td><td class="n">48 000 ₽</td><td>АУСН</td></tr>
+      <tr><td class="k">1 000 000 ₽</td><td class="n">68 154 ₽</td><td class="n">80 000 ₽</td><td>УСН</td></tr>
+      <tr><td class="k">3 000 000 ₽</td><td class="n">180 000 ₽</td><td class="n">240 000 ₽</td><td>УСН</td></tr>
+    </tbody>
+  </table></div>
+  <div class="plain"><b>НДС.</b> На УСН его нет, пока доход за год не больше 20 млн ₽. <a href="https://www.nalog.gov.ru/rn77/news/activities_fts/16635360/">Налоговая подтвердила</a> этот порог на 2027–2029 годы, хотя в справке Wildberries ещё стоят старые 15 и 10 млн. Выше порога в 2026 году ставка 5% или обычные 22% с вычетом. На АУСН НДС с продаж нет.</div>
+</section>
+
+<section id="byudzhet">
+  <h2><span class="num">4</span>Бюджет первого этапа</h2>
+  <p class="intro">Сначала обязательные и возможные платежи. Товар, съёмку, упаковку и рекламу задаёте в калькуляторе: там стоят мои ориентиры.</p>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:680px">
+    <thead><tr><th>Платёж</th><th class="n">Сумма</th><th>Когда и зачем</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Регистрация ИП</td><td class="n">0 ₽</td><td>Онлайн через сайт налоговой или банк</td></tr>
+      <tr><td class="k">Лицензионный платёж WB</td><td class="n">5 000 ₽</td><td>Один раз. Вся сумма возвращается бонусами на рекламу, их надо потратить за год. В старых обзорах встречаются другие цифры.</td></tr>
+      <tr><td class="k">Взносы ИП</td><td class="n">15 289 ₽</td><td>За три месяца по ставке 2027 года. На АУСН 0 ₽.</td></tr>
+      <tr><td class="k">Бухгалтерия онлайн</td><td class="n">6 050 ₽</td><td>За год, <a href="https://www.moedelo.org/prices">Моё дело, тариф «Мини»</a>. На АУСН налог считает сама налоговая.</td></tr>
+      <tr class="sum"><td>Три месяца без товара</td><td class="n">26 339 ₽</td><td>На АУСН 5 000 ₽</td></tr>
+      <tr><td class="k">Сертификат или декларация</td><td class="n">по товару</td><td>Цену скажет аккредитованный орган. Часто дешевле взять товар, у которого документ уже есть.</td></tr>
+      <tr><td class="k">Коды «Честный знак»</td><td class="n">0,61 ₽ / шт</td><td>50 копеек плюс НДС за каждую штуку маркированного товара: одежда, обувь и другие группы</td></tr>
+      <tr><td class="k">Товарный знак</td><td class="n">35 000 ₽</td><td>По желанию. Один класс и до 10 товаров: 4 000 + 13 000 + 18 000 ₽ по <a href="https://rospatent.gov.ru/ru/activities/dues/table">тарифам Роспатента</a>.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub-h">Калькулятор бюджета на три месяца</h3>
+  <div class="calc" id="calcB">
+    <div class="fields">
+      <div class="presets" role="group" aria-label="Готовые варианты">
+        <button type="button" class="btn ghost" data-p="test" aria-pressed="true">Проба</button>
+        <button type="button" class="btn ghost" data-p="work" aria-pressed="false">Рабочий старт</button>
+        <button type="button" class="btn ghost" data-p="help" aria-pressed="false">С агентством</button>
+      </div>
+      <div class="field"><label for="bGoods">Первая партия товара, ₽</label><input id="bGoods" type="number" inputmode="decimal" min="0" step="5000" value="50000"></div>
+      <div class="field"><label for="bPack">Упаковка и этикетки, ₽</label><input id="bPack" type="number" inputmode="decimal" min="0" step="1000" value="5000"></div>
+      <div class="field"><label for="bPhoto">Фото и оформление, ₽</label><input id="bPhoto" type="number" inputmode="decimal" min="0" step="1000" value="5000"></div>
+      <div class="field"><label for="bDocs">Сертификаты, ₽</label><input id="bDocs" type="number" inputmode="decimal" min="0" step="1000" value="0"></div>
+      <div class="field"><label for="bAds">Реклама в месяц, ₽</label><input id="bAds" type="number" inputmode="decimal" min="0" step="1000" value="10000"></div>
+      <div class="field"><label for="bTax">Налоговый режим</label><select id="bTax"><option value="usn">УСН</option><option value="ausn">АУСН</option></select></div>
+      <div class="field full"><label for="bHelp">Помощь с запуском</label><select id="bHelp"><option value="0">Делаем сами</option><option value="49000">GreenMP, запуск от 49 000 ₽</option><option value="80000">XWAY, магазин и месяц обучения 80 000 ₽</option></select></div>
+      <div class="checks"><label><input type="checkbox" id="bMark">Товарный знак, 35 000 ₽</label></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <span class="big" id="bTotal">116 339 ₽</span>
+      <p class="cap">на первые три месяца</p>
+      <dl>
+        <div><dt>Вход на площадку</dt><dd>5 000 ₽</dd></div>
+        <div><dt>Взносы и бухгалтерия</dt><dd id="bMon">21 339 ₽</dd></div>
+        <div><dt>Товар и упаковка</dt><dd id="bG">55 000 ₽</dd></div>
+        <div><dt>Фото и сертификаты</dt><dd id="bF">5 000 ₽</dd></div>
+        <div><dt>Реклама, 3 мес.</dt><dd id="bA">30 000 ₽</dd></div>
+        <div><dt>Помощь и товарный знак</dt><dd id="bX">0 ₽</dd></div>
+      </dl>
+      <p class="say">Комиссия, доставка и налог сюда не входят: они вычитаются из продаж. Деньги от первых продаж придут примерно через месяц, поэтому на вторую закупку нужен отдельный запас.</p>
+    </div>
+  </div>
+</section>
+
+<section id="komissii">
+  <h2><span class="num">5</span>Что забирает Wildberries</h2>
+  <p class="intro">Комиссия зависит от товара и от того, где он лежит. Ставки ниже из <a href="https://static-basket-02.wbbasket.ru/vol20/education/instruction/Comission_RU.pdf">официальной таблицы</a>, которая действует с 24 августа 2026 года. По всем 7 464 товарам в ней середина 33,5% для склада WB и 38% для своего склада.</p>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:560px" id="comT">
+    <thead><tr><th>Товар</th><th class="n">Склад WB (FBW)</th><th class="n">Свой склад (FBS)</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="grid2">
+    <div class="plain" style="margin:0"><b>Реальная комиссия бывает ниже.</b> Wildberries сам даёт покупателю скидку, и её процент вычитают из комиссии. При ставке 37,5% и скидке 10% с вас удержат 27,5%. Размер скидки площадка меняет без спроса, поэтому считайте прибыль по полной ставке.</div>
+    <div class="plain" style="margin:0"><b>Как снизить.</b> На FBS комиссия меньше на 5 пунктов, если сдать заказ за 13 часов, и на 3,5 пункта, если за 18. Если сами везёте покупателю за 1–4 часа («Витрина экспресс»), комиссия всего 3%.</div>
+  </div>
+
+  <h3 class="sub-h">Доставка, хранение и возврат</h3>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:680px">
+    <thead><tr><th>Услуга</th><th>Тариф</th><th class="n">Коробка 2 литра</th></tr></thead>
+    <tbody>
+      <tr><td class="k">До покупателя</td><td>Больше литра: (46 ₽ + 14 ₽ за каждый следующий литр) × 170%. До литра: от 23 до 32 ₽ × 170%.</td><td class="n">102 ₽</td></tr>
+      <tr><td class="k">Обратно на склад, если не забрали</td><td>Тот же тариф без 170%</td><td class="n">60 ₽</td></tr>
+      <tr><td class="k">Хранение на складе WB</td><td>0,08 ₽ за литр в день × 170%</td><td class="n">8,16 ₽ / 30 дней</td></tr>
+      <tr><td class="k">Вернуть вам брак или остаток со склада</td><td>Доставка × 170% + 155 ₽ до пункта выдачи или + 255 ₽ до адреса</td><td class="n">257 ₽</td></tr>
+      <tr><td class="k">Вернуть вам отказ по FBS в пункт выдачи</td><td>25 ₽ за первый литр и 4 ₽ за следующий, сверх обратной доставки</td><td class="n">29 ₽</td></tr>
+      <tr><td class="k">Приём оплаты</td><td>Удерживают сверх комиссии. Точный процент в справке не назван, в отчётах продавцов он от 1 до 4%.</td><td class="n">по отчёту</td></tr>
+    </tbody>
+  </table></div>
+  <p class="intro" style="font-size:14px">Литры считают по коробке: длина × ширина × высота в сантиметрах, делённая на 1 000. Индексы локализации и распределения, о которых пишут старые статьи, Wildberries отменил. <a href="https://seller.wildberries.ru/instructions/ru/ru/material/logistics-types-and-cost-calculation">Официальный расчёт</a></p>
+
+  <h3 class="sub-h">Как отказы удорожают доставку</h3>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:420px">
+    <thead><tr><th>Сколько заказов забирают</th><th class="n">Доставка на одну продажу, 2 литра</th></tr></thead>
+    <tbody>
+      <tr><td class="k">90%</td><td class="n">120 ₽</td></tr>
+      <tr><td class="k">70%</td><td class="n">171 ₽</td></tr>
+      <tr><td class="k">50%</td><td class="n">264 ₽</td></tr>
+      <tr><td class="k">35%</td><td class="n">403 ₽</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub-h">Калькулятор прибыли с одной продажи</h3>
+  <div class="calc" id="calcP">
+    <div class="fields">
+      <div class="field full"><label for="pCat">Товар</label><select id="pCat"></select></div>
+      <div class="field"><label for="pMod">Где лежит товар</label><select id="pMod"><option value="0">Склад WB</option><option value="1">Свой склад</option></select></div>
+      <div class="field"><label for="pCom">Комиссия, %</label><input id="pCom" type="number" inputmode="decimal" min="0" max="60" step="0.5" value="37.5"></div>
+      <div class="field"><label for="pPrice">Цена продажи, ₽</label><input id="pPrice" type="number" inputmode="decimal" min="0" step="50" value="1500"></div>
+      <div class="field"><label for="pCost">Закупка за штуку, ₽</label><input id="pCost" type="number" inputmode="decimal" min="0" step="10" value="350"></div>
+      <div class="field"><label for="pVol">Объём коробки, литров</label><input id="pVol" type="number" inputmode="decimal" min="0.1" step="0.1" value="2"></div>
+      <div class="field"><label for="pBuy">Забирают заказов, %</label><input id="pBuy" type="number" inputmode="decimal" min="5" max="100" step="5" value="70"></div>
+      <div class="field"><label for="pAds">Реклама, % от цены</label><input id="pAds" type="number" inputmode="decimal" min="0" max="60" step="1" value="10"></div>
+      <div class="field"><label for="pTax">Налог, %</label><input id="pTax" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="6"></div>
+      <div class="field"><label for="pAcq">Приём оплаты, %</label><input id="pAcq" type="number" inputmode="decimal" min="0" max="10" step="0.5" value="2.5"></div>
+      <div class="field"><label for="pDay">Дней на складе WB</label><input id="pDay" type="number" inputmode="decimal" min="0" step="5" value="30"></div>
+      <div class="field full"><label for="pPack">Упаковка и маркировка за штуку, ₽</label><input id="pPack" type="number" inputmode="decimal" min="0" step="5" value="30"></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <span class="big" id="pProfit">100 ₽</span>
+      <p class="cap" id="pMargin">остаётся с продажи, это 6,7% от цены</p>
+      <dl>
+        <div><dt>Закупка и упаковка</dt><dd id="pO1">380 ₽</dd></div>
+        <div><dt>Комиссия</dt><dd id="pO2">563 ₽</dd></div>
+        <div><dt>Доставка с отказами</dt><dd id="pO3">171 ₽</dd></div>
+        <div><dt>Хранение</dt><dd id="pO4">8 ₽</dd></div>
+        <div><dt>Реклама и приём оплаты</dt><dd id="pO5">188 ₽</dd></div>
+        <div><dt>Налог</dt><dd id="pO6">90 ₽</dd></div>
+      </dl>
+      <p class="say" id="pSay">Чтобы зарабатывать 50 000 ₽ в месяц, нужно продаж: 498, это 17 в день.</p>
+      <p class="say">Долю выкупа, рекламу, приём оплаты и упаковку я взял примерно. Средний выкуп по вашей категории покажет калькулятор в кабинете WB Partners.</p>
+    </div>
+  </div>
+</section>
+
+<section id="mehanika">
+  <h2><span class="num">6</span>Как проходит одна продажа</h2>
+  <p class="intro">Сначала выберите, где лежит товар: от этого зависят и работа, и штрафы. Модели можно совмещать.</p>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:780px">
+    <thead><tr><th>Модель</th><th>Кто что делает</th><th>Плюсы</th><th>Минусы</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Склад WB (FBW)</td><td>Вы привозите партию, Wildberries хранит, собирает и доставляет</td><td>Быстрая доставка, выше в поиске, комиссия ниже</td><td>Плата за хранение, остаток трудно забрать назад</td></tr>
+      <tr><td class="k">Свой склад (FBS)</td><td>Товар у вас. Приходит заказ, вы упаковываете и сдаёте его в пункт.</td><td>Мало риска на старте, не платите за хранение</td><td>Комиссия выше на 4,5 пункта, штраф за опоздание</td></tr>
+      <tr><td class="k">Витрина экспресс (EDBS)</td><td>Сами доставляете за 1–4 часа</td><td>Комиссия 3%</td><td>Нужен курьер, опоздание увеличивает комиссию</td></tr>
+      <tr><td class="k">Витрина (DBS)</td><td>Сами доставляете в срок, который выбрал покупатель</td><td>Можно продавать то, что не берёт склад</td><td>Комиссия у большинства товаров 45%</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="sub-h">Когда придут деньги</h3>
+  <ol class="steps">
+    <li class="reveal"><i>1</i><h3>Неделя продаж</h3><p>Считают с понедельника по воскресенье. Покупатель забрал товар, продажа попала в отчёт.</p></li>
+    <li class="reveal"><i>2</i><h3>Отчёт в следующий понедельник</h3><p>В нём продажи, комиссия, доставка, хранение, реклама и штрафы. На возражения 14 дней, дальше отчёт считается принятым.</p></li>
+    <li class="reveal"><i>3</i><h3>Ещё две недели ожидания</h3><p>Только после них активна кнопка «Вывести». Платный вывод в любой день Wildberries временно не подключает.</p></li>
+    <li class="reveal"><i>4</i><h3>До 7 рабочих дней на перевод</h3><p>Пример из справки: продажи 16–22 марта, деньги на счёте до 15 апреля. Минимальная сумма вывода 500 ₽.</p></li>
+  </ol>
+  <div class="plain"><b>Что это значит для бюджета.</b> Партию вы оплатили сегодня, а деньги от неё вернутся через полтора-два месяца: доставка на склад, продажа и почти месяц ожидания. Поэтому товар заканчивается раньше, чем приходят деньги на новый.</div>
+</section>
+
+<section id="riski">
+  <h2><span class="num">7</span>Подводные камни</h2>
+  <p class="intro">Сначала то, что тихо съедает прибыль, затем штрафы с официальными суммами.</p>
+  <div class="grid2">
+    <div class="card win reveal"><span class="tag t-bad">Сейчас</span><h3>Товар со склада не забрать</h3><p>В справке сказано: создать заявку на возврат своих остатков со склада временно нельзя. Не отправляйте на склад всё, первая партия должна быть маленькой. <a href="https://seller.wildberries.ru/instructions/ru/ru/material/item-returns-to-seller-from-wb-warehouse">Справка WB</a></p></div>
+    <div class="card reveal"><span class="tag t-warn">Цена</span><h3>Автоакции</h3><p>Wildberries может включить ваш товар в распродажу за ваш счёт, если вы не отказались. Предупреждает за 5 рабочих дней. Сразу после регистрации отключите автоакции или поставьте минимальную цену.</p></div>
+    <div class="card reveal"><span class="tag t-warn">Долг</span><h3>Минус на балансе</h3><p>Если удержания больше продаж, появляется долг. Не погасили за 10 рабочих дней после уведомления — Wildberries вправе распродать ваши остатки со скидкой до 30%.</p></div>
+    <div class="card reveal"><span class="tag t-warn">Отзывы</span><h3>Рейтинг ниже 4</h3><p>Товары такого продавца могут убрать из поиска. Покупать собственный товар тоже невыгодно: скидку Wildberries отключают на все ваши товары на 30 дней.</p></div>
+    <div class="card reveal"><span class="tag t-warn">Возврат</span><h3>Жалоба на брак</h3><p>Ответить надо за 5 дней, иначе заявку одобрят сами. На сайте покупатель может подать её в течение года. Отказали без причины — он открывает спор.</p></div>
+    <div class="card reveal"><span class="tag t-warn">Склад</span><h3>Обезличенный товар</h3><p>Не считался штрихкод или код маркировки, не совпал цвет с карточкой — товар становится «неопознанным». Вернуть его стоит 255 ₽ за штуку.</p></div>
+  </div>
+
+  <h3 class="sub-h">Штрафы, которые получают новички</h3>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:800px">
+    <thead><tr><th>За что</th><th>Сколько</th><th>Как избежать</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Не указали размеры упаковки</td><td><span class="hot">Доставка × 25</span></td><td>Заполнить габариты до первой поставки</td></tr>
+      <tr><td class="k">Занизили размеры</td><td>100–10 000 ₽, начисляют на каждый заказ до исправления, но не дольше 30 дней</td><td>Измерять товар уже в упаковке</td></tr>
+      <tr><td class="k">Положили не тот товар</td><td>100% цены заказа, минимум 100 ₽</td><td>Сканировать и сверять каждую штуку</td></tr>
+      <tr><td class="k">Отменили заказ FBS</td><td>Двойная комиссия: от 10 ₽ до 10 000 ₽ за штуку</td><td>Ежедневно обновлять остатки</td></tr>
+      <tr><td class="k">Опоздали с заказом FBS</td><td>До конца 2026 года без штрафа 48 часов, дальше до 1% цены. Обычное правило жёстче: 24 часа.</td><td>Сдавать в день заказа</td></tr>
+      <tr><td class="k">Не тот код ТН ВЭД у маркированного товара</td><td>1 500 ₽ за штуку</td><td>Взять код из сертификата</td></tr>
+      <tr><td class="k">Не та категория товара</td><td>25 000 ₽</td><td>Не искать категорию с меньшей комиссией</td></tr>
+      <tr><td class="k">Запрещённый товар</td><td>25 000 ₽, горючий 100 000 ₽</td><td>Проверить <a href="https://seller.wildberries.ru/instructions/ru/ru/material/prohibited-or-partially-restricted-items">список</a> до закупки</td></tr>
+      <tr><td class="k">Чужое фото или бренд</td><td>10 000 ₽ за каждый случай</td><td>Свои фото, договор с владельцем бренда</td></tr>
+      <tr><td class="k">Деньги или подарок за отзыв</td><td>50 000 ₽</td><td>Вкладыш может только просить об отзыве</td></tr>
+      <tr><td class="k">Ссылка на Telegram или другой магазин</td><td>25 000 ₽</td><td>Не класть в посылку визитки с мессенджером</td></tr>
+      <tr><td class="k">Привезли на 30% меньше плана</td><td>5 ₽ за недостающую штуку, максимум 25 000 ₽. Поставки меньше 100 штук не штрафуют.</td><td>Планировать поставку после упаковки</td></tr>
+      <tr><td class="k">Плохая упаковка</td><td>40 ₽ за штуку, за отказ в приёмке 5 000 ₽</td><td>Упаковать по инструкции для своей категории</td></tr>
+      <tr><td class="k">Не забрали возврат из пункта</td><td>3 дня бесплатно, потом 10 ₽ в день, с восьмого дня 250 ₽ за вывоз и 44 ₽ за утилизацию</td><td>Выбрать пункт рядом с домом</td></tr>
+    </tbody>
+  </table></div>
+  <div class="plain"><b>Как защищаться.</b> С 1 октября 2026 года действует закон о платформах. О штрафе и блокировке карточки предупреждают за 3 дня, о росте комиссий за 45 дней. Претензию подают в кабинете, в разделе «Досудебные претензии», ответ по штрафам дают за 15 дней. Если вы правы, меру отменяют за 48 часов. <a href="https://seller.wildberries.ru/instructions/ru/ru/material/platform-economy-law">Что изменил закон</a></div>
+  <div class="note"><b>Следите за январём 2027 года.</b> Льготы для своего склада, в том числе скидка за быструю сдачу заказа и дешёвый возврат, продлены до 31 января, как пишут «Ведомости». Мягкие штрафы за опоздание действуют до конца декабря. Объявленных замен на это время я не нашёл.</div>
+</section>
+
+<section id="tovar">
+  <h2><span class="num">8</span>Что можно продавать</h2>
+  <p class="intro">С октября 2026 года новая карточка не сохранится без кода товара и нужных документов. Старые карточки проверяют в течение 180 дней.</p>
+  <div class="grid3">
+    <div class="card reveal"><span class="tag t-ok">Проще всего</span><h3>Без маркировки и сертификата</h3><p>Часть посуды, декора, хозтоваров и канцелярии. Проверяйте каждый товар по коду ТН ВЭД: соседние позиции отличаются. Если документ не нужен, в карточке ставят отметку об этом.</p></div>
+    <div class="card reveal"><span class="tag t-warn">Нужны документы</span><h3>Одежда, обувь, косметика, детское, техника</h3><p>Для большинства одежды и обуви нужен код «Честный знак» на каждой штуке. Для детского и электроники сертификат или декларация, иногда несколько сразу. Код ТН ВЭД в карточке должен совпадать с документом.</p></div>
+    <div class="card reveal"><span class="tag t-bad">Не браться</span><h3>Копии брендов и чужие персонажи</h3><p>Правообладатель жалуется через «Цифровой арбитраж» бесплатно. Итог: штраф, блокировка карточки, а товар остаётся у вас. Отказное письмо сертификат не заменяет.</p></div>
+  </div>
+  <div class="plain"><b>Где брать товар.</b> Для первой партии проще российский оптовик или производитель: есть накладная, сертификат и коды маркировки. Покупка из Китая дешевле, но добавляет доставку, таможню и собственную сертификацию. У Wildberries есть <a href="https://seller.wildberries.ru/instructions/ru/ru/material/how-to-buy-items-from-china">раздел оптовых закупок из Китая</a>.</div>
+  <div class="plain"><b>Как оценить спрос.</b> После регистрации 60 дней бесплатно работает подписка «Джем» с аналитикой поиска. Отчёт «Анализ ниш» показывает растущие запросы. Ищите товар, у которого в топе есть карточки с небольшим числом отзывов и цена от 1 000 ₽: на дешёвом товаре доставка съедает всю прибыль.</div>
+</section>
+
+<section id="plan">
+  <h2><span class="num">9</span>План запуска по шагам</h2>
+  <p class="intro">От решения до первых продаж выходит примерно от пяти до восьми недель, дольше всего занимают товар и документы.</p>
+  <ol class="steps">
+    <li class="reveal"><i>1</i><h3>Выбрать товар и посчитать</h3><span class="when">1–2 недели, до любых платежей</span><p>Возьмите 5 товаров, поставьте цену конкурентов и прогоните через калькулятор с выкупом 50%. Оставьте те, где даже так есть прибыль.</p></li>
+    <li class="reveal"><i>2</i><h3>Проверить документы</h3><span class="when">2–5 дней</span><p>Узнайте код ТН ВЭД, нужна ли маркировка и сертификат. Запросите копии у поставщика и проверьте номер в реестре Росаккредитации.</p></li>
+    <li class="reveal"><i>3</i><h3>Открыть ИП и выбрать налог</h3><span class="when">около 3 рабочих дней</span><p>Код деятельности 47.91, торговля через интернет. Заявление на УСН подают вместе с регистрацией или в течение 30 дней. На АУСН новый ИП может перейти сразу.</p></li>
+    <li class="reveal"><i>4</i><h3>Зарегистрироваться на WB Partners</h3><span class="when">от 1 до 5 рабочих дней</span><p>Укажите <a href="https://seller.wildberries.ru/">на портале</a> ИНН и оплатите 5 000 ₽ со своего счёта ИП. Назначение платежа скопируйте точно, иначе платёж не засчитают.</p></li>
+    <li class="reveal"><i>5</i><h3>Настроить магазин до первой карточки</h3><span class="when">1 день</span><p>Отключите автоакции, выберите пункт для возвратов (без него не работает вывод денег), сообщите ставку НДС, дайте помощнику отдельный доступ.</p></li>
+    <li class="reveal"><i>6</i><h3>Подключить «Честный знак», если нужен</h3><span class="when">2–3 дня</span><p>Понадобятся электронная подпись и обмен документами. Подпись для ИП бесплатно выдаёт налоговая, купить нужно только USB-носитель.</p></li>
+    <li class="reveal"><i>7</i><h3>Закупить пробную партию</h3><span class="when">1–3 недели</span><p>Лучше 3 товара по 30–50 штук. Одну штуку закажите себе заранее и проверьте, как она доедет в вашей упаковке.</p></li>
+    <li class="reveal"><i>8</i><h3>Сделать карточки</h3><span class="when">3–5 дней</span><p>6–8 фото, первое понятно без текста. Все характеристики, точные размеры упаковки, ТН ВЭД, документы. Рейтинг заполнения держите выше 4.</p></li>
+    <li class="reveal"><i>9</i><h3>Начать со своего склада</h3><span class="when">первые 2–4 недели</span><p>FBS покажет реальный выкуп без риска заморозить партию. Сдавайте заказ в первые 13 часов: комиссия ниже на 5 пунктов.</p></li>
+    <li class="reveal"><i>10</i><h3>Запустить рекламу и поставить на склад WB</h3><span class="when">со второго месяца</span><p>Начните с 5 000 ₽ бонусов. Товары, которые продаются с прибылью, отправьте на склад WB запасом на 3–4 недели. Остальное распродайте со своего склада.</p></li>
+  </ol>
+  <div class="plain"><b>Магазин готов, когда:</b> карточки прошли проверку документов, автоакции отключены, пункт возвратов выбран, в калькуляторе есть прибыль при выкупе на 10 пунктов ниже ожидаемого и отложены деньги на вторую закупку.</div>
+</section>
+
+<section id="gotovyy">
+  <h2><span class="num">10</span>Можно ли купить готовый магазин</h2>
+  <div class="note"><b>Кабинет не передаётся.</b> Цитата из справки: «Передать свой магазин другому юрлицу нельзя, поскольку он закрепляется за определённым ИНН». <a href="https://seller.wildberries.ru/instructions/ru/ru/material/users-and-accesses">Справка WB</a></div>
+  <h3 class="sub-h">Три законных способа</h3>
+  <div class="grid3">
+    <div class="card win reveal"><span class="tag t-ok">Безопаснее всего</span><h3>Биржа карточек WB</h3><p>Покупаете отдельные карточки с отзывами, рейтингом и остатком. Договор формирует площадка. Цену карточки назначает продавец, перенос оплачиваете вы.</p></div>
+    <div class="card reveal"><span class="tag t-warn">С проверкой</span><h3>Перенос от знакомого продавца</h3><p>То же самое без витрины: договорились сами, карточки переехали в ваш кабинет. Подходит, когда продают ИП: ИП целиком купить невозможно.</p></div>
+    <div class="card reveal"><span class="tag t-warn">Дорого и рискованно</span><h3>Доля в ООО</h3><p>ИНН не меняется, поэтому магазин остаётся. Вместе с ним достаются все налоги, долги и споры фирмы за прошлые годы.</p></div>
+  </div>
+  <h3 class="sub-h">Сколько стоит перенос карточек</h3>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:560px">
+    <thead><tr><th>Сколько карточек</th><th class="n">Без остатков</th><th class="n">С остатками</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1–10</td><td class="n">3 500 ₽ за штуку</td><td class="n">20 000 ₽ за штуку</td></tr>
+      <tr><td class="k">11–20</td><td class="n">3 500 ₽ за штуку</td><td class="n">15 000 ₽ за штуку</td></tr>
+      <tr><td class="k">21–50</td><td class="n">3 000 ₽ за штуку</td><td class="n">10 000 ₽ за штуку</td></tr>
+      <tr class="sum"><td>Минимальный платёж</td><td class="n">35 000 ₽</td><td class="n">35 000 ₽</td></tr>
+    </tbody>
+  </table></div>
+  <p class="intro" style="font-size:14px">Это цены по акции до 9 февраля 2027 года, потом минимум 50 000 ₽. Карточки с маркированными остатками идут без скидки: 30 000 ₽ за штуку, если их до десяти. <a href="https://seller.wildberries.ru/instructions/ru/ru/material/transfering-cards-conditions">Полные тарифы</a></p>
+
+  <h3 class="sub-h">Что предлагают на рынке</h3>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:720px">
+    <thead><tr><th>Объявление</th><th class="n">Цена</th><th>Что заявлено</th><th>На что смотреть</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><a href="https://alterainvest.ru/msk/products/detail/17001948/">Парфюмерия, WB и Ozon</a></td><td class="n">2 000 000 ₽</td><td>Прибыль 160 000 ₽ в месяц, окупаемость 13 месяцев</td><td>Продаёт ИП, значит, кабинет не перейдёт. Возможен только перенос карточек.</td></tr>
+      <tr><td class="k"><a href="https://alterainvest.ru/msk/products/detail/18079899/">ZIP-пакеты, два магазина WB</a></td><td class="n">9 800 000 ₽</td><td>Прибыль 700 000 ₽ в месяц, 14 месяцев</td><td>ООО, выручка держится на закупке примерно 2 млн ₽ в месяц</td></tr>
+      <tr><td class="k"><a href="https://msk.burobiz.ru/businesses/buy-gotovyy-biznes-na-wildberries-pod-26092">«Готовый бизнес под ключ»</a></td><td class="n">1 300 000 ₽</td><td>Прибыль 130 000 ₽ в месяц</td><td><span class="hot">Бизнеса ещё нет.</span> В тексте обещают запустить его для вас, а прибыль уже указана.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="plain"><b>Что проверить до оплаты.</b> Еженедельные отчёты WB за 12 месяцев прямо в кабинете продавца, выписку банка, долю выкупа и рекламы, документы на товар, штрафы и споры о бренде. Для ООО ещё справку о долгах по налогам, суды и договор с удержанием части денег на полгода.</div>
+  <div class="plain"><b>Вывод.</b> Новичку выгоднее свой магазин за 5 000 ₽. Биржа карточек полезна позже, когда вы уже умеете продавать и хотите забрать товар с отзывами в своей нише.</div>
+</section>
+
+<section id="pomosch">
+  <h2><span class="num">11</span>Кто помогает с запуском</h2>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:720px">
+    <thead><tr><th>Кто</th><th class="n">Цена</th><th>Что входит</th><th>Кому подходит</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><a href="https://greenmp.ru/blog/skolko-stoit-vedenie-magazina/">GreenMP, запуск</a></td><td class="n">от 49 000 ₽</td><td>Разовый запуск без ведения. Ведение до 30 товаров 80 000 ₽ в месяц.</td><td>Есть товар, нужен быстрый старт</td></tr>
+      <tr><td class="k"><a href="https://xway.ru/soprovozhdenie-na-wb">XWAY, создание магазина</a></td><td class="n">80 000 ₽</td><td>Магазин и месяц обучения. Дальше ведение от 110 000 ₽ в месяц.</td><td>Хотите научиться и вести сами</td></tr>
+      <tr><td class="k"><a href="https://e-zh.ru/vedenie-kabineta-na-vajldberriz/">ЁЖ, ведение</a></td><td class="n">40 000 ₽ / мес</td><td>Одна площадка, до 300 товаров: остатки, поставки, цены, отчёт раз в месяц</td><td>Магазин уже работает, нет времени</td></tr>
+    </tbody>
+  </table></div>
+  <p class="intro" style="font-size:14px">Цены с сайтов самих агентств. Реклама, товар и комиссия оплачиваются отдельно. Отзывы о компаниях я не проверял.</p>
+  <div class="grid2">
+    <div class="card reveal"><h3>Бесплатно от Wildberries</h3><p>Курсы и разборы на платформе «RWB Среда», справочный центр, поддержка 24/7, калькулятор прибыли в кабинете. Для первого магазина этого хватает.</p></div>
+    <div class="card reveal"><h3>Когда агентство окупится</h3><p>При прибыли 100 ₽ с продажи ведение за 40 000 ₽ в месяц требует 400 дополнительных продаж. На старте выгоднее разовый запуск или консультация, а не ежемесячная плата.</p></div>
+  </div>
+  <div class="note"><b>Код из СМС и ключ API никому не отдавать.</b> Помощника приглашают по ссылке в «Настройки → Пользователи» и закрывают ему деньги. За все действия в кабинете отвечает владелец, в том числе за сторонние программы.</div>
+</section>
+
+<section id="sravnenie">
+  <h2><span class="num">12</span>Wildberries или Mercado Livre</h2>
+  <p class="intro">Площадки работают в разных странах, но если выбираете, куда вложить первые деньги, разница такая.</p>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:720px">
+    <thead><tr><th>Что сравниваем</th><th>Wildberries, Россия</th><th>Mercado Livre, Бразилия</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Открыть компанию</td><td>ИП, 0 ₽, несколько дней</td><td>LTDA в Рио, около R$ 1 850 (≈ 27 000 ₽), до 45 дней</td></tr>
+      <tr><td class="k">Вход на площадку</td><td>5 000 ₽, возвращаются бонусами</td><td>Бесплатно, депозит R$ 250 по желанию</td></tr>
+      <tr><td class="k">Комиссия</td><td>Обычно 23–43%, меньше на скидку WB</td><td>10–14%, с рассрочкой 15–19%</td></tr>
+      <tr><td class="k">Покупатель передумал</td><td>Платите доставку туда и обратно</td><td>Возврат для продавца бесплатный</td></tr>
+      <tr><td class="k">Когда приходят деньги</td><td>До 30 дней после продажи</td><td>Несколько дней после вручения, новичкам дольше</td></tr>
+      <tr><td class="k">Минимальный налог</td><td>6% или 8% с оборота</td><td>4% с оборота</td></tr>
+      <tr><td class="k">Постоянные расходы</td><td>Взносы ИП 5 096 ₽ в месяц, на АУСН 0 ₽</td><td>Около R$ 483 (≈ 7 000 ₽) в месяц</td></tr>
+      <tr><td class="k">Купить готовое</td><td>Официальная биржа карточек</td><td>Запрещено, только компания целиком</td></tr>
+    </tbody>
+  </table></div>
+  <div class="plain"><b>Вывод.</b> В России дешевле и быстрее начать, в Бразилии площадка забирает заметно меньше с каждой продажи. Wildberries подходит, чтобы проверить товар малыми деньгами. Mercado Livre выгоднее при стабильных продажах, но полноценно работает, когда владелец живёт в Бразилии.</div>
+</section>
+
+<section id="soobscheniya">
+  <h2><span class="num">13</span>Готовые сообщения</h2>
+  <p class="intro">Скопируйте и подставьте свои данные вместо текста в скобках.</p>
+  <div class="msg"><h3>Поставщику</h3><p>До оплаты выясняем всё, из-за чего блокируют карточку.</p>
+<pre id="m1">Здравствуйте! Хочу закупить [товар, артикул] для продажи на Wildberries, первая партия [количество] штук.
+Подскажите, пожалуйста:
+1. Цена за штуку при партии 50, 200 и 500 штук.
+2. Код ТН ВЭД и есть ли сертификат или декларация. Пришлите номер документа, проверю его в реестре.
+3. Подлежит ли товар маркировке «Честный знак» и передаёте ли вы коды через ЭДО.
+4. Даёте ли УПД и письмо, что разрешаете продавать товар и использовать фото на маркетплейсе.
+5. Размер и вес одной штуки в упаковке.
+6. Что делаете с браком.</pre>
+    <button type="button" class="btn" data-copy="m1">Скопировать</button></div>
+  <div class="msg"><h3>Органу по сертификации</h3><p>Ответ нужен письменный, его стоит сохранить.</p>
+<pre id="m2">Здравствуйте! Планирую продавать на Wildberries: [название товара, материал, назначение, для детей или взрослых, страна производства].
+1. Какой код ТН ВЭД подходит?
+2. Нужен сертификат, декларация или свидетельство о госрегистрации? По какому регламенту?
+3. Сколько стоит оформление на партию и на серию, какой срок и какие образцы нужны?
+4. Если документ не нужен, дайте, пожалуйста, письменное обоснование.</pre>
+    <button type="button" class="btn" data-copy="m2">Скопировать</button></div>
+  <div class="msg"><h3>Агентству</h3><p>По ответам быстро видно, умеют ли они считать прибыль.</p>
+<pre id="m3">Здравствуйте! Нужен запуск магазина на Wildberries. Товар: [категория], [количество] артикулов, закупка [сумма] ₽, цена продажи [сумма] ₽.
+1. Что именно сделаете за первый месяц и что получу на руки?
+2. Посчитайте прибыль с одной продажи с учётом комиссии, выкупа и рекламы.
+3. Какой рекламный бюджет нужен сверх вашей оплаты?
+4. Кто отвечает за штрафы из-за ваших ошибок? Это будет в договоре?
+5. Будете работать через отдельный доступ пользователя, без моего номера и ключа API?
+6. Дайте контакты двух клиентов в похожей категории.</pre>
+    <button type="button" class="btn" data-copy="m3">Скопировать</button></div>
+</section>
+
+<section id="istochniki">
+  <h2><span class="num">14</span>Что уточнить и источники</h2>
+  <div class="card reveal" style="margin-bottom:16px"><h3>Что не удалось подтвердить</h3><ul class="spec">
+    <li><b>Процент за приём оплаты.</b> Wildberries его не публикует, продавцы называют от 1 до 4%. В расчёте стоит 2,5%.</li>
+    <li><b>Средний выкуп по категориям.</b> Открытой официальной таблицы нет, данные показывает калькулятор в кабинете.</li>
+    <li><b>Плата за приёмку.</b> С 8 декабря 2026 года в части пунктов она появилась, сумму видно при создании поставки. Подготовка короба в пункте выдачи стоит 5 ₽ за штуку.</li>
+    <li><b>Льготы FBS до 31 января 2027 года.</b> Взято из пересказа «Ведомостей», в справке дату я не нашёл.</li>
+    <li><b>Директор-иностранец.</b> Правило о разрешении на работу взято из юридических обзоров, уточните у миграционного юриста.</li></ul></div>
+  <details><summary>Словарь</summary><div><div class="tblwrap" style="margin:0"><table class="tbl"><tbody>
+    <tr><td class="k">FBW, FBS</td><td>товар лежит на складе Wildberries или у вас</td></tr>
+    <tr><td class="k">Выкуп</td><td>доля заказов, которые покупатель забрал</td></tr>
+    <tr><td class="k">КИЗ</td><td>код «Честный знак» на каждой штуке</td></tr>
+    <tr><td class="k">ТН ВЭД</td><td>номер товара в таможенном справочнике, по нему определяют документы</td></tr>
+    <tr><td class="k">УПД</td><td>документ о передаче товара, накладная и акт вместе</td></tr>
+    <tr><td class="k">ЭДО</td><td>обмен документами с электронной подписью</td></tr>
+    <tr><td class="k">МГТ, КГТ, СГТ</td><td>обычный товар, крупный, очень крупный</td></tr>
+    <tr><td class="k">ПВЗ, СЦ</td><td>пункт выдачи, сортировочный центр</td></tr>
+  </tbody></table></div></div></details>
+  <details open><summary>Источники</summary><div><ol class="src">
+    <li>Wildberries, начало: <a href="https://seller.wildberries.ru/instructions/ru/ru/material/wb-partners-site-registration">регистрация и платёж</a>, <a href="https://seller.wildberries.ru/instructions/ru/ru/material/how-to-choose-sales-model">модели продаж</a>, <a href="https://seller.wildberries.ru/instructions/ru/ru/material/how-to-change-the-sellers-information-ru">самозанятые и смена ИНН</a></li>
+    <li>Wildberries, деньги: <a href="https://static-basket-02.wbbasket.ru/vol20/education/instruction/Comission_RU.pdf">таблица комиссий</a>, <a href="https://seller.wildberries.ru/instructions/ru/ru/material/calculating-remuneration-rules-and-fbs-acceptance-procedure">расчёт комиссии</a>, <a href="https://seller.wildberries.ru/instructions/ru/ru/material/logistics-types-and-cost-calculation">доставка</a>, <a href="https://seller.wildberries.ru/instructions/ru/ru/material/storage-of-goods-in-a-warehouse">хранение</a>, <a href="https://seller.wildberries.ru/instructions/ru/ru/material/how-to-transfer-money-to-your-bank-account">вывод денег</a>, <a href="https://seller.wildberries.ru/instructions/ru/ru/material/wb-discount">скидка WB</a></li>
+    <li>Wildberries, риски: <a href="https://seller.wildberries.ru/instructions/ru/ru/material/fines-retentions-and-other-penalties-for-sellers">штрафы</a>, <a href="https://seller.wildberries.ru/instructions/ru/ru/material/item-returns-by-customer-request">возвраты покупателей</a>, <a href="https://seller.wildberries.ru/instructions/ru/ru/material/unrecognized-goods">обезличенный товар</a>, <a href="https://seller.wildberries.ru/instructions/ru/ru/material/certificates-and-conformity-declarations">документы на товар</a>, <a href="https://seller.wildberries.ru/instructions/ru/ru/material/digital-arbitration">цифровой арбитраж</a></li>
+    <li>Wildberries, покупка карточек: <a href="https://seller.wildberries.ru/instructions/ru/ru/material/product-card-exchange">биржа</a>, <a href="https://seller.wildberries.ru/instructions/ru/ru/material/transfering-cards-conditions">перенос</a></li>
+    <li>Налоговая: <a href="https://www.nalog.gov.ru/rn77/ip/interest/reg_ip/petition/">регистрация ИП, в том числе иностранца</a>, <a href="https://www.nalog.gov.ru/rn77/news/activities_fts/16635360/">порог НДС</a>, <a href="https://www.nalog.gov.ru/rn77/taxation/taxes/usn/">УСН</a>, <a href="https://ausn.nalog.gov.ru/">АУСН</a>, <a href="https://npd.nalog.ru/">самозанятые</a></li>
+    <li>Взносы ИП: <a href="https://ekontur.ru/blog/c/news/nalogovye-izmeneniya-dlya-ip-s-2027-goda-vznosy-patent-i-nds-na-usn">суммы 2026 и 2027 годов</a>, <a href="https://kontur.ru/elba/spravka/51755-ip_na_usn_bez_sotrudnikov">вычет из налога</a>. Налог с полной цены: <a href="https://sellerblog.ru/nalogi-na-marketplejsah/">разбор со ссылками на НК</a></li>
+    <li>Иностранцы: <a href="https://buh.ru/articles/predprinimatelskaya-deyatelnost-inostrantsev-v-rf-poryadok-registratsii-i-ogranicheniya.html">ИП с ВНЖ и РВП</a>, <a href="https://vc.ru/id755386/2011353-registratsiya-ooo-s-inostrannym-uchreditelem-v-rossii">участник ООО</a></li>
+    <li>Марка и маркировка: <a href="https://rospatent.gov.ru/ru/activities/dues/table">пошлины Роспатента</a>, <a href="https://markirovka.ru/knowledge/tovarnye-gruppy/legkaya-promishlennost/stoimost-i-oplata-kodov-markirovki-legprom">цена кода «Честный знак»</a></li>
+    <li>Закон о платформах: <a href="https://seller.wildberries.ru/instructions/ru/ru/material/platform-economy-law">объяснение WB</a>, <a href="https://frankmedia.ru/305469">разбор Frank Media</a>. Льготы FBS: <a href="https://redigomarket.com/articles/wildberries-prodlil-lgotnye-tarify/">RedigoMarket со ссылкой на «Ведомости»</a></li>
+  </ol></div></details>
+</section>
+</main>
+<footer class="wrap">Это справочный материал, а не юридическая консультация. Тарифы меняются, перед закупкой сверяйте ставку в кабинете WB Partners.</footer>
+
+<script>
+(function(){
+  /* ставки: официальная таблица КВВ, склад WB / свой склад */
+  var C=[["Кружки",37.5,42],["Футболки, платья, джинсы",43.5,48],["Худи",39.5,44],["Кроссовки",41.5,46],["Рюкзаки",40.5,45],["Кремы",41.5,46],["Шампуни",38,42.5],["Чехлы для телефонов, кабели",38.5,43],["Постельное бельё",38.5,43],["Конструкторы",37.5,42],["Сковороды",36.5,41],["Подушки",31.5,36],["Наушники",30.5,35],["Бутылки для воды",27.5,32],["Смартфоны",25.5,30],["Ноутбуки",23.5,28]];
+  var nf=function(v,d){return v.toLocaleString('ru-RU',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
+  var R=function(v){v=Math.round(v);return (v<0?'−':'')+nf(Math.abs(v))+' ₽'};
+  var $=function(i){return document.getElementById(i)};
+  var val=function(i){var x=parseFloat(String($(i).value).replace(',','.'));return isFinite(x)&&x>0?x:0};
+  var tb=document.querySelector('#comT tbody');
+  C.slice().sort(function(a,b){return b[1]-a[1]}).forEach(function(r){var tr=document.createElement('tr');tr.innerHTML='<td class="k">'+r[0]+'</td><td class="n">'+nf(r[1],1)+'%</td><td class="n">'+nf(r[2],1)+'%</td>';tb.appendChild(tr)});
+  C.forEach(function(r,i){var o=document.createElement('option');o.value=i;o.textContent=r[0];$('pCat').appendChild(o)});
+  var own=document.createElement('option');own.value='x';own.textContent='Другой товар, ставку введу сам';$('pCat').appendChild(own);
+  function base(v){return v<=.2?23:v<=.4?26:v<=.6?29:v<=.8?30:v<=1?32:46+14*(v-1)}
+  function setCom(){var c=$('pCat').value;if(c!=='x')$('pCom').value=C[+c][1+(+$('pMod').value)];profit()}
+  function profit(){
+    var p=val('pPrice'),b=Math.min(100,Math.max(5,val('pBuy')))/100,v=val('pVol'),B=base(v),fbw=$('pMod').value==='0',
+        buy=val('pCost')+val('pPack'),com=p*val('pCom')/100,del=B*1.7/b+B*(1-b)/b,st=fbw?.08*1.7*v*val('pDay'):0,
+        ad=p*(val('pAds')+val('pAcq'))/100,tax=p*val('pTax')/100,m=p-buy-com-del-st-ad-tax;
+    $('pProfit').textContent=R(m);$('pProfit').classList.toggle('neg',m<0);
+    $('pMargin').textContent=p?(m<0?'убыток с каждой продажи':'остаётся с продажи, это '+nf(m/p*100,1)+'% от цены'):'укажите цену';
+    $('pO1').textContent=R(buy);$('pO2').textContent=R(com);$('pO3').textContent=R(del);$('pO4').textContent=R(st);$('pO5').textContent=R(ad);$('pO6').textContent=R(tax);
+    var n=Math.ceil(5e4/m);
+    $('pSay').textContent=m>=1?'Чтобы зарабатывать 50 000 ₽ в месяц, нужно продаж: '+nf(n)+', это '+nf(Math.ceil(n/30))+' в день.':'При таких цифрах товар брать не стоит: поднимите цену, снизьте закупку или возьмите товар меньше по объёму.';
+  }
+  $('pCat').addEventListener('change',setCom);$('pMod').addEventListener('change',setCom);
+  $('pCom').addEventListener('input',function(){$('pCat').value='x';profit()});
+  ['pPrice','pCost','pVol','pBuy','pAds','pTax','pAcq','pDay','pPack'].forEach(function(i){$(i).addEventListener('input',profit)});
+
+  function budget(){
+    var mon=$('bTax').value==='usn'?Math.round(61154/4)+6050:0,g=val('bGoods')+val('bPack'),f=val('bPhoto')+val('bDocs'),a=3*val('bAds'),x=(+$('bHelp').value)+($('bMark').checked?35000:0);
+    $('bTotal').textContent=R(5000+mon+g+f+a+x);$('bMon').textContent=R(mon);$('bG').textContent=R(g);$('bF').textContent=R(f);$('bA').textContent=R(a);$('bX').textContent=R(x);
+  }
+  var P={test:[50000,5000,5000,0,10000,0,false],work:[200000,15000,20000,25000,30000,0,true],help:[200000,15000,20000,25000,30000,80000,true]};
+  var pb=document.querySelectorAll('[data-p]');
+  pb.forEach(function(b){b.addEventListener('click',function(){
+    var v=P[b.dataset.p];['bGoods','bPack','bPhoto','bDocs','bAds','bHelp'].forEach(function(i,k){$(i).value=v[k]});$('bMark').checked=v[6];
+    pb.forEach(function(o){o.setAttribute('aria-pressed',o===b)});budget();
+  })});
+  ['bGoods','bPack','bPhoto','bDocs','bAds','bTax','bHelp','bMark'].forEach(function(i){$(i).addEventListener('input',function(){pb.forEach(function(o){o.setAttribute('aria-pressed','false')});budget()})});
+  setCom();budget();
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var el=$(b.dataset.copy),done=function(ok){b.textContent=ok?'Скопировано':'Выделено, нажмите Ctrl+C';setTimeout(function(){b.textContent='Скопировать'},2200)};
+    var sel=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok)};
+    if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(el.textContent).then(function(){done(true)},sel);else sel();
+  })});
+
+  var links=[].slice.call(document.querySelectorAll('.topnav-inner a')),box=document.querySelector('.topnav-inner'),cur;
+  function spy(){
+    var y=scrollY+90,act=links[0];
+    links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s&&s.offsetTop<=y)act=a});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)act=links[links.length-1];
+    if(act!==cur){cur=act;links.forEach(function(a){a.classList.toggle('active',a===act)});box.scrollLeft=act.offsetLeft-box.offsetLeft-16}
+  }
+  addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+<script type="module">
+const els=[...document.querySelectorAll('.reveal')];
+const show=e=>{e.style.opacity='1'};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setTimeout(()=>els.forEach(e=>{if(getComputedStyle(e).opacity==='0'&&!e.dataset.in)show(e)}),3000);
+if(calm){els.forEach(show)}else{
+  try{
+    const {animate,inView}=await import('https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm');
+    inView('.reveal',a=>{const e=a.target||a;if(e.dataset.in)return;e.dataset.in='1';animate(e,{opacity:[0,1],y:[18,0]},{duration:.45,ease:'easeOut'}).finished?.then(()=>{show(e);e.style.transform=''})},{margin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.btn').forEach(b=>b.addEventListener('pointerdown',()=>animate(b,{scale:[1,.97,1]},{duration:.2})));
+  }catch(err){
+    const io=new IntersectionObserver(r=>r.forEach(x=>{if(x.isIntersecting){x.target.style.transition='opacity .4s';show(x.target);io.unobserve(x.target)}}));
+    els.forEach(e=>io.observe(e));
+  }
+}
+</script>
+</body>
+</html>
+</content>
+</invoke>

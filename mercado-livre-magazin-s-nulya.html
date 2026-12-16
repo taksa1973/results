@@ -42,7 +42,7 @@ h1 span{color:var(--red-t)}
 .tile small{color:var(--label);font-size:13px;display:block;margin-top:4px;line-height:1.45}
 /* чек */
 .check{background:#F5F5F5;color:#111;border-radius:6px 6px 0 0;padding:20px 20px 26px;font-size:14px;position:relative;font-variant-numeric:tabular-nums;
-  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100% repeat-x;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100% repeat-x}
 .check h2{display:block;font-size:15px;color:#111;margin:0 0 2px;font-weight:800}
 .check p{margin:0 0 12px;color:#555;font-size:13px;line-height:1.4}
 .check dl{margin:0;border-top:1px dashed #999}
@@ -144,6 +144,8 @@ footer{padding:36px 0 60px;color:var(--label);font-size:13px}
     <a href="#forma">Форма и налоги</a>
     <a href="#byudzhet">Бюджет</a>
     <a href="#komissii">Комиссии</a>
+    <a href="#mehanika">Механика продажи</a>
+    <a href="#riski">Подводные камни</a>
     <a href="#tovar">Товар</a>
     <a href="#plan">План запуска</a>
     <a href="#gotovyy">Готовый магазин</a>
@@ -161,6 +163,7 @@ footer{padding:36px 0 60px;color:var(--label);font-size:13px}
       <div class="eyebrow">Бразилия · маркетплейс</div>
       <h1>Магазин на Mercado Livre: <span>от компании до первых продаж</span></h1>
       <p class="lead">Кто может открыть компанию, какую форму выбрать, сколько денег нужно на первый этап, что забирает площадка и кому можно отдать работу. Расчёты сделаны для Рио-де-Жанейро, отличия Сан-Паулу указаны отдельно.</p>
+      <p class="lead" style="font-size:15px;margin-top:12px">Такой же разбор для России: <a href="wildberries-magazin-s-nulya.html">магазин на Wildberries</a></p>
     </div>
     <div class="check" role="group" aria-label="Пример расчёта одной продажи">
       <h2>Продажа за R$ 149</h2>
@@ -195,12 +198,12 @@ footer{padding:36px 0 60px;color:var(--label);font-size:13px}
     <div class="card reveal">
       <span class="tag t-bad">Нельзя</span>
       <h3>Купить готовый аккаунт</h3>
-      <p>Условия Mercado Livre прямо запрещают продажу, аренду и передачу аккаунта, за это его закрывают. Законно можно купить только компанию целиком, вместе с её долгами. Такие объявления, которые я нашёл, стоят от R$ 1 млн. Подробности в <a href="#gotovyy">разделе 8</a>.</p>
+      <p>Условия Mercado Livre прямо запрещают продажу, аренду и передачу аккаунта, за это его закрывают. Законно можно купить только компанию целиком, вместе с её долгами. Такие объявления, которые я нашёл, стоят от R$ 1 млн. Подробности в <a href="#gotovyy">разделе 10</a>.</p>
     </div>
     <div class="card reveal">
       <span class="tag t-ok">Можно отдать</span>
       <h3>Запуск под ключ</h3>
-      <p>Компанию открывает онлайн-бухгалтерия, сама услуга открытия бесплатна при годовом обслуживании. Магазин с нуля помогают собрать агентства: нашлись предложения за R$ 3 997 и R$ 6 300. Подробности в <a href="#pomosch">разделе 9</a>.</p>
+      <p>Компанию открывает онлайн-бухгалтерия, сама услуга открытия бесплатна при годовом обслуживании. Магазин с нуля помогают собрать агентства: нашлись предложения за R$ 3 997 и R$ 6 300. Подробности в <a href="#pomosch">разделе 11</a>.</p>
     </div>
     <div class="card reveal">
       <span class="tag t-warn">Решить первым</span>
@@ -219,7 +222,7 @@ footer{padding:36px 0 60px;color:var(--label);font-size:13px}
       <tr><td class="k">Иностранец с ВНЖ Бразилии</td><td><span class="tag t-ok">Да, лучший вариант</span></td><td>CPF (налоговый номер), CRNM (карта резидента), бразильский адрес, аккаунт gov.br. Если карта ещё оформляется, реестр принимает подтверждение поданной заявки вместе с действующим паспортом.</td><td>Simples, от 4%</td></tr>
       <tr><td class="k">Гражданин Бразилии</td><td><span class="tag t-ok">Да</span></td><td>CPF, удостоверение личности, адрес</td><td>Simples, от 4%</td></tr>
       <tr><td class="k">Иностранец, который живёт за границей</td><td><span class="tag t-warn">Да, но дороже</span></td><td>CPF через консульство Бразилии (бесплатно, лично, по записи). Если он же директор, нужна доверенность на представителя в Бразилии: право получать судебные и административные уведомления не меньше чем на 3 года после окончания полномочий.</td><td>Simples запрещён, только общие режимы</td></tr>
-      <tr><td class="k">Компания в другой стране</td><td><span class="tag t-warn">Другая программа</span></td><td>Продажа из-за границы через Global Selling, без бразильской компании. Подробности в <a href="#global">разделе 10</a>.</td><td>По стране компании</td></tr>
+      <tr><td class="k">Компания в другой стране</td><td><span class="tag t-warn">Другая программа</span></td><td>Продажа из-за границы через Global Selling, без бразильской компании. Подробности в <a href="#global">разделе 12</a>.</td><td>По стране компании</td></tr>
       <tr><td class="k">Номинальный владелец, «на знакомого»</td><td><span class="tag t-bad">Нет</span></td><td>Условия Mercado Livre запрещают скрывать, кто на самом деле управляет аккаунтом, и вести через него чужие продажи</td><td>—</td></tr>
     </tbody>
   </table></div>
@@ -382,8 +385,71 @@ footer{padding:36px 0 60px;color:var(--label);font-size:13px}
   <div class="plain"><b>Full для компании из Рио.</b> В справке Mercado Livre была инструкция: продавцам из Рио для Full нужен филиал в Сан-Паулу. Сейчас эта страница не открывается, поэтому правило надо подтвердить в поддержке. Если весь товар сразу поедет на Full, сравните регистрацию в Сан-Паулу: накладную выставляет тот штат, где товар лежит физически.</div>
 </section>
 
+<section id="mehanika">
+  <h2><span class="num">6</span>Как проходит одна продажа</h2>
+  <p class="intro">От заказа до денег на счёте проходит шесть этапов. На каждом можно потерять деньги или репутацию.</p>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:760px">
+    <thead><tr><th>Этап</th><th>Что происходит</th><th>Что делаете вы</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1. Заказ</td><td>Покупатель платит площадке. Комиссия и доставка сразу вычитаются, остаток виден как «a liberar», то есть заморожен.</td><td>Проверяете остаток. Если товар есть в общем каталоге, продавцы соревнуются за первое место в одной карточке.</td></tr>
+      <tr><td class="k">2. Накладная</td><td>Без NF-e этикетка не печатается</td><td>Выставляете накладную и клеите её снаружи посылки</td></tr>
+      <tr><td class="k">3. Отгрузка</td><td>В каждом заказе указан крайний час сдачи</td><td>Сдаёте вовремя не меньше 97% заказов в неделю, иначе пропадает метка «Chegará amanhã» и падают показы</td></tr>
+      <tr><td class="k">4. Доставка</td><td>Посылку взвешивают и измеряют заново</td><td>Указываете честные размеры упаковки: доставку могут пересчитать и для этой продажи, и для следующих</td></tr>
+      <tr><td class="k">5. Деньги</td><td>Открываются через несколько дней после вручения, у новичков позже</td><td>Держите отдельные деньги на вторую закупку</td></tr>
+      <tr><td class="k">6. Возврат</td><td>Новый товар можно вернуть в течение 30 дней после получения, подержанный 5 дней</td><td>Отвечаете на жалобу в тот же день. Пока спор открыт, сумма заморожена.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="grid2">
+    <div class="card reveal"><h3>Кто платит за возврат</h3><ul class="spec">
+      <li><b>Покупатель передумал или не подошло:</b> доставка назад бесплатна для вас, репутация не страдает</li>
+      <li><b>Брак, неполный комплект, другой цвет или модель:</b> платите вы, и это считается жалобой</li>
+      <li><b>В обоих случаях</b> комиссия и доставка исходной продажи возвращаются вам</li></ul>
+      <p><a href="https://www.mercadolivre.com.br/ajuda/3285">Правила возврата</a></p></div>
+    <div class="card reveal"><h3>Что держит зелёную репутацию</h3><ul class="spec">
+      <li><b>Жалобы:</b> не больше 2% продаж, для MercadoLíder 1%</li>
+      <li><b>Отправки с нарушением срока:</b> не больше 10% за 60 дней, для MercadoLíder 6%</li>
+      <li><b>Цена ошибки:</b> при жёлтой репутации доставка дороже, при оранжевой и красной скидки нет совсем</li></ul>
+      <p><a href="https://vendedores.mercadolivre.com.br/nota/por-que-a-reputacao-do-vendedor-e-importante">Как считают репутацию</a></p></div>
+  </div>
+</section>
+
+<section id="riski">
+  <h2><span class="num">7</span>Подводные камни</h2>
+  <p class="intro">Здесь то, что чаще всего съедает прибыль или закрывает магазин. Правила взяты из условий и справки площадки.</p>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:820px">
+    <thead><tr><th>Ситуация</th><th>Чем грозит</th><th>Как избежать</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Не ответили на жалобу</td><td>Через 48 часов без ответа спор закрывают, деньги уходят покупателю, репутация падает</td><td>Отвечать в тот же день. Частичный возврат без отправки товара, предложенный за первые 48 часов, репутацию не портит.</td></tr>
+      <tr><td class="k">Вернули чужой или сломанный товар</td><td>Теряете и товар, и деньги</td><td>Снимать распаковку на видео и жаловаться с фото не позже 3 рабочих дней. Если товар был на Full, оспорить проверку можно 60 рабочих дней.</td></tr>
+      <tr><td class="k">Брак на складе Full</td><td>Не забрали за 30 дней — товар утилизируют за ваш счёт</td><td>Раз в неделю проверять раздел возвратов</td></tr>
+      <tr><td class="k">Товар залежался на Full</td><td>После 4 месяцев начинается ежемесячный сбор с каждой штуки, таблица ниже</td><td>Отправлять запас на 1–2 месяца продаж</td></tr>
+      <tr><td class="k">Чужой бренд в объявлении</td><td>Объявление ставят на паузу сразу после жалобы правообладателя, за повторы закрывают аккаунт</td><td>Не писать в названии «tipo», «similar», «igual a». Свои фото и тексты. Хранить накладные поставщика.</td></tr>
+      <tr><td class="k">Закрытые бренды</td><td>Новые товары части марок разрешены только авторизованным продавцам</td><td>До закупки попробовать создать черновик объявления</td></tr>
+      <tr><td class="k">Переписка в WhatsApp</td><td>Общение вне площадки запрещено до конца защиты покупки, телефон в объявлении ведёт к паузе</td><td>Писать только во встроенных сообщениях</td></tr>
+      <tr><td class="k">Второй аккаунт</td><td>Площадка может удержать деньги. После блокировки заново регистрироваться нельзя.</td><td>Одна компания, один аккаунт, сотрудникам отдельный доступ</td></tr>
+      <tr><td class="k">Налоговый долг</td><td>Mercado Livre вправе списать его с вашего счёта и закрыть магазин</td><td>Платить DAS вовремя, накладная на каждую продажу</td></tr>
+      <tr><td class="k">Закупка в другом штате</td><td>Часть штатов берёт ICMS вперёд, даже с компаний на Simples. Для некоторых товаров налог уже заплачен производителем (ICMS-ST), и его легко заплатить дважды.</td><td>До первой закупки показать бухгалтеру код товара NCM и штат поставщика</td></tr>
+      <tr><td class="k">Вы стали заметным продавцом</td><td>Площадка может потребовать цены не хуже, чем в других каналах, или предложить продавать товар ей самой. При отказе вправе закрыть аккаунт.</td><td>Не держать весь бизнес на одной площадке</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub-h">Сбор за залежавшийся товар на Full, за штуку в месяц</h3>
+  <div class="tblwrap reveal"><table class="tbl" style="min-width:560px">
+    <thead><tr><th>Размер</th><th class="n">4–6 месяцев</th><th class="n">6–12 месяцев</th><th class="n">больше года</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Маленький, до 12 × 15 × 25 см</td><td class="n">R$ 1,00</td><td class="n">R$ 12,00</td><td class="n">R$ 28,00</td></tr>
+      <tr><td class="k">Средний, до 28 × 36 × 51 см</td><td class="n">R$ 2,00</td><td class="n">R$ 15,90</td><td class="n">R$ 35,00</td></tr>
+      <tr><td class="k">Большой, до 60 × 60 × 70 см</td><td class="n">R$ 6,00</td><td class="n">R$ 40,00</td><td class="n">R$ 92,00</td></tr>
+      <tr><td class="k">Ещё больше или тяжелее 18 кг</td><td class="n">R$ 8,00</td><td class="n">R$ 52,00</td><td class="n">R$ 145,00</td></tr>
+    </tbody>
+  </table></div>
+  <p class="intro" style="font-size:14px">Этот сбор добавляется к обычному хранению. Для товаров супермаркета он начинается уже после 2 месяцев. <a href="https://www.mercadolivre.com.br/ajuda/15731">Официальная таблица</a></p>
+  <div class="note"><b>Простой пример потерь.</b> Отправили на Full 100 маленьких товаров с закупкой по R$ 60, за полгода продали 40. Остальные 60 штук заморозили R$ 3 600, а с седьмого месяца стоят ещё R$ 720 каждый месяц. Поэтому первая партия должна быть маленькой.</div>
+</section>
+
 <section id="tovar">
-  <h2><span class="num">6</span>Что можно продавать</h2>
+  <h2><span class="num">8</span>Что можно продавать</h2>
   <p class="intro">Первая партия проще всего из Бразилии: у местного оптовика товар уже растаможен и приходит с накладной, которую вы ставите на приход.</p>
   <div class="grid3">
     <div class="card reveal"><span class="tag t-ok">Проще всего</span><h3>Товары без сертификата</h3><p>Проверьте у бухгалтера код товара и налог штата, у поставщика запросите накладную. Своя марка снижает конкуренцию в одной карточке, но требует штрихкодов и товарного знака.</p></div>
@@ -394,7 +460,7 @@ footer{padding:36px 0 60px;color:var(--label);font-size:13px}
 </section>
 
 <section id="plan">
-  <h2><span class="num">7</span>План запуска по шагам</h2>
+  <h2><span class="num">9</span>План запуска по шагам</h2>
   <p class="intro">По этим шагам от решения до первых продаж выходит примерно два-три месяца. Больше всего времени занимает открытие компании.</p>
   <ol class="steps">
     <li class="reveal"><i>1</i><h3>Выбрать товар и посчитать прибыль</h3><span class="when">1–2 недели, до любых платежей</span><p>Возьмите 3–5 товаров, найдите их цены на площадке и прогоните через калькулятор. Оставьте те, где после всех вычетов остаётся хотя бы 20%. Проверьте, нужен ли сертификат.</p></li>
@@ -412,7 +478,7 @@ footer{padding:36px 0 60px;color:var(--label);font-size:13px}
 </section>
 
 <section id="gotovyy">
-  <h2><span class="num">8</span>Можно ли купить готовый магазин</h2>
+  <h2><span class="num">10</span>Можно ли купить готовый магазин</h2>
   <div class="note"><b>Аккаунт продать нельзя.</b> Цитата из условий в редакции от 9 декабря 2026 года: «A conta é pessoal, única e intransferível… expressamente proibida sua venda, aluguel, locação, cessão temporária ou definitiva». То есть аккаунт личный и непередаваемый, а продажа, аренда и любая уступка запрещены. Наказание там же: блокировка или немедленное закрытие. <a href="https://www.mercadolivre.com.br/ajuda/991">Условия Mercado Livre</a></div>
   <p class="intro"><b>Что остаётся.</b> Можно купить доли в компании, которой принадлежит аккаунт. Владелец аккаунта, то есть CNPJ, при этом не меняется, меняются участник и директор. Прямого разрешения или запрета на такую сделку в условиях я не нашёл, поэтому письменный ответ поддержки нужен до оплаты.</p>
   <h3 class="sub-h">Сколько просят продавцы</h3>
@@ -443,7 +509,7 @@ footer{padding:36px 0 60px;color:var(--label);font-size:13px}
 </section>
 
 <section id="pomosch">
-  <h2><span class="num">9</span>Кто помогает с открытием</h2>
+  <h2><span class="num">11</span>Кто помогает с открытием</h2>
   <h3 class="sub-h" style="margin-top:8px">Компания и бухгалтерия</h3>
   <p class="intro">Обеих Mercado Livre сам называет партнёрами по открытию CNPJ.</p>
   <div class="grid2">
@@ -466,7 +532,7 @@ footer{padding:36px 0 60px;color:var(--label);font-size:13px}
 </section>
 
 <section id="global">
-  <h2><span class="num">10</span>Продавать без компании в Бразилии</h2>
+  <h2><span class="num">12</span>Продавать без компании в Бразилии</h2>
   <p class="intro"><a href="https://global-selling.mercadolibre.com/landing/about">Global Selling</a> позволяет иностранной компании продавать в Бразилию, Мексику, Чили, Колумбию, Аргентину, Уругвай и Перу с одного аккаунта.</p>
   <div class="grid2">
     <div class="card reveal"><h3>Условия для Бразилии</h3><ul class="spec">
@@ -480,7 +546,7 @@ footer{padding:36px 0 60px;color:var(--label);font-size:13px}
 </section>
 
 <section id="soobscheniya">
-  <h2><span class="num">11</span>Готовые сообщения</h2>
+  <h2><span class="num">13</span>Готовые сообщения</h2>
   <p class="intro">Скопируйте и вставьте свои данные вместо текста в скобках.</p>
   <div class="msg"><h3>Бухгалтерии</h3><p>Спрашиваем цену, срок и всё, что зависит от статуса владельца.</p>
 <pre id="m1">Olá! Quero abrir uma LTDA de um único sócio no Rio de Janeiro para vender produtos no Mercado Livre, no Simples Nacional.
@@ -512,7 +578,7 @@ Preciso da resposta por escrito, por favor.</pre>
 </section>
 
 <section id="istochniki">
-  <h2><span class="num">12</span>Что уточнить и источники</h2>
+  <h2><span class="num">14</span>Что уточнить и источники</h2>
   <div class="card reveal" style="margin-bottom:16px"><h3>Что не удалось подтвердить</h3><ul class="spec">
     <li><b>Сбор мэрии Рио.</b> R$ 1 200 — оценка бухгалтерии, официальной таблицы я не нашёл.</li>
     <li><b>CRNM при проверке директора.</b> Mercado Livre называет RG или CNH, про карту иностранца там не написано.</li>
@@ -532,7 +598,8 @@ Preciso da resposta por escrito, por favor.</pre>
     <tr><td class="k">ICMS</td><td>налог штата на продажу товара</td></tr>
   </tbody></table></div></div></details>
   <details open><summary>Источники</summary><div><ol class="src">
-    <li>Mercado Livre: <a href="https://www.mercadolivre.com.br/ajuda/870">комиссии</a>, <a href="https://www.mercadolivre.com.br/ajuda/40538">доставка</a>, <a href="https://www.mercadolivre.com.br/ajuda/4726">Flex</a>, <a href="https://www.mercadolivre.com.br/ajuda/24253">хранение Full</a>, <a href="https://www.mercadolivre.com.br/ajuda/22737">рассрочка Premium</a>, <a href="https://www.mercadolivre.com.br/ajuda/864">MercadoLíder</a>, <a href="https://www.mercadolivre.com.br/ajuda/991">условия</a>, <a href="https://www.mercadolivre.com.br/ajuda/25781">доступ сотрудникам</a></li>
+    <li>Mercado Livre: <a href="https://www.mercadolivre.com.br/ajuda/870">комиссии</a>, <a href="https://www.mercadolivre.com.br/ajuda/40538">доставка</a>, <a href="https://www.mercadolivre.com.br/ajuda/4726">Flex</a>, <a href="https://www.mercadolivre.com.br/ajuda/24253">хранение Full</a>, <a href="https://www.mercadolivre.com.br/ajuda/22737">рассрочка Premium</a>, <a href="https://www.mercadolivre.com.br/ajuda/864">MercadoLíder</a>, <a href="https://www.mercadolivre.com.br/ajuda/991">условия</a>, <a href="https://www.mercadolivre.com.br/ajuda/25781">доступ сотрудникам</a>, <a href="https://www.mercadolivre.com.br/ajuda/3285">возвраты</a>, <a href="https://www.mercadolivre.com.br/ajuda/15731">залежавшийся товар</a>, <a href="https://www.mercadolivre.com.br/ajuda/23050">правила для продавцов</a></li>
+    <li>Споры и репутация: <a href="https://vendedores.mercadolivre.com.br/nota/como-gerenciar-reclamacoes-apos-a-entrega">жалобы</a>, <a href="https://vendedores.mercadolivre.com.br/nota/a-infracao-de-propriedade-intelectual-pode-afetar-sua-conta">чужие бренды</a>, <a href="https://vendedores.mercadolivre.com.br/nota/por-que-a-reputacao-do-vendedor-e-importante">репутация</a>. ICMS при закупке в другом штате: <a href="https://www.escaleicontabil.com.br/blog/difal-ecommerce-como-calcular">разбор бухгалтерии</a></li>
     <li>Mercado Livre продавцам: <a href="https://vendedores.mercadolivre.com.br/nota/como-validar-passo-a-passo-a-identidade-da-sua-empresa">регистрация компании</a>, <a href="https://vendedores.mercadolivre.com.br/nota/abra-sua-empresa-e-utilize-os-servicos-de-envios-do-mercado-livre">открытие CNPJ и партнёры</a>, <a href="https://vendedores.mercadolivre.com.br/nota/como-ser-mei-microempreendedor-individual">ограничения MEI</a>, <a href="https://www.mercadolivre.com.br/emitir-nota-fiscal/">накладные</a></li>
     <li>Законы: <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm">LC 123/2006</a> (Simples, статьи 3, 17, 18-A), <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp238.htm">LC 238/2026</a> (новые лимиты MEI), <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp155.htm">LC 155/2016</a> (ставки), <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm">Lei 15.270/2025</a> (дивиденды)</li>
     <li>Регистрация LTDA и иностранцы: <a href="https://goias.gov.br/juceg/wp-content/uploads/sites/42/2021/09/AnexoIVLtdanovondice28dez2022-ef9.pdf">руководство DREI, приложение IV к IN 81</a></li>
