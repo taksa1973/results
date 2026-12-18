@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-17T12:35:24.447388+00:00",
+  "ts": "2026-12-18T12:09:47.737287+00:00",
   "findings": {
     "Borrow A Boat Turkey": {
       "url": "https://www.borrowaboat.com/en-us/c/turkey/",
@@ -13,14 +13,10 @@
   },
   "errors": {
     "Sailo Turkey catamarans": "http_403",
-    "Navigare Yachting Turkey": "http_403",
     "Rotaneta Gocek catamaran": "http_502",
     "Rotaneta home": "http_502",
-    "Yachtico Turkey catamarans": "http_403",
-    "Yachtico Turkey all sailing": "http_403",
-    "Yachtico Turkey full catalog": "http_403",
+    "Boataround Turkey": "http_405",
     "Yacht-Rent Turkey": "http_403",
-    "GuletCharter.org fleet": "request_error: ConnectTimeout: HTTPSConnectionPool(host='guletcharter.org', port=443): Max retries exceeded with url: /gulet-fleet/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='guletcharter.org', port=443) at 0x7e4742daf1d0>, 'Connection to guletcharter.org timed out. (connect timeout=30)'))",
     "GuletYacht.net": "http_403"
   }
 }
