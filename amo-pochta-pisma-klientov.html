@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Письма клиентов в amoCRM: где их видеть и как не пропустить срок ответа</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="description" content="Инструкция для менеджеров neoved: где в amoCRM видны письма клиентов, какие уведомления включить, как писать клиенту, чтобы ответы попадали в сделку, распорядок проверки почты и что не освобождает от штрафа по SLA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js-anim')</script>
+<style>
+:root{
+  --bg:#F5F5F7;--card:#FFFFFF;--sub:#F5F5F7;--line:#E8E8ED;--line2:#D2D2D7;
+  --ink:#1D1D1F;--muted:#424245;--label:#6E6E73;
+  --blue:#0071E3;--blue-d:#0059C4;--blue-t:#E8F2FF;
+  --green:#1B7433;--green-t:#E7F7EB;--orange:#A84F00;--orange-t:#FFF1E4;--red:#B42318;--red-t:#FDECEA;
+  --purple:#6F36A3;--purple-t:#F4ECFC;--teal:#0B6E63;--teal-t:#E4F7F4;--indigo:#4343B5;--indigo-t:#EEEEFD;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(420px 300px at 88% 60px,rgba(91,91,246,.16),transparent 70%) no-repeat,radial-gradient(520px 360px at 58% 0,rgba(10,123,255,.15),transparent 70%) no-repeat,radial-gradient(460px 340px at 10% 0,rgba(214,64,159,.12),transparent 70%) no-repeat,var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"calt","kern"}
+a{color:var(--blue-d);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+nav.topnav{position:sticky;top:0;z-index:40;background:rgba(245,245,247,.86);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:1080px;margin:0 auto;padding:0 18px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.topnav-inner::-webkit-scrollbar{display:none}
+.topnav-inner a{flex:none;color:var(--muted);padding:14px 11px;font-size:14px;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+.topnav-inner a:hover{color:var(--ink);text-decoration:none}
+.topnav-inner a.active{color:var(--ink);border-bottom-color:var(--blue)}
+header.hero{padding:60px 18px 28px}
+.eyebrow{color:var(--blue-d);font-size:15px;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.4vw,54px);line-height:1.06;margin:10px 0 16px;font-weight:800;letter-spacing:-.035em;max-width:900px}
+.lead{color:var(--muted);max-width:820px;font-size:18px;line-height:1.55;margin:0;font-weight:500;letter-spacing:-.01em}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.tile{background:var(--card);border-radius:20px;padding:18px 18px 16px;min-width:0}
+.tile b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile small{display:block;color:var(--label);font-size:13.5px;line-height:1.4;margin-top:4px}
+section.wrap{padding:44px 18px 6px;scroll-margin-top:60px}
+.sh{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--t);color:var(--c)}
+.ic svg{width:20px;height:20px}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0;font-weight:700;letter-spacing:-.03em}
+h3{font-size:19px;line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
+p{margin:0 0 12px}
+.plain{background:var(--card);border-radius:20px;padding:20px 22px;margin:0 0 14px;color:var(--muted)}
+.plain b{color:var(--ink)}
+.plain ul{margin:8px 0 0;padding-left:20px}
+.plain li{margin:4px 0}
+.plain p:last-child{margin-bottom:0}
+.note{background:var(--blue-t);border-radius:18px;padding:16px 20px;color:#1D3557;margin:0 0 14px}
+.note b{color:var(--blue-d)}
+.note.warn{background:var(--orange-t);color:#4A2A00}
+.note.warn b{color:var(--orange)}
+.note.bad{background:var(--red-t);color:#5A1410}
+.note.bad b{color:var(--red)}
+/* где видно письмо */
+.where{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.pl{background:var(--card);border-radius:20px;padding:18px 20px;min-width:0;transition:transform .2s ease,box-shadow .2s ease}
+.pl:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.pl .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
+.pl h3{margin:0;font-size:18px}
+.pl p{margin:0;color:var(--muted);font-size:15px}
+.pl.main{box-shadow:0 0 0 2px var(--green)}
+.pl.main:hover{box-shadow:0 0 0 2px var(--green),0 10px 30px rgba(0,0,0,.06)}
+.tag{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:-.005em;white-space:nowrap}
+.tag svg{width:13px;height:13px}
+.t-ok{background:var(--green-t);color:var(--green)}
+.t-warn{background:var(--orange-t);color:var(--orange)}
+.t-no{background:var(--red-t);color:var(--red)}
+/* шаги */
+ol.reg{list-style:none;margin:0;padding:0;counter-reset:r}
+ol.reg>li{counter-increment:r;background:var(--card);border-radius:20px;padding:18px 20px 18px 66px;margin:0 0 10px;position:relative;color:var(--muted)}
+ol.reg>li::before{content:counter(r);position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:50%;background:var(--t,var(--orange-t));color:var(--c,var(--orange));font-weight:800;display:grid;place-items:center;font-size:15px}
+ol.reg>li .when{display:inline-block;font-size:12.5px;font-weight:700;color:var(--c,var(--orange));background:var(--t,var(--orange-t));border-radius:999px;padding:2px 10px;margin-bottom:6px;font-variant-numeric:tabular-nums}
+ol.reg>li b{color:var(--ink)}
+ol.reg>li ul{margin:6px 0 0;padding-left:20px}
+ol.reg>li li{margin:3px 0}
+ol.reg>li p{margin:4px 0 0}
+.path{display:inline;background:var(--sub);border-radius:8px;padding:1px 7px;color:var(--ink);font-weight:600;font-size:14.5px;white-space:normal}
+/* чек-лист */
+.chk{background:var(--card);border-radius:22px;padding:18px 20px;margin:0 0 14px}
+.chk h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.chk h3 span{font-size:13px;color:var(--label);font-weight:600;font-variant-numeric:tabular-nums}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-top:1px solid var(--line);cursor:pointer;color:var(--muted);font-size:15px;line-height:1.5;min-height:44px}
+.chk label:first-of-type{border-top:0}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line2);margin:1px 0 0;display:grid;place-items:center;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.chk input:checked{background:var(--green);border-color:var(--green)}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk input:checked+span{color:var(--label)}
+.chk input:checked+span b{color:var(--label)}
+.chk label b{color:var(--ink)}
+.chk label i{display:block;font-style:normal;color:var(--label);font-size:14px;margin-top:2px}
+/* две колонки */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+.col{background:var(--card);border-radius:20px;padding:20px 22px;min-width:0}
+.col h3{display:flex;align-items:center;gap:8px}
+.col h3 svg{width:20px;height:20px;flex:none}
+.col.ok h3{color:var(--green)}
+.col.no h3{color:var(--red)}
+.col ul{margin:6px 0 0;padding:0;list-style:none}
+.col li{position:relative;padding:8px 0 8px 26px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.col li:first-child{border-top:0}
+.col li::before{content:"";position:absolute;left:4px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.col.ok li{--dot:var(--green)}
+.col.no li{--dot:var(--red)}
+.col li b{color:var(--ink)}
+/* текст для копирования */
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 10px;color:var(--ink);font:15px/1.6 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;cursor:pointer;border:0;font-family:inherit;transition:background .2s ease,transform .15s ease}
+.btn:hover{background:var(--blue-d);text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--card);color:var(--blue-d)}
+.btn.ghost:hover{background:var(--line)}
+footer{color:var(--label);font-size:13px;padding:34px 18px 50px;line-height:1.6}
+footer a{color:var(--label);text-decoration:underline;text-decoration-color:var(--line2)}
+.reveal{opacity:1}
+.js-anim .reveal{opacity:0}
+@media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}.where,.grid2{grid-template-columns:1fr}}
+@media (max-width:480px){.tiles{grid-template-columns:1fr}.tile b{font-size:26px}ol.reg>li{padding:16px 16px 16px 58px}ol.reg>li::before{left:14px}.pl .top{flex-direction:column;gap:6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js-anim .reveal{opacity:1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#gde">Перейти к содержанию</a>
+
+<nav class="topnav" aria-label="Разделы">
+  <div class="topnav-inner">
+    <a href="#gde">Где видно письмо</a>
+    <a href="#nastroit">Настроить один раз</a>
+    <a href="#pisat">Как писать клиенту</a>
+    <a href="#den">Распорядок дня</a>
+    <a href="#otvet">Ответ и штраф</a>
+    <a href="#rukovoditel">Руководителю</a>
+    <a href="#oznakomlen">Ознакомлен</a>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">neoved · amoCRM · регламент SLA, п. 1</div>
+  <h1>Письма клиентов в amoCRM: где их видеть и как не пропустить срок</h1>
+  <p class="lead">Письмо клиента — такое же обращение, как сообщение в Telegram или WhatsApp: ответ нужен за 30 рабочих минут. Но живут письма не там, где чаты: в imBox их нет, и в центре уведомлений тоже. Здесь описано, где их искать, что настроить один раз и как проверять почту в течение дня.</p>
+  <div class="tiles">
+    <div class="tile"><b>30 мин</b><small>рабочих на ответ на письмо, как в мессенджерах; рабочее время пн–пт 08:00–18:00 МСК</small></div>
+    <div class="tile"><b>08:30</b><small>срок по письмам, пришедшим после 18:00, ночью или в выходные</small></div>
+    <div class="tile"><b>0 писем</b><small>в imBox и в центре уведомлений: оба показывают чаты, а не почту</small></div>
+    <div class="tile"><b>10–20 мин</b><small>с такой задержкой amoCRM забирает письма из ящика, поэтому почта нужна и на телефоне</small></div>
+  </div>
+</header>
+
+<main>
+<section id="gde" class="wrap">
+  <div class="sh reveal"><span class="ic" style="--t:var(--blue-t);--c:var(--blue-d)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><h2>Где видно письмо клиента</h2></div>
+  <div class="note bad reveal"><b>Пустой imBox и тихий центр уведомлений не значат, что писем нет.</b> Почту проверяют в разделе «Почта» amoCRM и в почтовом приложении на телефоне.</div>
+  <div class="where">
+    <article class="pl main reveal">
+      <div class="top"><h3>Раздел «Почта» в левом меню</h3><span class="tag t-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Видно всё</span></div>
+      <p>Все письма вашего рабочего ящика. Красная цифра на значке — сколько писем не прочитано. <b>Главное место для работы с почтой в amoCRM.</b></p>
+    </article>
+    <article class="pl main reveal">
+      <div class="top"><h3>Zoho Mail на телефоне</h3><span class="tag t-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Видно первым</span></div>
+      <p>Ящики @neoved.io работают на Zoho, поэтому письмо сначала приходит туда, а уже потом его подтягивает amoCRM. Уведомление о новом письме придёт на телефон без задержки amoCRM.</p>
+    </article>
+    <article class="pl reveal">
+      <div class="top"><h3>Карточка контакта</h3><span class="tag t-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Видно</span></div>
+      <p>Вся переписка с адресом клиента, в том числе письма, которые не попали в сделку.</p>
+    </article>
+    <article class="pl reveal">
+      <div class="top"><h3>Карточка сделки</h3><span class="tag t-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Не всегда</span></div>
+      <p>Только если переписка привязана к сделке, то есть письмо клиенту ушло из карточки сделки. Если первое письмо отправлено из почтовой программы, ответ клиента ляжет только в карточку контакта. Подробнее — в разделе <a href="#pisat">«Как писать клиенту»</a>.</p>
+    </article>
+    <article class="pl reveal">
+      <div class="top"><h3>Мобильное приложение amoCRM</h3><span class="tag t-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Не всегда</span></div>
+      <p>Присылает уведомление об ответе на письмо только в переписке, привязанной к сделке, и только если уведомления включены в профиле amoCRM и в настройках телефона.</p>
+    </article>
+    <article class="pl reveal">
+      <div class="top"><h3>imBox</h3><span class="tag t-no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Писем нет</span></div>
+      <p>Раздел для чатов: Telegram, WhatsApp, чат сайта. Письма туда не попадают, сколько бы их ни пришло.</p>
+    </article>
+    <article class="pl reveal">
+      <div class="top"><h3>Центр уведомлений (значок внизу слева)</h3><span class="tag t-no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Писем нет</span></div>
+      <p>Показывает сообщения чатов, задачи, внутренние и системные уведомления и новые заявки «Неразобранного». Личный ящик менеджера заявок не создаёт, поэтому письмо клиента здесь не появится.</p>
+    </article>
+  </div>
+</section>
+
+<section id="nastroit" class="wrap">
+  <div class="sh reveal"><span class="ic" style="--t:var(--green-t);--c:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><h2>Настроить один раз</h2></div>
+  <p class="reveal" style="color:var(--muted);max-width:820px">Около десяти минут. Отметки на этой странице сохраняются в вашем браузере. После настройки отправьте руководителю скриншоты и текст из раздела <a href="#oznakomlen">«Ознакомлен»</a>.</p>
+  <div class="chk reveal" data-list="set">
+    <h3>Уведомления о письмах <span data-count></span></h3>
+    <label><input type="checkbox"><span><b>Zoho Mail на телефоне.</b> Установите приложение Zoho Mail (iOS или Android), войдите в рабочий ящик и включите уведомления о новых письмах: в настройках приложения и в настройках телефона. Уведомление должно приходить на каждое письмо во «Входящих».</span></label>
+    <label><input type="checkbox"><span><b>Профиль amoCRM.</b> <span class="path">Аватар в левом верхнем углу → «Профиль» → уведомления</span>. Отметьте все события во всех колонках: почта, браузер, мобильные.</span></label>
+    <label><input type="checkbox"><span><b>Уведомления браузера.</b> На вкладке neoved.amocrm.ru нажмите значок слева от адреса → «Уведомления» → «Разрешить».</span></label>
+    <label><input type="checkbox"><span><b>Мобильное приложение amoCRM.</b> Установите приложение, войдите под своей учётной записью и разрешите ему уведомления в настройках телефона.</span></label>
+    <label><input type="checkbox"><span><b>Ящик подключён к amoCRM.</b> Откройте раздел «Почта»: рабочий ящик на месте, ошибок подключения нет, свежие письма видны.<i>Если ящик отвалился (сменили пароль, включили двухфакторную защиту), письма перестают приходить в amoCRM. Сразу скажите руководителю.</i></span></label>
+    <label><input type="checkbox"><span><b>Проверка.</b> Попросите коллегу отправить письмо на ваш рабочий адрес. Уведомление Zoho Mail пришло на телефон, а через 10–20 минут письмо появилось в разделе «Почта» amoCRM.</span></label>
+  </div>
+  <div class="btns reveal"><button class="btn ghost" type="button" id="reset">Сбросить отметки</button></div>
+</section>
+
+<section id="pisat" class="wrap">
+  <div class="sh reveal"><span class="ic" style="--t:var(--purple-t);--c:var(--purple)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><h2>Как писать клиенту, чтобы ответы попадали в сделку</h2></div>
+  <ol class="reg" style="--t:var(--purple-t);--c:var(--purple)">
+    <li class="reveal"><b>Первое письмо клиенту отправляйте из карточки сделки.</b> Внизу ленты сделки переключите поле ввода на «E-mail» и выберите адрес клиента. Тогда переписка привязана к сделке: ответ клиента появится в ленте сделки, и мобильное приложение amoCRM пришлёт уведомление.</li>
+    <li class="reveal"><b>Не начинайте переписку из Zoho Mail или другой почтовой программы.</b> Такое письмо amoCRM привяжет только к контакту. Ответ клиента тоже ляжет в карточку контакта: в сделке его не будет, уведомления от приложения amoCRM не придёт. Срок ответа при этом всё равно идёт.</li>
+    <li class="reveal"><b>Не меняйте тему письма в переписке.</b> amoCRM собирает письма в одну цепочку по адресу клиента и теме. Новая тема — новая цепочка, и её придётся заново искать.</li>
+  </ol>
+</section>
+
+<section id="den" class="wrap">
+  <div class="sh reveal"><span class="ic" style="--t:var(--orange-t);--c:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><h2>Распорядок дня</h2></div>
+  <ol class="reg">
+    <li class="reveal"><span class="when">08:00 МСК</span><br><b>Начало дня — сначала почта.</b> Откройте раздел «Почта» → «Входящие» и ответьте на всё, что пришло после 18:00, ночью или в выходные. Срок по таким письмам — <b>08:30</b>: письмо, пришедшее в 23:34, должно получить ответ до 08:30 утра.</li>
+    <li class="reveal"><span class="when">08:00–18:00 МСК</span><br><b>Каждое уведомление о письме клиента — в работу сразу.</b> На ответ 30 рабочих минут с того времени, которое amoCRM показывает у письма в ленте. Уходите на встречу или долгий звонок — сначала проверьте «Входящие».</li>
+    <li class="reveal"><span class="when">17:30–18:00 МСК</span><br><b>Письмо, пришедшее в конце дня,</b> переносит остаток срока на утро: пришло в 17:45 — 15 минут сегодня до 18:00 и ещё 15 минут с 08:00, то есть ответ нужен до 08:15.</li>
+    <li class="reveal"><span class="when">до 18:00 МСК</span><br><b>Конец дня.</b> В разделе «Почта» не должно остаться непрочитанных писем клиентов.</li>
+  </ol>
+</section>
+
+<section id="otvet" class="wrap">
+  <div class="sh reveal"><span class="ic" style="--t:var(--red-t);--c:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg></span><h2>Что считается ответом и что не освобождает от штрафа</h2></div>
+  <div class="grid2">
+    <div class="col ok reveal">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ответом засчитывается</h3>
+      <ul>
+        <li><b>Письмо клиенту</b> в той же переписке.</li>
+        <li><b>Письмо</b> тому же клиенту в другой переписке.</li>
+        <li><b>Сообщение</b> клиенту в мессенджере.</li>
+        <li><b>Звонок</b> клиенту.</li>
+      </ul>
+      <p style="margin:12px 0 0;color:var(--label);font-size:14px">Всё это — в течение 30 рабочих минут с момента письма.</p>
+    </div>
+    <div class="col no reveal">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Не уважительная причина</h3>
+      <ul>
+        <li>«Письма не было в imBox».</li>
+        <li>«Не пришло уведомление в amoCRM».</li>
+        <li>«Письмо легло в контакт, а не в сделку».</li>
+        <li>«Не заметил среди других писем».</li>
+        <li>«Не настроил уведомления».</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note warn reveal"><b>Уважительная причина одна:</b> встреча или звонок с клиентом дольше 30 минут. Её подтверждает руководитель, он же снимает флажок «Опоздание» в сделке.</div>
+</section>
+
+<section id="rukovoditel" class="wrap">
+  <div class="sh reveal"><span class="ic" style="--t:var(--teal-t);--c:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><h2>Руководителю: как разобрать «я не видел письма»</h2></div>
+  <ol class="reg" style="--t:var(--teal-t);--c:var(--teal)">
+    <li class="reveal"><b>Время письма и срок</b> уже записаны в примечании о нарушении в сделке: когда пришло письмо, когда истёк срок, был ли ответ к этому моменту.</li>
+    <li class="reveal"><b>Письма нет в ленте сделки?</b> Откройте карточку контакта. Если переписка привязана только к контакту, значит, первое письмо менеджер отправил не из сделки (раздел <a href="#pisat">«Как писать клиенту»</a>). Письмо при этом было и в разделе «Почта» менеджера, и в его Zoho Mail.</li>
+    <li class="reveal"><b>Настройки и подтверждение.</b> Сверьтесь с присланными скриншотами и текстом из раздела <a href="#oznakomlen">«Ознакомлен»</a>. Если менеджер их не прислал или уведомления не настроил, это нарушение этой инструкции, а не уважительная причина.</li>
+  </ol>
+</section>
+
+<section id="oznakomlen" class="wrap">
+  <div class="sh reveal"><span class="ic" style="--t:var(--indigo-t);--c:var(--indigo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><h2>Ознакомлен</h2></div>
+  <p class="reveal" style="color:var(--muted);max-width:820px">Скопируйте текст, впишите имя и дату и отправьте руководителю вместе с двумя скриншотами: уведомления в профиле amoCRM и уведомления Zoho Mail в настройках телефона.</p>
+  <div class="msg reveal" id="ack">Ознакомлен(а) с инструкцией «Письма клиентов в amoCRM».
+Уведомления настроены: Zoho Mail на телефоне, профиль amoCRM (почта, браузер, мобильные), браузер, мобильное приложение amoCRM. Тестовое письмо пришло и появилось в разделе «Почта».
+Письма клиентам начинаю из карточки сделки.
+Понимаю, что отсутствие письма в imBox или в уведомлениях amoCRM не освобождает от штрафа за опоздание с ответом.
+Имя: ____________   Дата: ____________</div>
+  <div class="btns reveal"><button class="btn" type="button" data-copy="ack">Скопировать текст</button></div>
+</section>
+</main>
+
+<footer class="wrap">Справка amoCRM: <a href="https://www.amocrm.ru/support/profile_notifications/notification_tools/" target="_blank" rel="noopener">центр уведомлений</a> · <a href="https://www.amocrm.ru/support/communications/imbox/" target="_blank" rel="noopener">imBox</a> · <a href="https://www.amocrm.ru/support/mobile_apps/notifications_app/" target="_blank" rel="noopener">уведомления приложения</a> · <a href="https://www.amocrm.ru/support/email/personal_mail/" target="_blank" rel="noopener">личный ящик</a> · <a href="https://www.amocrm.ru/support/email/connect_email/" target="_blank" rel="noopener">подключение почты</a> · <a href="https://www.amocrm.ru/support/email/chain_letter_the_logic_group/" target="_blank" rel="noopener">цепочки писем</a> · <a href="https://www.amocrm.ru/support/tasks/setting_reminder_of_tasks/" target="_blank" rel="noopener">каналы уведомлений</a>. Приложение почты: <a href="https://www.zoho.com/mail/mobile/" target="_blank" rel="noopener">Zoho Mail для iOS и Android</a>.</footer>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.topnav-inner a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){var y=window.scrollY+90,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('active',i===cur)})}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-copy'));if(!el)return;var txt=el.innerText;
+    function ok(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать текст'},2000)}
+    function fb(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok()}catch(e){}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else{fb()}
+  })});
+  var KEY='amo-pochta-chk-v1',st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function count(box){var all=box.querySelectorAll('input'),n=0;all.forEach(function(i){if(i.checked)n++});box.querySelector('[data-count]').textContent=n+' из '+all.length}
+  document.querySelectorAll('.chk').forEach(function(box){
+    var id=box.getAttribute('data-list');
+    box.querySelectorAll('input').forEach(function(inp,i){
+      var k=id+i;inp.checked=!!st[k];
+      inp.addEventListener('change',function(){st[k]=inp.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}count(box)});
+    });count(box);
+  });
+  document.getElementById('reset').addEventListener('click',function(){st={};try{localStorage.removeItem(KEY)}catch(e){}document.querySelectorAll('.chk input').forEach(function(i){i.checked=false});document.querySelectorAll('.chk').forEach(count)});
+  function showAll(){document.querySelectorAll('.reveal').forEach(function(el){el.style.opacity=1})}
+  setTimeout(showAll,3000);
+  if(!('IntersectionObserver' in window)){showAll();return}
+  window.__fallbackIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.style.transition='opacity .5s ease, transform .5s ease';e.target.style.opacity=1;window.__fallbackIO.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){window.__fallbackIO.observe(el)});
+})();
+</script>
+<script type="module">
+try{
+  const { animate, inView, stagger } = await import("https://cdn.jsdelivr.net/npm/motion@11/+esm");
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.__fallbackIO) window.__fallbackIO.disconnect();
+    const target = (arg) => (arg && arg.target) || arg;
+    inView('.reveal', (arg) => { const el = target(arg); animate(el, { opacity: [0, 1], y: [18, 0] }, { duration: 0.5, ease: [0.22, 1, 0.36, 1] }); }, { margin: '0px 0px -8% 0px' });
+    animate('.tile', { opacity: [0, 1], y: [12, 0] }, { delay: stagger(0.06), duration: 0.45 });
+  }
+}catch(e){document.querySelectorAll('.reveal').forEach(el=>el.style.opacity=1)}
+</script>
+</body>
+</html>
