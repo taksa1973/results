@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Онбординг ассистента: чаты, YouGile, срочность и регламенты</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="description" content="Онбординг нового ассистента: общий и личный чат, время ответа, путь задачи по этапам YouGile, срочность 1, 3, 7, 30, еженедельный созвон и все регламенты отдела.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js-anim')</script>
+<style>
+:root{
+  --bg:#F5F5F7;--card:#FFFFFF;--sub:#F5F5F7;--line:#E8E8ED;--line2:#D2D2D7;
+  --ink:#1D1D1F;--muted:#424245;--label:#6E6E73;
+  --blue:#0071E3;--blue-d:#0059C4;--blue-t:#E8F2FF;
+  --green:#1B7433;--green-t:#E7F7EB;
+  --orange:#A84F00;--orange-t:#FFF1E4;
+  --red:#B42318;--red-t:#FDECEA;
+  --purple:#5B3CC4;--purple-t:#F0EBFF;
+  --teal:#0B6E78;--teal-t:#E2F5F6;
+  --gray:#48484A;--gray-t:#ECECF0;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(440px 300px at 88% 40px,rgba(91,60,196,.13),transparent 70%) no-repeat,
+  radial-gradient(560px 360px at 55% 0,rgba(10,123,255,.14),transparent 70%) no-repeat,
+  radial-gradient(460px 340px at 10% 0,rgba(18,181,203,.15),transparent 70%) no-repeat,
+  var(--bg);
+  color:var(--ink);font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+a{color:var(--blue-d);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+nav.topnav{position:sticky;top:0;z-index:40;background:rgba(245,245,247,.86);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:1080px;margin:0 auto;padding:0 18px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.topnav-inner::-webkit-scrollbar{display:none}
+.topnav-inner a{flex:none;color:var(--muted);padding:14px 11px;font-size:14px;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s ease,border-color .2s ease}
+.topnav-inner a:hover{color:var(--ink);text-decoration:none}
+.topnav-inner a.active{color:var(--ink);border-bottom-color:var(--blue)}
+header.hero{padding:60px 0 28px}
+.eyebrow{color:var(--blue-d);font-size:15px;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.4vw,54px);line-height:1.06;margin:10px 0 16px;font-weight:800;letter-spacing:-.035em}
+.lead{color:var(--muted);max-width:820px;font-size:18px;line-height:1.55;margin:0;font-weight:500;letter-spacing:-.01em}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.tile{background:var(--card);border-radius:20px;padding:18px 18px 16px;min-width:0}
+.tile b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile small{display:block;color:var(--label);font-size:13.5px;line-height:1.4;margin-top:4px}
+section{padding:46px 0 6px;scroll-margin-top:60px}
+.sh{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--t);color:var(--c)}
+.ic svg{width:20px;height:20px}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0;font-weight:700;letter-spacing:-.03em}
+h3{font-size:19px;line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
+p{margin:0 0 12px}
+.plain{background:var(--card);border-radius:20px;padding:20px 22px;margin:0 0 14px;color:var(--muted)}
+.plain b{color:var(--ink)}
+.plain ul{margin:8px 0 0;padding-left:20px}
+.plain li{margin:6px 0}
+.plain p:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 14px}
+.card{background:var(--card);border-radius:22px;padding:20px;min-width:0;color:var(--muted);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.07)}
+.card b{color:var(--ink)}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:18px}
+.card li{margin:5px 0}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;margin:0 6px 8px 0;letter-spacing:-.005em;white-space:nowrap}
+.t-go{background:var(--green-t);color:var(--green)}
+.t-stop{background:var(--orange-t);color:var(--orange)}
+.t-end{background:var(--gray-t);color:var(--gray)}
+.t-blue{background:var(--blue-t);color:var(--blue-d)}
+.note{background:var(--blue-t);border-radius:18px;padding:16px 20px;color:#1D3557;margin:0 0 14px}
+.note b{color:var(--blue-d)}
+.note.warn{background:var(--orange-t);color:#4A2A00}
+.note.warn b{color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;cursor:pointer;border:0;font-family:inherit;transition:background .2s ease,transform .15s ease}
+.btn:hover{background:var(--blue-d);text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+
+/* чек-лист */
+.chk{background:var(--card);border-radius:22px;padding:18px 20px}
+.chk h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.chk h3 span{font-size:13px;color:var(--label);font-weight:600;font-variant-numeric:tabular-nums}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:11px 4px;border-top:1px solid var(--line);cursor:pointer;color:var(--muted);font-size:15.5px;line-height:1.45;min-height:44px}
+.chk label:first-of-type{border-top:0}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line2);margin:1px 0 0;display:grid;place-items:center;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.chk input:checked{background:var(--green);border-color:var(--green)}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk input:checked+span{color:var(--label);text-decoration:line-through;text-decoration-color:var(--line2)}
+.chk label b{color:var(--ink)}
+
+/* время ответа */
+.big{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--c);margin:0 0 6px}
+.big small{font-size:18px;font-weight:700;letter-spacing:-.01em;margin-left:4px}
+
+/* воронка */
+.flow{display:flex;align-items:stretch;gap:8px;margin:0 0 12px}
+.fs{flex:1 1 0;background:var(--card);border-radius:18px;padding:14px 14px 13px;min-width:0;position:relative}
+.fs .k{font-size:12px;font-weight:700;color:var(--label);font-variant-numeric:tabular-nums}
+.fs .nm{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink);margin:2px 0 3px}
+.fs p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.4}
+.fs.end{background:linear-gradient(180deg,#fff, #F7F7FA)}
+.arr{flex:none;align-self:center;color:var(--line2)}
+.arr svg{width:18px;height:18px;display:block}
+.side{background:var(--card);border-radius:20px;padding:16px 18px;margin:0 0 14px}
+.side .cap{font-size:13.5px;font-weight:600;color:var(--orange);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.side .cap svg{width:16px;height:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--orange-t);color:#5A2D00;border-radius:12px;padding:8px 12px;font-size:14.5px;font-weight:600}
+.chip.z{background:var(--purple-t);color:var(--purple)}
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.stg{background:var(--card);border-radius:20px;padding:16px 18px;color:var(--muted);font-size:15px;min-width:0}
+.stg .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:0 0 6px}
+.stg .top b{font-size:17px;color:var(--ink);letter-spacing:-.02em}
+.stg .top .tag{margin:0}
+.stg p{margin:0}
+.stg p+p{margin-top:6px}
+
+/* срочность */
+.pr{background:var(--card);border-radius:22px;padding:20px;min-width:0;display:flex;flex-direction:column}
+.pr .num{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:30px;font-weight:800;letter-spacing:-.03em;background:var(--t);color:var(--c);margin:0 0 12px;font-variant-numeric:tabular-nums}
+.pr h3{margin:0 0 10px}
+.pr dl{margin:0;display:grid;gap:8px}
+.pr dl div{background:var(--sub);border-radius:12px;padding:9px 12px}
+.pr dt{font-size:12.5px;font-weight:600;color:var(--label)}
+.pr dd{margin:0;font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.pr .def{margin-top:10px}
+
+/* созвон */
+.call{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;margin:0 0 14px}
+.cal{background:var(--card);border-radius:22px;padding:22px;text-align:left}
+.cal .d{font-size:15px;font-weight:700;color:var(--teal);margin:0 0 2px}
+.cal .t{font-size:56px;font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.cal .z{color:var(--label);font-size:14.5px;margin-top:8px}
+
+/* регламенты */
+.rhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 14px}
+.search{flex:1 1 280px;position:relative}
+.search input{width:100%;min-height:46px;border:1px solid var(--line2);border-radius:14px;padding:11px 14px 11px 42px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--label)}
+.search label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.found{color:var(--label);font-size:14px;margin:-4px 0 12px;min-height:20px}
+.rg{background:var(--card);border-radius:22px;padding:18px 20px 8px;margin:0 0 12px}
+.rg h3{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.rg h3 .ic{width:30px;height:30px;border-radius:9px}
+.rg h3 .ic svg{width:17px;height:17px}
+.rg h3 span.c{margin-left:auto;font-size:13px;color:var(--label);font-weight:600}
+.rg ol{list-style:none;margin:0;padding:0}
+.rg li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line);color:var(--muted);font-size:15.5px}
+.rg li:first-child{border-top:0}
+.rg li .pn{font-size:13px;font-weight:700;color:var(--c);background:var(--t);border-radius:8px;height:26px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.rg li ul{margin:6px 0 0;padding-left:18px}
+.rg li ul li{display:list-item;padding:2px 0;border:0;font-size:15px}
+.rg li .ex{display:block;margin-top:6px;background:var(--sub);border-radius:12px;padding:9px 12px;font-size:14.5px}
+.rg li b{color:var(--ink)}
+.rg[hidden],.rg li[hidden]{display:none}
+.pre{font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.015em;line-height:1.45}
+footer{color:var(--label);font-size:13px;padding:34px 18px 54px;text-align:center}
+.reveal{opacity:1}
+.js-anim .reveal{opacity:0}
+.js-anim .reveal.fb{transition:opacity .5s ease,transform .5s ease}
+@media (max-width:900px){.tiles,.grid4{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}.flow{flex-direction:column}.arr{transform:rotate(90deg)}.call{grid-template-columns:1fr}}
+@media (max-width:700px){.grid2,.stages{grid-template-columns:1fr}}
+@media (max-width:480px){.tiles,.grid4{grid-template-columns:1fr}.tile b{font-size:26px}.rg li{grid-template-columns:44px minmax(0,1fr)}.cal .t{font-size:48px}.big{font-size:38px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js-anim .reveal{opacity:1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<nav class="topnav" aria-label="Разделы">
+  <div class="topnav-inner">
+    <a href="#start">Первый день</a>
+    <a href="#chaty">Чаты</a>
+    <a href="#otvet">Время ответа</a>
+    <a href="#yougile">YouGile</a>
+    <a href="#srochnost">Срочность</a>
+    <a href="#sozvon">Созвон</a>
+    <a href="#reglamenty">Регламенты</a>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+<header class="hero">
+  <div class="eyebrow">Отдел ассистентов · онбординг</div>
+  <h1>Добро пожаловать в&nbsp;отдел</h1>
+  <p class="lead">Здесь всё, что нужно на старте: где появляются задачи, как быстро отвечать, как вести карточку в YouGile по этапам, что значат метки 1, 3, 7, 30, когда созвон и полный список регламентов.</p>
+  <div class="tiles">
+    <div class="tile reveal"><b>15 мин</b><small>норма ответа на сообщение руководителя в чате</small></div>
+    <div class="tile reveal"><b>5 мин</b><small>если в сообщении «срочно», «горит» или «asap»</small></div>
+    <div class="tile reveal"><b>1 · 3 · 7 · 30</b><small>срочность задачи: сутки, 2–3 дня, неделя, месяц</small></div>
+    <div class="tile reveal"><b>Вт 18:00</b><small>еженедельный созвон отдела, по Москве</small></div>
+  </div>
+</header>
+
+<!-- ============ ПЕРВЫЙ ДЕНЬ ============ -->
+<section id="start">
+  <div class="sh"><span class="ic" style="--t:var(--blue-t);--c:var(--blue-d)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><h2>Первый день</h2></div>
+  <div class="grid2">
+    <div class="chk reveal" id="checklist">
+      <h3>Чек-лист <span id="chkcount">0 из 6</span></h3>
+      <label><input type="checkbox" data-k="c1"><span><b>Вступить в общий чат отдела.</b> В нём появляются задачи и идёт вся рабочая переписка.</span></label>
+      <label><input type="checkbox" data-k="c2"><span><b>Получить личный чат с руководителем.</b> Его откроют отдельно.</span></label>
+      <label><input type="checkbox" data-k="c3"><span><b>Получить доступ в YouGile</b> и открыть доску «Задачи ассистентов».</span></label>
+      <label><input type="checkbox" data-k="c4"><span><b>Прочитать регламенты</b> внизу этой страницы целиком и получить доступ к таблице с ними.</span></label>
+      <label><input type="checkbox" data-k="c5"><span><b>Получить рабочую почту и ассистентские аккаунты.</b> Рабочие аккаунты заводятся только на рабочую почту, писать по задачам можно только с ассистентских аккаунтов (п. 48, 51).</span></label>
+      <label><input type="checkbox" data-k="c6"><span><b>Поставить в календарь созвон:</b> каждый вторник в 18:00 по Москве.</span></label>
+    </div>
+    <div>
+      <div class="plain reveal">
+        <h3>Кто есть кто</h3>
+        <p><b>Руководитель</b> — человек, для которого работает отдел. В регламентах он же <b>предприниматель</b>: это одно и то же лицо.</p>
+        <p><b>Руководитель отдела</b> ставит задачи, проверяет работу и ведёт еженедельные созвоны. Задачи ставит и сам руководитель.</p>
+      </div>
+      <div class="note reveal"><b>Главное правило отдела.</b> У предпринимателя три ресурса: время, деньги, статус. Задача ассистента — экономить первые два и сохранять третий.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЧАТЫ ============ -->
+<section id="chaty">
+  <div class="sh"><span class="ic" style="--t:var(--green-t);--c:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h2>Два чата</h2></div>
+  <div class="grid2">
+    <div class="card reveal">
+      <span class="tag t-go">для всего отдела</span>
+      <h3>Общий чат</h3>
+      <p>Сюда приходят задачи: сообщением с пометкой <b>#Задача</b> или через бота, который сразу создаёт карточку в YouGile. Здесь же вопросы по задачам и общие обсуждения.</p>
+      <p>В чате работает бот отдела: он засекает, как быстро отвечают на сообщения, и напоминает о тех, что остались без ответа.</p>
+    </div>
+    <div class="card reveal">
+      <span class="tag t-blue">один на один</span>
+      <h3>Личный чат с руководителем</h3>
+      <p>Отдельный чат для поручений и вопросов один на один. Задачи из него ведутся так же, как из общего: карточка в YouGile, срочность, этапы.</p>
+      <p>Личный Telegram-аккаунт руководителя никому не показывать и не пересылать без его согласия (п. 33).</p>
+    </div>
+  </div>
+  <div class="note reveal"><b>Как принять задачу из чата.</b> Заведи её в YouGile, если карточки ещё нет, и ответь в чате «+» или поставь реакцию — это знак, что задача записана (п. 21, 22).</div>
+</section>
+
+<!-- ============ ВРЕМЯ ОТВЕТА ============ -->
+<section id="otvet">
+  <div class="sh"><span class="ic" style="--t:var(--orange-t);--c:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><h2>Время ответа в чате</h2></div>
+  <div class="grid3">
+    <div class="card reveal" style="--c:var(--ink)"><div class="big">15<small>мин</small></div><b>Обычное сообщение</b><p>Норма ответа на сообщение руководителя или руководителя отдела.</p></div>
+    <div class="card reveal" style="--c:var(--red)"><div class="big">5<small>мин</small></div><b>Срочное</b><p>Если в сообщении есть «срочно», «срочное», «горит» или «asap».</p></div>
+    <div class="card reveal" style="--c:var(--orange)"><div class="big">30<small>мин</small></div><b>Напоминание</b><p>Через столько минут тишины бот сам напишет в чат, что вопрос висит без ответа.</p></div>
+  </div>
+  <div class="plain reveal">
+    <h3>Как засчитывается ответ</h3>
+    <ul>
+      <li><b>Ответ — это твоё сообщение, «+» или реакция</b> под сообщением. Сначала дай знать, что принял, результат — потом.</li>
+      <li><b>Отметили нескольких — отвечает каждый.</b> Реакция коллеги твой ответ не закрывает.</li>
+      <li><b>Время засекается в будни с 9:00 до 22:00 по Москве.</b> Вне этого окна таймера нет, но если на тебе задача, где нужна связь, будь на связи и доступен для звонка (п. 1).</li>
+      <li><b>Ждёшь ответа от руководителя</b> — напоминай каждый день, чтобы задача не стояла (п. 28).</li>
+      <li><b>Не успеваешь или не справляешься</b> — скажи сразу и коротко, что будешь делать (п. 9, 10).</li>
+      <li><b>Пиши коротко и по делу</b>, без длинных голосовых (п. 5). Вопросы задавай так, чтобы на них можно было ответить «да» или «нет» (п. 3).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ YOUGILE ============ -->
+<section id="yougile">
+  <div class="sh"><span class="ic" style="--t:var(--purple-t);--c:var(--purple)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><h2>YouGile: путь задачи</h2></div>
+  <p class="reveal" style="color:var(--muted);max-width:820px">Все задачи живут на доске <b style="color:var(--ink)">«Задачи ассистентов»</b>. Каждое продвижение отписывай в чате карточки: по этапам должно быть видно, что сейчас происходит с задачей.</p>
+
+  <div class="flow reveal" aria-label="Основной путь задачи">
+    <div class="fs st"><div class="k">1</div><div class="nm">Добавлена</div><p>новая задача</p></div>
+    <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <div class="fs st"><div class="k">2</div><div class="nm">Принята</div><p>понятна, вопросов нет</p></div>
+    <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <div class="fs st"><div class="k">3</div><div class="nm">В работе</div><p>делаешь, срок идёт</p></div>
+    <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <div class="fs st"><div class="k">4</div><div class="nm">На проверке</div><p>результат сдан</p></div>
+    <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <div class="fs end st"><div class="k">5</div><div class="nm">Завершена или База данных</div><p>задача закрыта</p></div>
+  </div>
+  <div class="side reveal">
+    <div class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>Боковые этапы: срок на паузе</div>
+    <div class="chips"><span class="chip">Блокер</span><span class="chip">В ожидании</span><span class="chip">Требуется ответ руководителя</span><span class="chip">Доставка</span><span class="chip">На контроле</span><span class="chip">«На потом»</span><span class="chip z">Заеб — отдельная колонка</span></div>
+  </div>
+
+  <div class="stages">
+    <div class="stg reveal"><div class="top"><b>Добавлена</b><span class="tag t-go">срок идёт</span></div>
+      <p>Новая задача. Карточку создаёт бот из чата или руководитель. Пришла сообщением, а карточки нет — заведи сам: название, стикер «Приоритет», размер S, M, L или XL по ощущению (п. 22). Без стикера приоритета срок не поставится.</p>
+      <p>В чат карточки бот пишет бриф: пункты регламентов, которые относятся к этой задаче.</p></div>
+    <div class="stg reveal"><div class="top"><b>Принята</b><span class="tag t-go">срок идёт</span></div>
+      <p>Задача понятна, информации хватает, вопросов нет. Перенос сюда и есть принятие, нормы по времени — в разделе «Срочность». Берёшь в работу сразу — переноси прямо в «В&nbsp;работе», это тоже засчитывается как принятие.</p></div>
+    <div class="stg reveal"><div class="top"><b>В работе</b><span class="tag t-go">срок идёт</span></div>
+      <p>Ты делаешь задачу. Больше трёх задач в работу не бери, чтобы не было расфокуса (п. 15).</p></div>
+    <div class="stg reveal"><div class="top"><b>Блокер</b><span class="tag t-stop">срок стоит</span></div>
+      <p>Чего-то не хватает или что-то мешает. В чате карточки обязательно напиши, в чём блокер и какие есть варианты решения.</p></div>
+    <div class="stg reveal"><div class="top"><b>В ожидании</b><span class="tag t-stop">срок стоит</span></div>
+      <p>Ждём третью сторону: ответ клиники, продавца, сервиса, подтверждение брони.</p></div>
+    <div class="stg reveal"><div class="top"><b>Требуется ответ руководителя</b><span class="tag t-stop">срок стоит</span></div>
+      <p>Дальше без ответа руководителя не сдвинуться. Время здесь против тебя не идёт. О вопросе напоминай каждый день (п. 28).</p></div>
+    <div class="stg reveal"><div class="top"><b>Доставка</b><span class="tag t-blue">работа сдана</span></div>
+      <p>Заказ сделан, ждём посылку. Работа считается сданной в момент переноса сюда. Посылка пришла, но непонятно, где лежит, — уточни точное место (п. 23).</p></div>
+    <div class="stg reveal"><div class="top"><b>На контроле</b><span class="tag t-stop">срок стоит</span></div>
+      <p>Задачи-наблюдения: следить за выходом новинки, появлением в продаже, ценой, свободными слотами.</p></div>
+    <div class="stg reveal"><div class="top"><b>«На потом»</b><span class="tag t-stop">срок стоит</span></div>
+      <p>Отложенные задачи, к которым вернёмся позже.</p></div>
+    <div class="stg reveal"><div class="top"><b>На проверке</b><span class="tag t-stop">срок стоит</span></div>
+      <p>Результат готов: в чате карточки итог, ссылки и файлы. Проверяет руководитель отдела. Если задачу вернули в работу, это возврат.</p></div>
+    <div class="stg reveal"><div class="top"><b>Завершена</b><span class="tag t-end">закрыта</span></div>
+      <p>Задача закрыта, информация из неё больше не понадобится.</p></div>
+    <div class="stg reveal"><div class="top"><b>База данных</b><span class="tag t-end">закрыта</span></div>
+      <p>Задача закрыта, а в ней полезная информация на будущее. Это архив, где нужное быстро находится. Считается таким же закрытием, как «Завершена».</p></div>
+    <div class="stg reveal" style="grid-column:1/-1"><div class="top"><b>Заеб</b><span class="tag" style="background:var(--purple-t);color:var(--purple)">отдельная колонка</span></div>
+      <p>То, что регулярно мешает руководителю в быту. Цель — найти решение, после которого проблема больше не возвращается.</p></div>
+  </div>
+
+  <div class="grid2">
+    <div class="note reveal"><b>Пауза не обнуляет срок.</b> Уходит задача на боковой этап — срок замирает, остаток запоминается. Вернул в «В&nbsp;работе» — отсчёт идёт с остатка. Срок 3 дня, день отработал, ушёл в «Блокер»: после возврата до срока снова 2 дня.</div>
+    <div class="note warn reveal"><b>Срок вышел — руководитель отдела спросит причину.</b> Если задача упёрлась не в тебя, она должна стоять на своём этапе: «Блокер», «В ожидании» и так далее. Откаты назад по воронке, например из «На проверке» обратно в «В&nbsp;работе», тоже учитываются; заход в «Требуется ответ руководителя» откатом не считается.</div>
+  </div>
+</section>
+
+<!-- ============ СРОЧНОСТЬ ============ -->
+<section id="srochnost">
+  <div class="sh"><span class="ic" style="--t:var(--red-t);--c:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><h2>Срочность 1 · 3 · 7 · 30</h2></div>
+  <p class="reveal" style="color:var(--muted);max-width:820px">Срочность ставится стикером <b style="color:var(--ink)">«Приоритет»</b> в карточке. Не указана — значит <b style="color:var(--ink)">3</b> (п. 11, 22). Срок по срочности бот ставит в карточку сам.</p>
+  <div class="grid4">
+    <div class="pr reveal" style="--t:var(--red-t);--c:var(--red)"><div class="num">1</div><h3>В течение суток</h3>
+      <dl><div><dt>Принять</dt><dd>за 2 рабочих часа</dd></div><div><dt>Срок</dt><dd>1 рабочий день от постановки</dd></div></dl></div>
+    <div class="pr reveal" style="--t:var(--orange-t);--c:var(--orange)"><div class="num">3</div><h3>За 2–3 дня</h3>
+      <dl><div><dt>Принять</dt><dd>за 12 рабочих часов</dd></div><div><dt>Срок</dt><dd>3 рабочих дня от постановки</dd></div></dl>
+      <div class="def"><span class="tag t-blue">по умолчанию</span></div></div>
+    <div class="pr reveal" style="--t:var(--blue-t);--c:var(--blue-d)"><div class="num">7</div><h3>В течение недели</h3>
+      <dl><div><dt>Принять</dt><dd>за 24 рабочих часа</dd></div><div><dt>Срок</dt><dd>7 рабочих дней от постановки</dd></div></dl></div>
+    <div class="pr reveal" style="--t:var(--gray-t);--c:var(--gray)"><div class="num">30</div><h3>В течение месяца</h3>
+      <dl><div><dt>Принять</dt><dd>когда берёшь в работу</dd></div><div><dt>Срок</dt><dd>5 рабочих дней с момента взятия в работу</dd></div></dl></div>
+  </div>
+  <div class="grid2">
+    <div class="plain reveal">
+      <h3>Что такое рабочее время</h3>
+      <p>Для сроков считаются будни с <b>9:00 до 18:00 по Москве</b>, ночь и выходные не считаются. Задача, поставленная в пятницу в 23:00, начинает отсчёт в понедельник в 9:00: с меткой 1 её нужно принять до 11:00 понедельника.</p>
+      <p>Пример срока: метка 3, задача поставлена в понедельник в 19:37 — срок в четверг в 18:00.</p>
+    </div>
+    <div class="plain reveal">
+      <h3>Из регламента</h3>
+      <p>Все задачи берутся в работу в течение дня после выдачи, срочные — в течение нескольких часов (п. 21).</p>
+      <p>Метка 30 — очередь на свободное время: пока задача лежит в «Добавлена», срока у неё нет и просрочить её нельзя.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ СОЗВОН ============ -->
+<section id="sozvon">
+  <div class="sh"><span class="ic" style="--t:var(--teal-t);--c:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span><h2>Еженедельный созвон</h2></div>
+  <div class="call">
+    <div class="cal reveal"><div class="d">Каждый вторник</div><div class="t">18:00</div><div class="z">по Москве · раз в неделю · весь отдел</div></div>
+    <div class="plain reveal" style="margin:0">
+      <h3>Как проходит</h3>
+      <ul>
+        <li><b>Коротко по каждой своей задаче:</b> что сделано, что мешает, что нужно от руководителя.</li>
+        <li><b>Калибруем размер задач:</b> если размер в карточке выбран неверно, поправим на созвоне (п. 22).</li>
+        <li><b>Не получается быть</b> — скажи сразу (п. 9) и пришли краткий отчёт по своим задачам (п. 12).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ РЕГЛАМЕНТЫ ============ -->
+<section id="reglamenty">
+  <div class="sh"><span class="ic" style="--t:var(--gray-t);--c:var(--gray)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><h2>Регламенты</h2></div>
+  <div class="plain reveal">
+    <p class="pre">У предпринимателя есть три важных ресурса: время, деньги, статус. Задачи ассистента при выполнении экономят первое и второе и сохраняют третье.</p>
+    <p>Ниже все 64 пункта, разложенные по темам. Номера совпадают с таблицей регламентов, на них ссылаются брифы бота в карточках.</p>
+    <a class="btn" href="https://docs.google.com/spreadsheets/d/1EUlU2MflxXIEFN-NbeucIWtXg9TMJYl_lXsYSP2kndE/edit#gid=1383863373" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Таблица с регламентами</a>
+    <p style="margin:10px 0 0;font-size:14px;color:var(--label)">Таблица открывается после того, как тебе выдадут к ней доступ.</p>
+  </div>
+  <div class="rhead">
+    <div class="search"><label for="q">Поиск по регламентам</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" type="search" placeholder="Например: билеты, доставка, анализы" autocomplete="off"></div>
+  </div>
+  <div class="found" id="found" aria-live="polite"></div>
+
+  <div class="rg reveal" style="--t:var(--blue-t);--c:var(--blue-d)">
+    <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Работа с руководителем<span class="c"></span></h3>
+    <ol>
+      <li><span class="pn">1</span><span>Всегда быть на связи и доступным для звонка, если на тебе задача, где нужен контакт.</span></li>
+      <li><span class="pn">2</span><span>Звонить самому предпринимателю можно, только если прямо сейчас он теряет один из ресурсов.</span></li>
+      <li><span class="pn">3</span><span>Вопросы, когда это возможно, задавать на «да» и «нет».<span class="ex">Вместо «Какую программу мероприятий вам составить в поездке?» лучше спросить «Вам больше нравится активный отдых и много перемещений?»</span></span></li>
+      <li><span class="pn">4</span><span>Задача ассистента — максимально разгрузить предпринимателя. Поэтому при выполнении задач проводить максимально глубокий анализ и учитывать мелочи, а не полагаться на предпринимателя.<span class="ex">Вместо «Какую квартиру вам бронировать?» можно сказать: «Я составил список важных параметров квартир при съёме, пообщавшись с людьми, которые часто ездят по миру, собрал подходящие варианты и оформил в таблицу со всеми параметрами для каждой квартиры. Вот ссылка. В даты поездки там всю неделю будет дождь, возможно, стоит учесть в гардеробе. Есть ли у вас правки?»</span><span class="ex">После сдачи результата ты должен быть уверен, что сделал всё, чтобы задача была выполнена на отлично. Если сделал всё возможное, но уверенности нет, лучше сразу уточнить свои вопросы у предпринимателя.</span></span></li>
+      <li><span class="pn">5</span><span>Доносить мысли собранно и чётко. Не записывать долгие голосовые и не писать очень длинные сообщения.<span class="ex">Правило из книги «Пиши, сокращай»: если слово можно убрать из текста и смысл не поменяется — его нужно убрать.</span></span></li>
+      <li><span class="pn">6</span><span>Если на твой вопрос может ответить не только предприниматель и ты это знаешь, задай вопрос этому человеку.<span class="ex">Тебя соединили с кем-то для решения задачи, и появился вопрос. Если на него может ответить новый контакт, спроси его — так сохранится время предпринимателя.</span></span></li>
+      <li><span class="pn">8</span><span>Главное для предпринимателя — доверие. Если у тебя есть договорённости, их обязательно исполнять.</span></li>
+      <li><span class="pn">9</span><span>Не успеваешь со встречей, задачей или договорённостью — говори об этом сразу. Иначе предприниматель потеряет ресурсы, рассчитывая, что всё будет вовремя.</span></li>
+      <li><span class="pn">10</span><span>Не справляешься с задачей — сразу дай знать и кратко опиши, что сделаешь, чтобы исправить ситуацию сейчас или выполнить следующую такую задачу.</span></li>
+      <li><span class="pn">28</span><span>Если от предпринимателя нужен ответ, а на запрос его не было, напоминать ежедневно, чтобы процесс не стоял на месте.</span></li>
+    </ol>
+  </div>
+
+  <div class="rg reveal" style="--t:var(--purple-t);--c:var(--purple)">
+    <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>Задачи и YouGile<span class="c"></span></h3>
+    <ol>
+      <li><span class="pn">11</span><span>Все задачи имеют срочность 1, 3, 7 или 30.<ul><li>1 — выполнить в течение суток;</li><li>3 — в течение 2–3 дней;</li><li>7 — в течение недели;</li><li>30 — в течение месяца.</li></ul>По умолчанию срочность каждой задачи — 3, если не указано другое.</span></li>
+      <li><span class="pn">12</span><span>Если не можешь быть на еженедельном созвоне, отправь краткий отчёт по своим задачам.</span></li>
+      <li><span class="pn">15</span><span>Не брать больше трёх задач, чтобы не было расфокуса.</span></li>
+      <li><span class="pn">21</span><span>На каждую задачу ответить «+» или поставить реакцию, когда записал её в YouGile. Все задачи должны быть взяты в работу в течение дня после выдачи, срочные — в течение нескольких часов.</span></li>
+      <li><span class="pn">22</span><span>Взятые задачи должны быть занесены в YouGile. Если у задачи не указана срочность, по умолчанию ставится 3. Уровень сложности ставишь по своему ощущению; если выбрал неверно, откалибруемся на еженедельном созвоне.</span></li>
+    </ol>
+  </div>
+
+  <div class="rg reveal" style="--t:var(--red-t);--c:var(--red)">
+    <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Личные данные, аккаунты, деньги<span class="c"></span></h3>
+    <ol>
+      <li><span class="pn">14</span><span>Личные данные предпринимателя (имя и фамилию, паспортные данные, адрес, номер телефона) вводить только после того, как он подтвердил, что в этом конкретном месте их можно использовать.</span></li>
+      <li><span class="pn">16</span><span>Для задач, где нужны личные данные, заранее уточнять перечень нужных документов и передавать эту информацию предпринимателю.</span></li>
+      <li><span class="pn">30</span><span>Если где-либо нужно вводить данные загранпаспорта, уточнять, какой загранпаспорт использовать.</span></li>
+      <li><span class="pn">33</span><span>Показывать личный аккаунт руководителя в Telegram строго запрещено — только после его согласования.</span></li>
+      <li><span class="pn">36</span><span>Ничего не оформлять на имя руководителя — только билеты или отели, либо если руководитель лично попросил.</span></li>
+      <li><span class="pn">48</span><span>Все рабочие аккаунты создаются на рабочую почту, вход — по логину и паролю.</span></li>
+      <li><span class="pn">51</span><span>Писать по задачам предпринимателя на почту, в Telegram или WhatsApp можно только с ассистентских аккаунтов. Личные не использовать.</span></li>
+      <li><span class="pn">54</span><span>Никакие документы руководителя не загружать в ИИ без предварительной анонимизации: убрать или замазать имя.</span></li>
+      <li><span class="pn">32</span><span>Если задачу не выполнить, не потратив до 1 000 ₽, можно купить нужное без согласования с руководителем. Если услуга или программа дороже — покупку обязательно согласовать.</span></li>
+      <li><span class="pn">24</span><span>В сервисе Bitfree при пополнении ассистентской карты выбирать валюту USDT BEP20: у неё комиссия меньше, чем у TRC20.</span></li>
+      <li><span class="pn">59</span><span>При переводе в криптовалюте всегда проверять адрес, на который переводишь: были ли на него уже переводы.</span></li>
+      <li><span class="pn">35</span><span>Если с логином запара, а HTML будет достаточно, — делать на HTML.</span></li>
+    </ol>
+  </div>
+
+  <div class="rg reveal" style="--t:var(--green-t);--c:var(--green)">
+    <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>Связь и переписка<span class="c"></span></h3>
+    <ol>
+      <li><span class="pn">31</span><span>Прежде чем кому-то писать, выяснить, на каком языке говорит этот человек, и писать на его языке.</span></li>
+      <li><span class="pn">29</span><span>С сербскими сервисами и контактами:<ul><li>29.1 общение только на сербском, латиницей, не кириллицей;</li><li>29.2 WhatsApp есть у всех — там можно найти любого человека, дописаться и дозвониться.</li></ul></span></li>
+      <li><span class="pn">34</span><span>Звонить в разные страны можно через корпоративного бота для звонков. Доступ к нему выдаёт руководитель отдела.</span></li>
+    </ol>
+  </div>
+
+  <div class="rg reveal" style="--t:var(--blue-t);--c:var(--blue-d)">
+    <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>Перелёты и трансферы<span class="c"></span></h3>
+    <ol>
+      <li><span class="pn">46</span><span>Никогда не покупать билеты на агрегаторах (Авиасейлс, Trip.com и т. д.) — только на сайтах авиакомпаний. Какие авиакомпании летают по маршруту, можно посмотреть на Авиасейлс, а купить — на сайте авиакомпании.</span></li>
+      <li><span class="pn">47</span><span>Перед покупкой билетов всегда уточнять, какие дополнительные документы нужны. Например, в Грузии требуется страховка на весь срок пребывания в стране.</span></li>
+      <li><span class="pn">61</span><span>Вылеты искать примерно с 12 часов дня.</span></li>
+      <li><span class="pn">64</span><span>Не брать билеты авиакомпании GOL (Бразилия). Вместо неё смотреть рейсы LATAM.</span></li>
+      <li><span class="pn">17</span><span>Места в самолёте — в идеале у окна, если нет, то у прохода. Если есть места у аварийного выхода, лучше брать их.</span></li>
+      <li><span class="pn">57</span><span>Отправляя билет на самолёт в личные сообщения, присылать информацию, есть ли в этом аэропорту fast track.</span></li>
+      <li><span class="pn">44</span><span>Никогда не брать у турагентов билеты и жильё для руководителя одного без отдельного согласования.</span></li>
+      <li><span class="pn">45</span><span>Никогда не брать через туроператора совместные билеты и жильё для руководителя и кого-то ещё.</span></li>
+      <li><span class="pn">18</span><span>Информацию о трансфере присылать заранее, за пару дней до вылета.<ul><li>Трансфер бронировать только индивидуальный и только с табличкой по прилёту.</li><li>При бронировании билетов сразу уточнять про трансфер, указывать контакт водителя и дополнительную информацию, если есть.</li><li>На случай форс-мажора быть на связи, пока идёт встреча трансфера.</li></ul></span></li>
+      <li><span class="pn">58</span><span>Если при задержке рейса не выплатили компенсацию или не выполнили положенное (не выдали воду, не предоставили отель), собрать все бумаги и подтверждения, отправить в Compensair и следить за исходом.</span></li>
+    </ol>
+  </div>
+
+  <div class="rg reveal" style="--t:var(--teal-t);--c:var(--teal)">
+    <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>Жильё и брони<span class="c"></span></h3>
+    <ol>
+      <li><span class="pn">50</span><span>Перед бронированием квартиры, апартаментов или отеля получить согласование руководителя, заранее прислав ему 2–3 варианта для просмотра.</span></li>
+      <li><span class="pn">19</span><span>Жильё всегда бронировать на максимально возможное количество людей, когда это не влияет на стоимость.</span></li>
+      <li><span class="pn">49</span><span>При бронировании отеля или квартиры все данные для заселения отправлять сразу после подтверждения брони.</span></li>
+      <li><span class="pn">60</span><span>При съёме квартиры всегда опираться на чек-лист по съёму. Ссылка на него и пароль — в таблице регламентов, пункт 60.</span></li>
+      <li><span class="pn">56</span><span>Бронировать существующий слот, даже если он не самый удобный. Отменить потом просто.</span></li>
+    </ol>
+  </div>
+
+  <div class="rg reveal" style="--t:var(--orange-t);--c:var(--orange)">
+    <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>Поездки, встречи, календарь<span class="c"></span></h3>
+    <ol>
+      <li><span class="pn">7</span><span>Предупреждать руководителя о предстоящих поездках (за документами в посольство, на стрижку, на анализы) за сутки: ссылка на Google Карты, куда ехать, во сколько там быть и какие созвоны на это накладываются.</span></li>
+      <li><span class="pn">38</span><span>На дорогу в календаре закладывать время по картам плюс 20 минут.</span></li>
+      <li><span class="pn">55</span><span>Для любого места в поездке нужны: точка входа, скриншот, точная информация, как и куда пройти, и полная проверка события на скам — связались с людьми, убедились, подтвердили.</span></li>
+      <li><span class="pn">27</span><span>Встречи с бизнес-клубами и их представителями организовывать ещё до въезда предпринимателя в страну.<ul><li>27.1 Встречи по клубам планировать за неделю до приезда.</li><li>27.2 Договариваться самостоятельно со всеми, с кем возможно, добавлять в календарь, присылать всю информацию о встрече, участниках и о том, что обсуждалось до этого.</li></ul></span></li>
+    </ol>
+  </div>
+
+  <div class="rg reveal" style="--t:var(--purple-t);--c:var(--purple)">
+    <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span>Покупки и доставка<span class="c"></span></h3>
+    <ol>
+      <li><span class="pn">53</span><span>При поиске устройств и вещей сначала понять, что есть из лучших вариантов, и искать, где купить или заказать именно их. То же для любых процедур — косметических, медицинских и любых других. Суть: всегда нужен лучший возможный вариант.</span></li>
+      <li><span class="pn">20</span><span>При покупке техники всегда проверять, чтобы её напряжение было тем же, что в местных розетках.</span></li>
+      <li><span class="pn">42</span><span>Технику дороже 600 долларов покупать с глобальной гарантией. Для этого страной покупки должна быть страна официального ввоза.</span></li>
+      <li><span class="pn">25</span><span>При заказе и покупке с доставкой проверять таможенные сборы:<ul><li>по характеру товара;</li><li>по цене;</li><li>по количеству — например, в Турции нельзя заказывать больше 5 товаров в месяц, иначе штраф.</li></ul></span></li>
+      <li><span class="pn">39</span><span>При заказах с WB, Ozon и подобных площадок оформлять доставку курьером до двери.</span></li>
+      <li><span class="pn">23</span><span>Если отправление доставлено, но не указано, где оно хранится, уточнить точное место нахождения посылки.</span></li>
+      <li><span class="pn">13</span><span>Не отправлять доставку в Сербию и из Сербии через СДЭК: они теряют посылки, это важно.</span></li>
+      <li><span class="pn">37</span><span>В сербских магазинах оплачивать только по факту получения, без предоплаты.</span></li>
+      <li><span class="pn">43</span><span>Для доставки в Сербию с маркетплейсов можно использовать <a href="https://instantlogistic.rs/marketplace" target="_blank" rel="noopener">instantlogistic.rs/marketplace</a>.</span></li>
+    </ol>
+  </div>
+
+  <div class="rg reveal" style="--t:var(--green-t);--c:var(--green)">
+    <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>Здоровье и процедуры<span class="c"></span></h3>
+    <ol>
+      <li><span class="pn">40</span><span>При записи в клиники на обследования:<ul><li>40.1 там, где при записи не нужен документ, записывать на другие ФИО;</li><li>40.2 перед приёмом предупреждать предпринимателя, на кого оформлен приём;</li><li>40.3 при записи не использовать настоящие имя и фамилию руководителя вместе;</li><li>40.4 если приём по направлению, записывать строго на реальные ФИО, чтобы была выплата по страховой;</li><li>40.5 при записи на анализы уточнять у клиники, что анализ сдаёт мужчина: бывает, что клиника берёт такие анализы только у женщин;</li><li>40.6 к офтальмологу записывать только на вечернее время.</li></ul></span></li>
+      <li><span class="pn">41</span><span>Для тестов и анализов выяснять, какое оборудование лучшее в отрасли, и находить центры именно с ним.</span></li>
+      <li><span class="pn">52</span><span>При записи к любому врачу и отправке ему документов отправлять только оригиналы заключений.</span></li>
+      <li><span class="pn">62</span><span>Перед любыми процедурами, в том числе косметическими, уточнять, нужна ли подготовка и нужен ли повторный визит после процедуры.</span></li>
+      <li><span class="pn">63</span><span>Когда просят купить лекарства и т. п., сначала проверить через нейросеть по научным статьям, насколько это вообще доказано.</span></li>
+      <li><span class="pn">26</span><span>При заказе БАДов проверять:<ul><li>26.1 что в покупаемых БАДах тот же состав и дозировка, что в исследованиях, которые доказывают их эффективность;</li><li>26.2 добавки подбирать только с сертификатом.</li></ul>Лучшие сертификаты: GMP Quality, UL, ConsumerLab, Natural Products Association (50/50), USP, NSF. У некоторых БАДов своя сертификация — например, у ашваганды KSM-66.</span></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>Онбординг отдела ассистентов</footer>
+
+<script>
+(function(){
+  // чек-лист: отметки хранятся только в этом браузере
+  var KEY='onb-assist-check-v1', box=document.getElementById('checklist');
+  var inputs=[].slice.call(box.querySelectorAll('input[type=checkbox]'));
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+  function count(){var n=inputs.filter(function(i){return i.checked}).length;document.getElementById('chkcount').textContent=n+' из '+inputs.length}
+  inputs.forEach(function(i){
+    i.checked=!!saved[i.dataset.k];
+    i.addEventListener('change',function(){saved[i.dataset.k]=i.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}count()});
+  });
+  count();
+
+  // счётчики пунктов в группах
+  var groups=[].slice.call(document.querySelectorAll('.rg'));
+  function plural(n){var a=n%10,b=n%100;return (a===1&&b!==11)?'пункт':(a>=2&&a<=4&&(b<12||b>14))?'пункта':'пунктов'}
+  groups.forEach(function(g){var n=g.querySelectorAll('ol>li').length;g.querySelector('.c').textContent=n+' '+plural(n)});
+
+  // поиск по регламентам
+  var q=document.getElementById('q'), found=document.getElementById('found');
+  q.addEventListener('input',function(){
+    var s=q.value.trim().toLowerCase().replace(/ё/g,'е'), total=0;
+    groups.forEach(function(g){
+      var vis=0;
+      [].slice.call(g.querySelectorAll('ol>li')).forEach(function(li){
+        var ok=!s||li.textContent.toLowerCase().replace(/ё/g,'е').indexOf(s)>-1;
+        li.hidden=!ok; if(ok)vis++;
+      });
+      g.hidden=vis===0; total+=vis;
+      if(s){g.style.opacity=1}
+    });
+    found.textContent=s?(total?'Нашлось: '+total+' '+plural(total):'Ничего не нашлось — попробуй другое слово'):'';
+  });
+
+  // подсветка активного раздела в навигации
+  var links=[].slice.call(document.querySelectorAll('.topnav-inner a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var y=window.scrollY+90, idx=-1;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)idx=secs.length-1;
+    links.forEach(function(a,i){a.classList.toggle('active',i===idx)});
+    if(idx<0)links[0].parentNode.scrollLeft=0;
+    if(idx>-1){var a=links[idx],p=a.parentNode;if(a.offsetLeft<p.scrollLeft||a.offsetLeft+a.offsetWidth>p.scrollLeft+p.clientWidth)p.scrollLeft=a.offsetLeft-20}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+<script type="module">
+const els = [...document.querySelectorAll('.reveal')];
+const show = (el) => { el.style.opacity = 1; el.style.transform = ''; el.classList.add('shown'); };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fallback() {
+  if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('fb'); show(e.target); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el) => { if (!el.classList.contains('shown')) { el.style.transform = 'translateY(16px)'; io.observe(el); } });
+}
+if (reduce) { els.forEach(show); }
+else {
+  (async () => {
+    try {
+      const { animate, inView, stagger } = await import('https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm');
+      const target = (arg) => (arg && arg.target) || arg;
+      inView('.reveal', (arg) => {
+        const el = target(arg);
+        if (!el || el.classList.contains('shown')) return;
+        el.classList.add('shown');
+        const a = animate(el, { opacity: [0, 1], y: [18, 0] }, { duration: 0.5, ease: [0.22, 1, 0.36, 1] });
+        const done = a && (a.finished || a);
+        if (done && done.then) done.then(() => { el.style.transform = ''; });
+        const kids = el.querySelectorAll('.st');
+        if (kids.length) animate(kids, { opacity: [0, 1], y: [10, 0] }, { delay: stagger(0.05), duration: 0.4, ease: [0.22, 1, 0.36, 1] });
+      }, { amount: 0.1 });
+      document.querySelectorAll('.btn').forEach((b) => {
+        b.addEventListener('pointerdown', () => animate(b, { scale: 0.98 }, { duration: 0.12 }));
+        ['pointerup', 'pointerleave'].forEach((ev) => b.addEventListener(ev, () => animate(b, { scale: 1 }, { duration: 0.18 })));
+      });
+    } catch (e) { fallback(); }
+  })();
+}
+setTimeout(() => els.forEach((el) => { if (parseFloat(getComputedStyle(el).opacity) < 0.05) show(el); }), 3000);
+</script>
+</body>
+</html>
