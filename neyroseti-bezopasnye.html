@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Безопасные нейросети: что и куда можно отправлять</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="description" content="Светофор данных, настройки приватности чатов, приватные программы, правила для ботов и агентов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js-anim')</script>
+<style>
+:root{
+  --bg:#F5F5F7;--card:#FFFFFF;--sub:#F5F5F7;--line:#E8E8ED;--line2:#D2D2D7;
+  --ink:#1D1D1F;--muted:#424245;--label:#6E6E73;
+  --blue:#0071E3;--blue-d:#0059C4;--blue-t:#E8F2FF;
+  --green:#1B7433;--green-t:#E7F7EB;
+  --orange:#A84F00;--orange-t:#FFF1E4;
+  --red:#B42318;--red-t:#FDECEA;
+  --purple:#5B3CC4;--purple-t:#F0EBFF;
+  --teal:#0B6E78;--teal-t:#E2F5F6;
+  --pink:#A8256B;--pink-t:#FDEAF4;
+  --gray:#48484A;--gray-t:#ECECF0;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:
+  radial-gradient(440px 300px at 88% 40px,rgba(91,60,196,.13),transparent 70%) no-repeat,
+  radial-gradient(560px 360px at 55% 0,rgba(10,123,255,.14),transparent 70%) no-repeat,
+  radial-gradient(460px 340px at 10% 0,rgba(18,181,203,.15),transparent 70%) no-repeat,
+  var(--bg);
+  color:var(--ink);font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+a{color:var(--blue-d);text-decoration:none;text-underline-offset:3px}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+nav.topnav{position:sticky;top:0;z-index:40;background:rgba(245,245,247,.86);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:1080px;margin:0 auto;padding:0 18px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.topnav-inner::-webkit-scrollbar{display:none}
+.topnav-inner a{flex:none;color:var(--muted);padding:14px 11px;font-size:14px;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s ease,border-color .2s ease}
+.topnav-inner a:hover{color:var(--ink);text-decoration:none}
+.topnav-inner a.active{color:var(--ink);border-bottom-color:var(--blue)}
+.topnav-inner a.out{margin-left:auto;color:var(--blue-d);font-weight:600}
+header.hero{padding:60px 0 26px}
+.eyebrow{color:var(--blue-d);font-size:15px;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.2vw,54px);line-height:1.06;margin:10px 0 16px;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+.lead{color:var(--muted);max-width:820px;font-size:18px;line-height:1.55;margin:0;font-weight:500;letter-spacing:-.01em}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.tile{background:var(--card);border-radius:20px;padding:18px 18px 16px;min-width:0}
+.tile b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile small{display:block;color:var(--label);font-size:13.5px;line-height:1.4;margin-top:4px}
+section{padding:46px 0 6px;scroll-margin-top:56px}
+.sh{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--t);color:var(--c)}
+.ic svg{width:20px;height:20px}
+h2{font-size:clamp(25px,3.4vw,34px);line-height:1.15;margin:0;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+.intro{color:var(--muted);max-width:780px;margin:0 0 20px;font-size:17px}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
+.subh{font-size:23px;line-height:1.2;font-weight:700;letter-spacing:-.025em;margin:36px 0 6px;scroll-margin-top:70px}
+.subp{color:var(--muted);margin:0 0 14px;max-width:780px}
+p{margin:0 0 12px}
+.card{background:var(--card);border-radius:22px;padding:20px 22px;min-width:0;color:var(--muted)}
+.card b,.card strong{color:var(--ink)}
+.card>:last-child{margin-bottom:0}
+.card .so{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+.grid2>.card:last-child:nth-child(odd){grid-column:1/-1}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}
+.note{background:var(--blue-t);border-radius:18px;padding:16px 20px;color:#1D3557;margin:0 0 14px}
+.note b{color:var(--blue-d)}
+.note.next{margin-top:28px}
+.note.warn{background:var(--orange-t);color:#4A2A00}
+.note.warn b{color:var(--orange)}
+.note>:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:12.5px;line-height:1.35;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--gray-t);color:var(--gray);white-space:nowrap}
+.tag.ru{background:var(--blue-t);color:var(--blue-d)}
+.tag.pay{background:var(--orange-t);color:var(--orange)}
+.tag.ok{background:var(--green-t);color:var(--green)}
+.tag.bad{background:var(--red-t);color:var(--red)}
+.tag.mid{background:var(--orange-t);color:var(--orange)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;cursor:pointer;border:0;font-family:inherit;transition:background .2s ease}
+.btn:hover{background:var(--blue-d);text-decoration:none}
+.btn.ghost{background:var(--gray-t);color:var(--ink)}
+.btn.ghost:hover{background:var(--line2)}
+
+/* с чего начать */
+.first{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px;counter-reset:f}
+.first li{background:var(--card);border-radius:20px;padding:16px 20px 16px 64px;position:relative;color:var(--muted);counter-increment:f}
+.first li::before{content:counter(f);position:absolute;left:18px;top:15px;width:32px;height:32px;border-radius:10px;background:var(--blue-t);color:var(--blue-d);display:grid;place-items:center;font-weight:800;font-variant-numeric:tabular-nums}
+.first b{color:var(--ink);font-size:17px;letter-spacing:-.015em}
+
+/* план */
+.prog{background:var(--card);border-radius:20px;padding:16px 20px;margin:0 0 14px;display:flex;align-items:center;gap:16px}
+.prog .bar{flex:1;height:10px;border-radius:99px;background:var(--gray-t);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:100%;border-radius:99px;background:var(--green);transform-origin:left;transform:scaleX(0);transition:transform .3s ease}
+.prog .cnt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.step{background:var(--card);border-radius:24px;padding:26px;margin:0 0 14px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px;scroll-margin-top:66px}
+.step .n{color:var(--c);font-weight:700;font-size:15px;margin:0 0 4px}
+.step h3{font-size:25px;letter-spacing:-.03em;line-height:1.15;margin:0 0 12px}
+.step .why{color:var(--muted);margin:0 0 12px}
+.und{margin:0;padding:0;list-style:none;color:var(--muted);font-size:15.5px}
+.und li{padding:7px 0 7px 24px;position:relative}
+.und li::before{content:"";position:absolute;left:3px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.mats{list-style:none;margin:0;padding:0}
+.mat{display:grid;grid-template-columns:44px minmax(0,1fr);border-top:1px solid var(--line);padding:4px 0}
+.mat:first-child{border-top:0;padding-top:0}
+.mat .cb{display:grid;place-items:start center;padding-top:11px;cursor:pointer;min-height:44px}
+.mat input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:7px;border:2px solid #A1A1A6;margin:0;display:grid;place-items:center;cursor:pointer;transition:background .15s ease,border-color .15s ease;background:#fff}
+.mat input:checked{background:var(--green);border-color:var(--green)}
+.mat input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.mat .mb{padding:9px 0 9px 4px}
+.mat a.t{font-weight:600;color:var(--blue-d);font-size:16.5px;letter-spacing:-.012em}
+.mat p{margin:3px 0 7px;color:var(--muted);font-size:15px;line-height:1.5}
+.mat .tags{display:flex;flex-wrap:wrap;gap:6px}
+.mat.done a.t{color:var(--label);text-decoration:line-through;text-decoration-color:var(--line2)}
+.prac{background:var(--t);border-radius:16px;padding:14px 16px;margin:14px 0 0;font-size:15.5px;color:var(--ink)}
+.prac b{color:var(--c)}
+.prac p{margin:0}
+.prac p+p{margin-top:8px}
+
+/* словарь */
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.term{background:var(--card);border-radius:20px;padding:16px 20px;color:var(--muted);font-size:15.5px}
+.term h3{font-size:17.5px;margin:0 0 4px;color:var(--ink)}
+.card h3{color:var(--ink)}
+.term h3 span{color:var(--label);font-weight:500;font-size:14px;letter-spacing:0}
+.term p{margin:0 0 6px}
+.term p:last-child{margin:0}
+.term .w{color:var(--ink)}
+.term .w i{font-style:normal;color:var(--teal);font-weight:600}
+
+/* таблицы */
+.tw{background:var(--card);border-radius:22px;padding:6px 20px;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+th{text-align:left;color:var(--label);font-size:13px;font-weight:600;padding:13px 12px 11px 0;vertical-align:bottom;border-bottom:1px solid var(--line2)}
+td{padding:13px 12px 13px 0;vertical-align:top;border-top:1px solid var(--line);color:var(--muted)}
+tbody tr:first-child td,tbody tr:first-child th{border-top:0}
+td:last-child,th:last-child{padding-right:0}
+tbody th{font-size:15.5px;color:var(--ink);font-weight:700;border-bottom:0;border-top:1px solid var(--line);vertical-align:top;letter-spacing:-.012em;padding:13px 12px 13px 0}
+tbody th small{display:block;color:var(--label);font-weight:500;font-size:13px;letter-spacing:0}
+td b{color:var(--ink)}
+td .tag{margin:0 0 5px}
+
+/* светофор */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 14px}
+.tl>div{background:var(--card);border-radius:22px;padding:18px 18px 16px;font-size:15px;color:var(--muted)}
+.tl h3{font-size:17.5px;color:var(--c);margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.tl h3 svg{width:19px;height:19px;flex:none}
+.tl .wh{color:var(--ink);font-weight:600;margin:0 0 8px}
+.tl ul{margin:0;padding:0;list-style:none}
+.tl li{padding:6px 0;border-top:1px solid var(--line)}
+
+/* проекты и раскрытия */
+details.pr{background:var(--card);border-radius:22px;margin:0 0 10px;overflow:hidden}
+details.pr>summary{list-style:none;cursor:pointer;padding:18px 58px 18px 20px;position:relative;min-height:44px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start}
+details.pr>summary::-webkit-details-marker{display:none}
+details.pr>summary .num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--t);color:var(--c);font-weight:800;font-variant-numeric:tabular-nums}
+details.pr>summary h3{margin:0 0 3px}
+details.pr>summary p{margin:0;color:var(--muted);font-size:15.5px}
+details>summary .ch{position:absolute;right:20px;top:26px;width:20px;height:20px;color:var(--label);transition:transform .2s ease}
+details[open]>summary .ch{transform:rotate(180deg)}
+.pb{padding:0 20px 20px 70px;color:var(--muted)}
+.pb b{color:var(--ink)}
+.pb ol,.pb ul{margin:0 0 14px;padding-left:20px}
+.pb li{margin:6px 0}
+.pb h4{margin:18px 0 6px;font-size:16px;color:var(--ink);letter-spacing:-.012em}
+.pb h4:first-child{margin-top:0}
+.code{background:#F5F5F7;border-radius:16px;margin:0 0 12px;position:relative}
+.code pre{margin:0;padding:16px 18px;overflow:auto;max-height:460px;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;color:#1D1D1F;white-space:pre;tab-size:4}
+.code pre.wrapit{white-space:pre-wrap;font-family:inherit;font-size:15px}
+.code pre.cmd{white-space:pre-wrap;overflow-wrap:anywhere}
+.pb li>.code{margin:10px 0 8px}.pb li>.cprow{margin:0 0 12px}
+.cprow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+kbd,code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--gray-t);border-radius:6px;padding:2px 6px;color:var(--ink);overflow-wrap:anywhere}
+
+/* инструменты по задачам */
+.tool{border-top:1px solid var(--line);padding:12px 0}
+.tool:first-of-type{border-top:0;padding-top:2px}
+.tool a.t{font-weight:700;color:var(--blue-d);letter-spacing:-.012em}
+.tool p{margin:3px 0 0;font-size:15px}
+.tool .lk{color:var(--orange)}
+.rules{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rules li{background:var(--card);border-radius:20px;padding:16px 20px;color:var(--muted);font-size:15.5px}
+.rules b{display:block;color:var(--ink);font-size:16.5px;letter-spacing:-.015em;margin:0 0 3px}
+.src{font-size:14px;white-space:nowrap}
+footer{color:var(--label);font-size:13.5px;padding:36px 18px 56px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1D1D1F;color:#fff;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:1}
+.js-anim .reveal{opacity:0}
+.js-anim .reveal.fb{transition:opacity .5s ease,transform .5s ease}
+@media (max-width:980px){.tl{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  .tiles{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}.step{grid-template-columns:1fr;gap:18px;padding:22px 20px}
+  .tw{background:none;border-radius:0;padding:0}
+  table,tbody,tr,td,tbody th{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  tr{background:var(--card);border-radius:20px;padding:16px 18px;margin:0 0 10px}
+  tbody th{border:0;padding:0 0 6px;font-size:18px}
+  td,tbody tr:first-child td{border-top:1px solid var(--line);padding:9px 0}
+  td::before{content:attr(data-l);display:block;color:var(--label);font-size:13px;font-weight:600;margin:0 0 2px}
+}
+@media (max-width:700px){.grid2,.terms,.rules{grid-template-columns:1fr}.pb{padding:0 18px 18px}}
+@media (max-width:480px){.tl{grid-template-columns:1fr}.tile b{font-size:25px}header.hero{padding:40px 0 18px}.first li{padding:62px 18px 16px}.first li::before{top:18px}section{padding-top:38px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js-anim .reveal{opacity:1}}
+@media print{nav.topnav,.cprow,.toast{display:none}.js-anim .reveal{opacity:1!important}details>.pb{display:block}}
+.mat b.t{font-weight:600;color:var(--ink);font-size:16.5px;letter-spacing:-.012em}
+.mat.done b.t{color:var(--label);text-decoration:line-through;text-decoration-color:var(--line2)}
+.mats.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.mats.two .mat:nth-child(2){border-top:0;padding-top:0}
+@media (max-width:700px){.mats.two{grid-template-columns:1fr}.mats.two .mat:nth-child(2){border-top:1px solid var(--line);padding-top:4px}}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 14px}
+.grid4 .card h3{margin-bottom:6px}.grid4 .card p{margin-top:10px}
+.terms.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.terms.four .term h3{margin-top:8px}
+@media (max-width:980px){.grid4,.terms.four{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.grid4,.terms.four{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-store="neyroseti-bezopasnost">
+<a class="skip" href="#main">К содержанию</a>
+<nav class="topnav" aria-label="Разделы страницы"><div class="topnav-inner"><a href="#svetofor">Светофор</a><a href="#segodnya">Сделай сегодня</a><a href="#nastroyki">Настройки</a><a href="#sluchai">Случаи</a><a href="#programmy">Программы</a><a href="#lokalno">Своя модель</a><a href="#pravila">Правила</a><a href="#semya">Семья</a><a href="#zakon">Закон</a><a class="out" href="neyroseti-chto-izuchit.html">План обучения</a></div></nav>
+<main id="main">
+<header class="hero"><div class="wrap"><div class="eyebrow">Вторая часть плана</div><h1>Безопасные нейросети: что и куда можно отправлять</h1><p class="lead">Для ассистента, который работает с документами, счетами и анализами семьи. Сначала реши по светофору, куда можно отправить данные. Потом закрой настройки в чатах и поставь приватные программы под свои задачи.</p><div class="tiles"><div class="tile"><b>4</b><small>уровня данных, от рецепта до пароля</small></div><div class="tile"><b>12</b><small>сервисов: кто учится на переписке и где это выключить</small></div><div class="tile"><b>15</b><small>приватных программ под конкретные задачи</small></div><div class="tile"><b>10</b><small>правил для ботов и агентов</small></div></div></div></header>
+<section id="svetofor"><div class="wrap">
+<div class="sh"><span class="ic" style="--c:var(--green);--t:var(--green-t)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><h2>Светофор: куда отправлять данные</h2></div>
+<p class="intro">Сервисы сами просят не присылать лишнего. <a href="https://help.openai.com/ru-ru/articles/7039943" target="_blank" rel="noopener">OpenAI</a> и <a href="https://support.google.com/gemini/answer/13594961?hl=ru" target="_blank" rel="noopener">Google</a> пишут: не вводи то, что не готов показать проверяющему человеку.</p>
+<div class="tl reveal"><div style="--c:var(--green);--t:var(--green-t)"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Зелёный</h3><p class="wh">Любой чат</p><ul><li>Рецепты, советы, общие вопросы</li><li>Тексты без имён, телефонов и адресов</li><li>То, что и так опубликовано</li><li>Сравнение товаров и маршрутов</li></ul></div><div style="--c:var(--orange);--t:var(--orange-t)"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>Жёлтый</h3><p class="wh">Чат с выключенным обучением</p><ul><li>Списки дел, поездки без точных дат и адресов</li><li>Расходы без номеров счетов</li><li>Переписка и анализы, если они <a href="#semya">обезличены</a></li><li>Код без ключей и паролей</li></ul></div><div style="--c:var(--purple);--t:var(--purple-t)"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Фиолетовый</h3><p class="wh">Своя модель или <a href="#programmy">чат, который не видит даже сам сервис</a></p><ul><li>Анализы, диагнозы, лекарства</li><li>Сканы документов и договоры</li><li>Записи разговоров</li><li>Фото детей, адреса, расписание семьи</li></ul></div><div style="--c:var(--red);--t:var(--red-t)"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>Красный</h3><p class="wh">Ни в одну нейросеть</p><ul><li>Пароли и коды из SMS</li><li>Полный номер карты и CVV</li><li>Резервные коды и фразы кошельков</li><li>Токены ботов и ключи API</li></ul></div></div>
+</div></section>
+<section id="segodnya"><div class="wrap">
+<div class="sh"><span class="ic" style="--c:var(--teal);--t:var(--teal-t)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span><h2>Сделай сегодня</h2></div>
+<p class="intro">Шесть дел, которые закрывают самые частые дыры.</p>
+<div class="prog"><div class="bar"><i id="pfill"></i></div><span class="cnt" id="pcount"></span></div><div class="card reveal"><ul class="mats two"><li class="mat"><label class="cb"><input type="checkbox" data-k="t-train" aria-label="Сделано: Выключи обучение на переписке"></label><div class="mb"><b class="t">Выключи обучение на переписке</b><p>Во всех чатах, где ты бываешь. Пути собраны в <a href="#nastroyki">таблице</a>.</p></div></li><li class="mat"><label class="cb"><input type="checkbox" data-k="t-old" aria-label="Сделано: Удали старые чаты с документами и анализами"></label><div class="mb"><b class="t">Удали старые чаты с документами и анализами</b><p>В ChatGPT загруженные файлы <a href="https://help.openai.com/ru-ru/articles/20001052-using-library-to-manage-files-in-chatgpt" target="_blank" rel="noopener">хранятся отдельно</a>, в Библиотеке или в Space: сотри и там, потом очисти Корзину. Память в <a href="https://help.openai.com/ru-ru/articles/8590148" target="_blank" rel="noopener">ChatGPT</a> и <a href="https://support.claude.com/ru/articles/11817273" target="_blank" rel="noopener">Claude</a> тоже проверь: записи остаются после удаления чата. И отзови ссылки, которыми делился.</p></div></li><li class="mat"><label class="cb"><input type="checkbox" data-k="t-2fa" aria-label="Сделано: Включи двухфакторный вход"></label><div class="mb"><b class="t">Включи двухфакторный вход</b><p>В аккаунте лежит вся история разговоров. <a href="https://help.openai.com/ru-ru/articles/7967234" target="_blank" rel="noopener">ChatGPT</a>: Настройки → Безопасность и вход. В Claude код приходит <a href="https://support.claude.com/ru/articles/18927075" target="_blank" rel="noopener">только по SMS</a> на номер страны, где сервис работает. Потеряешь номер, не войдёшь и ты. Нет такого номера: закрой двумя факторами почту, через которую входишь.</p></div></li><li class="mat"><label class="cb"><input type="checkbox" data-k="t-local" aria-label="Сделано: Поставь одну локальную программу"></label><div class="mb"><b class="t">Поставь одну локальную программу</b><p>Для начала <a href="https://handy.computer/" target="_blank" rel="noopener">диктовку Handy</a> или чат <a href="https://lmstudio.ai/download" target="_blank" rel="noopener">LM Studio</a>. На странице загрузки рядом предлагают Bionic, другую программу. Её пропусти.</p></div></li><li class="mat"><label class="cb"><input type="checkbox" data-k="t-token" aria-label="Сделано: Проверь, что ключи не лежат в GitHub"></label><div class="mb"><b class="t">Проверь, что ключи не лежат в GitHub</b><p>Поиск на сайте не видит старые коммиты. В открытом репозитории включи <a href="https://docs.github.com/ru/code-security/concepts/secret-security/secret-scanning" target="_blank" rel="noopener">проверку секретов</a>, она бесплатная. В закрытом набери <code>git log --all --oneline -i -G "token|key|secret|password"</code>. Команда покажет только номера версий, где менялись строки с этими словами: открой каждую через <code>git show номер</code> и поищи ключ. Нашёл: отзови и выпусти новый.</p></div></li><li class="mat"><label class="cb"><input type="checkbox" data-k="t-word" aria-label="Сделано: Договорись с семьёй о кодовом слове"></label><div class="mb"><b class="t">Договорись с семьёй о кодовом слове</b><p>Поддельный голос его не назовёт. <a href="#semya">Зачем это нужно</a>.</p></div></li></ul></div>
+</div></section>
+<section id="nastroyki"><div class="wrap">
+<div class="sh"><span class="ic" style="--c:var(--blue-d);--t:var(--blue-t)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h2>Кто учится на переписке и где это выключить</h2></div>
+<p class="intro">Выключенное обучение не делает чат тайным: сервис хранит переписку, и часть чатов могут прочитать люди.</p>
+<div class="card reveal" style="margin-bottom:14px"><h3>Сначала три правила</h3><ul class="und" style="--c:var(--blue)"><li>Выключай обучение до первого личного файла. У ChatGPT, Gemini, Алисы и Grok запрет действует <a href="https://help.openai.com/ru-ru/articles/5722486-how-your-data-is-used-to-improve-model-performance" target="_blank" rel="noopener">только на новые чаты</a>.</li><li>Не ставь «нравится» и «не нравится» под ответом с личным. У ChatGPT, <a href="https://www.anthropic.com/legal/consumer-terms" target="_blank" rel="noopener">Claude</a>, <a href="https://support.google.com/gemini/answer/13594961?hl=ru" target="_blank" rel="noopener">Gemini</a>, <a href="https://spacexsi.com/legal/faq" target="_blank" rel="noopener">Grok</a> и <a href="https://help.mistral.ai/en/articles/347617" target="_blank" rel="noopener">Vibe</a> вместе с оценкой уходит разговор, и его могут взять в обучение, даже если оно выключено.</li><li>Не надейся на подписку: личный платный тариф обучение сам не отключает.</li></ul></div>
+<div class="tw reveal"><table aria-label="Кто учится на переписке и где это выключить"><thead><tr><th scope="col">Сервис</th><th scope="col">Учится на переписке</th><th scope="col">Как выключить</th><th scope="col">Что важно знать</th></tr></thead><tbody><tr><th scope="row"><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></th><td data-l="Учится на переписке"><span class="tag bad">Да</span><br>По умолчанию на личных тарифах, в том числе на Plus и Pro.</td><td data-l="Как выключить">Настройки → Управление данными: выключить «Улучшать модель для всех». <a href="https://chatgpt.com/settings/data-controls" target="_blank" rel="noopener">Открыть</a>, <a href="https://help.openai.com/ru-ru/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener">справка</a>.</td><td data-l="Что важно знать">Временный чат в обучение не идёт, хранится до 30 дней.</td></tr><tr><th scope="row"><a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></th><td data-l="Учится на переписке"><span class="tag bad">Да</span><br>Если не отказался при регистрации.</td><td data-l="Как выключить">Settings → Privacy: выключить Help improve our AI models. Русское меню <a href="https://lifehacker.ru/v-claude-poyavilsya-russkii-yazyk/" target="_blank" rel="noopener">есть пока не у всех</a>. <a href="https://claude.ai/settings/data-privacy-controls" target="_blank" rel="noopener">Открыть</a>, <a href="https://privacy.claude.com/ru/articles/12109829" target="_blank" rel="noopener">справка</a>.</td><td data-l="Что важно знать">Удалённый чат стирается с серверов за 30 дней. При включённом обучении данные <a href="https://privacy.claude.com/ru/articles/10023548" target="_blank" rel="noopener">хранятся до 5 лет</a>. <a href="https://support.claude.com/ru/articles/12260368" target="_blank" rel="noopener">Чат инкогнито</a> (значок призрака) в обучение не идёт. Claude Code держит разговоры на твоём диске <a href="https://code.claude.com/docs/ru/data-usage" target="_blank" rel="noopener">открытым текстом 30 дней</a>.</td></tr><tr><th scope="row"><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a></th><td data-l="Учится на переписке"><span class="tag bad">Да</span><br>Для взрослых включено.</td><td data-l="Как выключить">Настройки → История Gemini: выключить историю. <a href="https://myactivity.google.com/product/gemini" target="_blank" rel="noopener">Открыть</a>, <a href="https://support.google.com/gemini/answer/13278892?hl=ru" target="_blank" rel="noopener">справка</a>. Чаты перестанут сохраняться. Нужна история: сними там же галочку «Контент чата».</td><td data-l="Что важно знать">Часть переписки читают люди, даже если обучение выключено. Прочитанное ими <a href="https://support.google.com/gemini/answer/13594961?hl=ru" target="_blank" rel="noopener">хранится до трёх лет</a>, и удаление чата этого не отменяет.</td></tr><tr><th scope="row"><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">Gemini Notebook</a><small>бывший NotebookLM</small></th><td data-l="Учится на переписке"><span class="tag ok">Нет</span><br>Google обещает не учить на блокнотах базовые модели напрямую.</td><td data-l="Как выключить">Выключать нечего.</td><td data-l="Что важно знать">Не ставь оценок ответам: вместе с ними <a href="https://support.google.com/gemininotebook/answer/17004255?hl=ru" target="_blank" rel="noopener">уйдут твои файлы</a>, их могут прочитать люди. Если открыть блокнот внутри Gemini, переписка идёт по правилам Gemini.</td></tr><tr><th scope="row"><a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Microsoft Copilot</a></th><td data-l="Учится на переписке"><span class="tag ok">Нет</span><br>В новой версии, если вошёл с личным аккаунтом.</td><td data-l="Как выключить">Параметры → Персонализация: память, реклама, связь с другими сервисами. <a href="https://support.microsoft.com/ru-ru/privacy/microsoft-copilot/privacy-controls" target="_blank" rel="noopener">Справка</a>.</td><td data-l="Что важно знать">Новая версия <a href="https://support.microsoft.com/ru-ru/privacy/microsoft-copilot/activity-history" target="_blank" rel="noopener">обещает не учиться</a> на переписке и файлах, но запросы <a href="https://www.microsoft.com/en-us/privacy/privacystatement" target="_blank" rel="noopener">берёт для рекламы</a>. Старая по умолчанию <a href="https://support.microsoft.com/en-us/microsoft-copilot/privacy-faq-for-microsoft-copilot" target="_blank" rel="noopener">учится</a>, поэтому обнови приложение.</td></tr><tr><th scope="row"><a href="https://alice.yandex.ru/" target="_blank" rel="noopener">Алиса AI</a></th><td data-l="Учится на переписке"><span class="tag bad">Да</span><br>По умолчанию.</td><td data-l="Как выключить">Яндекс ID → Доступы к данным → Алиса: выключить «Помогите Алисе стать лучше». <a href="https://id.yandex.ru/personal/data-access" target="_blank" rel="noopener">Открыть</a>, <a href="https://alice.yandex.ru/support/ru/assistant/faq" target="_blank" rel="noopener">справка</a>.</td><td data-l="Что важно знать">Без Алисы Плюс диалоги <a href="https://alice.yandex.ru/support/ru/assistant/chat/storage" target="_blank" rel="noopener">хранятся 90 дней</a>. <a href="https://alice.yandex.ru/security" target="_blank" rel="noopener">Инкогнито-чат</a> в обучение не идёт. Голосовые записи <a href="https://yandex.ru/legal/alice_termsofuse/ru/" target="_blank" rel="noopener">могут передать</a> сотрудникам и подрядчикам Яндекса.</td></tr><tr><th scope="row"><a href="https://giga.chat/" target="_blank" rel="noopener">GigaChat</a></th><td data-l="Учится на переписке"><span class="tag mid">Неясно</span><br>Прямо об этом не сказано, отказаться нельзя.</td><td data-l="Как выключить">Переключателя нет.</td><td data-l="Что важно знать">По <a href="https://developers.sber.ru/docs/ru/policies/gigachat/agreement" target="_blank" rel="noopener">условиям</a> банк вправе использовать твои тексты любыми способами, поэтому считай, что учится. Там же запрет отправлять персональные данные, и чужие, и свои.</td></tr><tr><th scope="row"><a href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a></th><td data-l="Учится на переписке"><span class="tag bad">Да</span><br>По умолчанию.</td><td data-l="Как выключить">В настройках данных выключить <a href="https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html" target="_blank" rel="noopener">Improve the model for everyone</a>.</td><td data-l="Что важно знать">Данные <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" target="_blank" rel="noopener">хранятся в Китае</a>, пока существует аккаунт. Сервис сам просит не присылать чувствительное.</td></tr><tr><th scope="row"><a href="https://chat.qwen.ai/" target="_blank" rel="noopener">Qwen</a></th><td data-l="Учится на переписке"><span class="tag bad">Да</span><br>По умолчанию. Обещают брать только обезличенное.</td><td data-l="Как выключить">Переключателя нет. Отказаться можно <a href="https://qwen.ai/termsservice" target="_blank" rel="noopener">письмом</a> на privacy@qwen.com.</td><td data-l="Что важно знать">Данные хранятся <a href="https://qwen.ai/privacypolicy" target="_blank" rel="noopener">в Сингапуре</a>. Просит не загружать удостоверения личности, медицинские записи и данные счетов.</td></tr><tr><th scope="row"><a href="https://mistral.ai/products/vibe/" target="_blank" rel="noopener">Vibe</a><small>бывший Le Chat, Mistral</small></th><td data-l="Учится на переписке"><span class="tag bad">Да</span><br>По умолчанию.</td><td data-l="Как выключить">На сайте Admin panel → Vibe → Privacy: выключить Allow your interactions to be used to train our models. В телефоне Settings → Data & Account Controls: снять Enable data sharing. <a href="https://admin.mistral.ai/" target="_blank" rel="noopener">Открыть</a>, <a href="https://help.mistral.ai/en/articles/455207" target="_blank" rel="noopener">справка</a>.</td><td data-l="Что важно знать">Данные по умолчанию хранятся в Евросоюзе. У чата и API разные переключатели.</td></tr><tr><th scope="row"><a href="https://grok.com/" target="_blank" rel="noopener">Grok</a></th><td data-l="Учится на переписке"><span class="tag bad">Да</span><br>По умолчанию.</td><td data-l="Как выключить">Settings → Data, в телефоне Data Controls: выключить Improve the Model. <a href="https://spacexsi.com/legal/faq" target="_blank" rel="noopener">Справка</a>. Сначала войди в аккаунт: без входа отказаться может быть нельзя.</td><td data-l="Что важно знать">Приватный чат удаляется за 30 дней. Ссылка, которой ты поделился, может попасть в поисковик. У Grok внутри соцсети X настройка отдельная.</td></tr><tr><th scope="row"><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity</a></th><td data-l="Учится на переписке"><span class="tag bad">Да</span><br>По умолчанию.</td><td data-l="Как выключить">Settings → Preferences: выключить AI data retention.</td><td data-l="Что важно знать">Официальная справка не открылась, поэтому путь взят из проверок <a href="https://www.which.co.uk/news/article/how-to-stop-ai-chatbots-from-using-your-data-ahT288p5wtTr" target="_blank" rel="noopener">Which?</a> и <a href="https://www.malwarebytes.com/blog/how-to/2026/09/how-to-opt-out-of-ai-chatbot-training" target="_blank" rel="noopener">Malwarebytes</a>.</td></tr></tbody></table></div>
+<div class="note reveal"><p><b>Для ботов правила другие.</b> Через API <a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noopener">OpenAI</a> и <a href="https://privacy.claude.com/ru/articles/7996868" target="_blank" rel="noopener">Anthropic</a> по умолчанию не учат основные модели на том, что присылает бот, и хранят запросы <a href="https://privacy.claude.com/ru/articles/7996866" target="_blank" rel="noopener">до 30 дней</a>. Файлы, которые бот загрузил в OpenAI, лежат, <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">пока сам не удалишь</a>. <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">Groq</a> и <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/" target="_blank" rel="noopener">Cloudflare Workers AI</a> обычные запросы не хранят.</p><p>Учиться могут бесплатный <a href="https://aistudio.google.com/docs/terms" target="_blank" rel="noopener">Gemini API</a>, бесплатный режим <a href="https://help.mistral.ai/en/articles/347617" target="_blank" rel="noopener">Mistral Studio</a> и <a href="https://platform.kimi.ai/docs/agreement/modeluse" target="_blank" rel="noopener">API Kimi</a>. <a href="https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html" target="_blank" rel="noopener">DeepSeek</a> оставляет за собой право использовать обезличенные запросы. У <a href="https://openrouter.ai/docs/guides/privacy/provider-logging" target="_blank" rel="noopener">OpenRouter</a> всё зависит от поставщика модели: запрет обучения включается в настройках аккаунта. Личные данные семьи через них не отправляй.</p></div>
+</div></section>
+<section id="sluchai"><div class="wrap">
+<div class="sh"><span class="ic" style="--c:var(--red);--t:var(--red-t)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span><h2>Это уже случалось</h2></div>
+<p class="intro">Правила ниже появились не на пустом месте. Шесть историй и вывод из каждой.</p>
+<div class="grid2 reveal"><div class="card"><h3>Чаты по ссылке нашлись в поиске</h3><p>В июле 2026 года в Google открывались чаты <a href="https://techcrunch.com/2026/07/27/psa-your-claude-shared-chats-and-artifacts-may-have-ended-up-on-google/" target="_blank" rel="noopener">Claude</a> и <a href="https://www.bfm.ru/news/612880" target="_blank" rel="noopener">DeepSeek</a>, которыми люди поделились по ссылке. Годом раньше так же нашлись <a href="https://fortune.com/2025/08/22/xai-grok-chats-public-on-google-search-elon-musk/" target="_blank" rel="noopener">370 тысяч чатов Grok</a>.</p><p class="so"><b>Вывод:</b> кнопка «Поделиться» открывает чат всем, у кого есть адрес. Старые ссылки отзови. В <a href="https://support.claude.com/ru/articles/10593882" target="_blank" rel="noopener">Claude</a>: Settings → Privacy → Shared chats. В <a href="https://help.openai.com/ru-ru/articles/7925741" target="_blank" rel="noopener">ChatGPT</a>: Настройки → Управление данными → Общие ссылки.</p></div><div class="card"><h3>Программа-посредник потеряла переписку</h3><p>Приложение Chat & Ask AI оставило базу без защиты. Исследователь получил <a href="https://www.malwarebytes.com/ru/blog/news/2026/02/ai-chat-app-leak-exposes-300-million-messages-tied-to-25-million-users" target="_blank" rel="noopener">300 миллионов сообщений 25 миллионов человек</a>.</p><p class="so"><b>Вывод:</b> ставь приложения самих сервисов, а не «чат с ИИ» от незнакомой компании.</p></div><div class="card"><h3>Чаты читают люди</h3><p>OpenAI <a href="https://hi-tech.mail.ru/news/155576-vashi-chaty-s-chatgpt-chitayut-lyudi-openai-nanimaet-sotni-podryadchikov/" target="_blank" rel="noopener">нанимает сотни подрядчиков</a>, которые оценивают ответы в настоящих разговорах. Имя пользователя они не видят, но фильтр личных данных ошибается.</p><p class="so"><b>Вывод:</b> выключи «Улучшать модель для всех»: это отключает и проверку людьми. И не пиши в чат то, что не показал бы незнакомому человеку.</p></div><div class="card"><h3>Ошиблась сама программа</h3><p>В марте 2023 года часть пользователей ChatGPT <a href="https://openai.com/index/march-20-chatgpt-outage/" target="_blank" rel="noopener">увидела заголовки чужих чатов</a>, а у 1,2% подписчиков Plus могли раскрыться имя, почта и часть данных карты.</p><p class="so"><b>Вывод:</b> утечь может даже из честного сервиса. Чего не отправил, то не утечёт.</p></div><div class="card"><h3>Навык для агента крал пароли</h3><p>В декабре 2026 года в каталоге skills.sh нашли <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">больше 8 000 вредных навыков</a>. Агент сам запускал их скрипт, и тот уносил пароли из браузера.</p><p class="so"><b>Вывод:</b> место в рейтинге ничего не гарантирует. Прочитай, что навык запускает, прежде чем ставить.</p></div><div class="card"><h3>Удалённые чаты хранили по решению суда</h3><p>В 2025 году по иску газеты The New York Times суд обязал OpenAI хранить переписку, даже если человек её удалил. Обязанность <a href="https://openai.com/index/response-to-nyt-data-demands/" target="_blank" rel="noopener">закончилась 26 сентября 2025 года</a>, но часть чатов за апрель–сентябрь компания оставила на хранении.</p><p class="so"><b>Вывод:</b> кнопка «Удалить» не гарантирует, что чата больше нет. Надёжнее не отправлять.</p></div></div>
+</div></section>
+<section id="programmy"><div class="wrap">
+<div class="sh"><span class="ic" style="--c:var(--purple);--t:var(--purple-t)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><h2>Приватные программы под задачу</h2></div>
+<p class="intro">Вопрос для любой программы: где именно работает модель. Слово «локальная» ещё не значит «без интернета».</p>
+<div class="grid2 reveal"><div class="card"><h3>Чат в интернете, но закрытый</h3><div class="tool"><a class="t" href="https://maple.ai/pricing" target="_blank" rel="noopener">Maple</a> <span class="tag">до 100 запросов в день бесплатно</span><p>Шифрованный чат. Можно <a href="https://maple.ai/proof/verify" target="_blank" rel="noopener">проверить</a>, что на сервере запущена сборка, которую подписал сам Maple. <span class="lk"><b>Но:</b> Картинки и документы только на платном тарифе, от $20 в месяц. Сначала убедись на бесплатном, что сервис у тебя открывается.</span></p></div><div class="tool"><a class="t" href="https://proton.me/lumo" target="_blank" rel="noopener">Lumo от Proton</a> <span class="tag">есть бесплатный</span><p>Чат от создателей Proton Mail. История зашифрована так, что её не прочтёт и сам Proton. <span class="lk"><b>Но:</b> Во время ответа сервер <a href="https://proton.me/blog/lumo-security-model" target="_blank" rel="noopener">видит текст открытым</a>, поэтому для фиолетовых данных он не подходит.</span></p></div><div class="tool"><a class="t" href="https://brave.com/leo/" target="_blank" rel="noopener">Brave Leo</a> <span class="tag">бесплатно, не для России</span><p>Чат в браузере Brave, аккаунт не нужен. С моделью GLM 5.3 Flash переписка <a href="https://brave.com/blog/browser-ai-e2ee/" target="_blank" rel="noopener">зашифрована</a> до защищённого сервера. <span class="lk"><b>Но:</b> Остальные модели так не защищены. Картинки GLM 5.3 Flash не читает, а при переходе на другую модель та получит весь разговор. Россия у <a href="https://support.brave.app/hc/id/articles/34271483229581-Unavailable-Jurisdictions-for-Brave-Services" target="_blank" rel="noopener">Brave</a> и у похожего <a href="https://duckduckgo.com/duckduckgo-help-pages/duckai/duckai-unsupported-regions" target="_blank" rel="noopener">Duck.ai</a> в списке стран без поддержки: вспомни о них в поездке.</span></p></div></div><div class="card"><h3>Чат на своём компьютере</h3><div class="tool"><a class="t" href="https://lmstudio.ai/download" target="_blank" rel="noopener">LM Studio</a> <span class="tag">бесплатно</span><p>Самый простой вход: скачал, выбрал модель, пишешь. Переписка с моделью <a href="https://lmstudio.ai/docs/app/offline" target="_blank" rel="noopener">не покидает устройство</a>. <span class="lk"><b>Но:</b> На странице загрузки рядом лежит <a href="https://lmstudio.ai/docs/bionic" target="_blank" rel="noopener">Bionic</a>. Другая программа: агент, у которого часть моделей работает в облаке.</span></p></div><div class="tool"><a class="t" href="https://ollama.com/" target="_blank" rel="noopener">Ollama</a> <span class="tag">бесплатно</span><p>Удобнее для ботов: модель доступна из кода. <span class="lk"><b>Но:</b> Если войти в аккаунт Ollama, можно случайно выбрать модель, которая работает в облаке. <a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">Выключи облачные</a>: набери в терминале <code>setx OLLAMA_NO_CLOUD 1</code>, закрой Ollama в трее и запусти снова.</span></p></div><div class="tool"><a class="t" href="https://jan.ai/" target="_blank" rel="noopener">Jan</a> <span class="tag">бесплатно, открытый код</span><p>Чат, похожий на ChatGPT. Статистику отправляет <a href="https://docs.jan.ai/desktop/privacy" target="_blank" rel="noopener">только с твоего согласия</a>. <span class="lk"><b>Но:</b> Веб-поиск <a href="https://docs.jan.ai/desktop/web-search" target="_blank" rel="noopener">включён сразу</a>, и запросы модели уходят в сервис Exa. Для личных документов выключи его: Settings → Web Search.</span></p></div></div><div class="card"><h3>Речь в текст</h3><div class="tool"><a class="t" href="https://handy.computer/" target="_blank" rel="noopener">Handy</a> <span class="tag">бесплатно, открытый код</span><p>Диктовка в любое окно на Windows, Mac и Linux. Готовые аудио и видео <a href="https://github.com/cjpais/Handy/releases/tag/v0.10.0" target="_blank" rel="noopener">тоже расшифровывает</a>. Есть русская модель GigaAM.</p></div><div class="tool"><a class="t" href="https://github.com/thewh1teagle/vibe" target="_blank" rel="noopener">Vibe Transcribe</a> <span class="tag">бесплатно, открытый код</span><p>Расшифровка готовых аудио и видео с разделением по голосам. <span class="lk"><b>Но:</b> Пересказ через Claude отправит текст в облако. Если нужен закрытый вариант, подключи Ollama. Анонимная аналитика включена сразу, выключи её в настройках.</span></p></div><div class="tool"><a class="t" href="https://github.com/Zackriya-Solutions/meetily" target="_blank" rel="noopener">Meetily</a> <span class="tag">бесплатно, открытый код</span><p>Записывает и расшифровывает созвоны на твоём компьютере. <span class="lk"><b>Но:</b> Пересказ делай местной моделью: в облачную уйдёт весь текст созвона. И предупреди собеседников о записи.</span></p></div></div><div class="card"><h3>Сканы и документы</h3><div class="tool"><a class="t" href="https://www.naps2.com/" target="_blank" rel="noopener">NAPS2</a> <span class="tag">бесплатно, открытый код</span><p>Сканирует, распознаёт текст на 100 с лишним языках и сохраняет PDF с поиском. Всё на компьютере.</p></div><div class="tool"><a class="t" href="https://ollama.com/library/glm-ocr" target="_blank" rel="noopener">GLM-OCR</a> <span class="tag">бесплатно, 2,7 ГБ</span><p>Нейросеть для сложных снимков: таблицы, чеки, рукопись. Запускается через Ollama. <span class="lk"><b>Но:</b> По-русски ошибается чаще, чем по-английски: <a href="https://huggingface.co/datasets/Delores-Lin/MDPBench" target="_blank" rel="noopener">64,2 балла против 84,5</a> в тесте MDPBench. Может потерять «не» или цифру, поэтому суммы и договоры сверяй глазами.</span></p></div><div class="tool"><a class="t" href="https://anythingllm.com/" target="_blank" rel="noopener">AnythingLLM</a> <span class="tag">бесплатно</span><p>Чат по своим файлам: добавил документы и задаёшь вопросы. <span class="lk"><b>Но:</b> Веб-поиск <a href="https://anythingllm.com/blog/you-com-search" target="_blank" rel="noopener">включён с первого чата</a>, и запросы модели уходят в You.com. Выключи его: Settings → Agent Skills. <a href="https://docs.anythingllm.com/installation-desktop/privacy" target="_blank" rel="noopener">Статистика</a> тоже включена сразу.</span></p></div></div><div class="card"><h3>Перевод</h3><div class="tool"><a class="t" href="https://www.firefox.com/ru/features/translate/" target="_blank" rel="noopener">Переводчик в Firefox</a> <span class="tag">бесплатно</span><p>Переводит страницы прямо в браузере, текст никуда не уходит. Есть русский, португальский, сербский, турецкий.</p></div><div class="tool"><a class="t" href="https://ollama.com/library/translategemma" target="_blank" rel="noopener">TranslateGemma</a> <span class="tag">бесплатно, от 3,3 ГБ</span><p>Модель Google для перевода на 55 языков, работает через Ollama. Запрос пиши по образцу со страницы модели. <span class="lk"><b>Но:</b> Длинный текст дели на части: за раз она видит немного. В LM Studio <a href="https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/1500" target="_blank" rel="noopener">выдаёт ошибку</a>.</span></p></div></div><div class="card"><h3>Стереть личное перед отправкой</h3><div class="tool"><a class="t" href="https://github.com/beskvladimir-create/pii-roundtrip" target="_blank" rel="noopener">PII Roundtrip</a> <span class="tag">бесплатно, открытый код</span><p>Заменяет имена, адреса и номера метками, а после ответа возвращает их обратно. Понимает русские документы, работает без интернета. <span class="lk"><b>Но:</b> Сканы и фото не читает: сначала распознай текст в NAPS2. Приложение для Windows ещё в бете и <a href="https://github.com/beskvladimir-create/pii-roundtrip/blob/main/desktop/README.md" target="_blank" rel="noopener">без подписи</a>, поэтому система покажет предупреждение: скачивай его только со страницы автора. Очищенный текст перечитай перед отправкой.</span></p></div><div class="tool"><a class="t" href="#semya">Своими руками</a> <span class="tag">бесплатно</span><p>Роли вместо имён, обрезанная шапка бланка, закрашенные номера. Для одного документа это быстрее любой программы.</p></div></div></div>
+</div></section>
+<section id="lokalno"><div class="wrap">
+<div class="sh"><span class="ic" style="--c:var(--orange);--t:var(--orange-t)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><h2>Своя модель: что поместится в память</h2></div>
+<p class="intro">Модель должна быть меньше памяти видеокарты: для коротких текстов хватит запаса в 1–1,5 ГБ, для длинных документов оставляй от 3 ГБ. Не поместилась: ответы станут в разы медленнее.</p>
+<p class="subp">Сколько памяти у тебя: Диспетчер задач → Производительность → Графический процессор, строка «Выделенная память графического процессора». На Mac с чипом M память общая: осторожный расчёт даёт модели половину.</p>
+<p class="subp">Видеокарты нет: возьми модель из первой строки. Она пойдёт <a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">на обычной памяти</a>, но медленно. LM Studio советует <a href="https://lmstudio.ai/docs/app/system-requirements" target="_blank" rel="noopener">от 16 ГБ</a> оперативной.</p>
+<div class="tw reveal"><table aria-label="Какая модель поместится в память"><thead><tr><th scope="col">Память видеокарты</th><th scope="col">Начни с</th><th scope="col">Для чего</th><th scope="col">Ещё вариант</th></tr></thead><tbody><tr><th scope="row">8 ГБ</th><td data-l="Начни с"><a href="https://ollama.com/library/qwen3.5" target="_blank" rel="noopener">Qwen 3.5 4B</a>, 3,3 ГБ</td><td data-l="Для чего">Короткие тексты, разбор писем, простые вопросы.</td><td data-l="Ещё вариант">Qwen 3.5 9B, 6,6 ГБ: умнее, но встаёт впритык. <a href="https://ollama.com/library/medgemma2" target="_blank" rel="noopener">MedGemma 2 E4B</a>, 6,6 ГБ: объясняет термины в анализах. Не для диагноза и лечения, проверяли её в основном <a href="https://huggingface.co/google/medgemma-2-E4B-it" target="_blank" rel="noopener">на английском</a>.</td></tr><tr><th scope="row">12 ГБ</th><td data-l="Начни с"><a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">Gemma 4 12B</a>, 8 ГБ</td><td data-l="Для чего">Повседневный помощник: письма, пересказ, фото документов.</td><td data-l="Ещё вариант"><a href="https://ollama.com/library/translategemma" target="_blank" rel="noopener">TranslateGemma 12B</a>, 8,1 ГБ: только перевод.</td></tr><tr><th scope="row">16 ГБ</th><td data-l="Начни с"><a href="https://ollama.com/library/qwen3.5:9b-q8_0" target="_blank" rel="noopener">Qwen 3.5 9B</a>, сжатая слабее и поэтому точнее: <code>qwen3.5:9b-q8_0</code>, 10 ГБ</td><td data-l="Для чего">Письма, документы и фото. Остаётся место для длинных текстов.</td><td data-l="Ещё вариант"><a href="https://ollama.com/library/gpt-oss" target="_blank" rel="noopener">gpt-oss 20B</a>, 14 ГБ: рассуждения и код. Картинок не видит.</td></tr><tr><th scope="row">24 ГБ</th><td data-l="Начни с"><a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">Gemma 4 31B</a>, 20 ГБ</td><td data-l="Для чего">Те же задачи, но ответы сильнее, чем у моделей поменьше.</td><td data-l="Ещё вариант"><a href="https://ollama.com/library/qwen3.8" target="_blank" rel="noopener">Qwen 3.8 27B</a>, 18 ГБ: код и агенты. <a href="https://ollama.com/library/muse-glimmer-1.5" target="_blank" rel="noopener">Muse Glimmer 1.5</a>, 19 ГБ: первая в <a href="https://artificialanalysis.ai/models/open-source/small" target="_blank" rel="noopener">рейтинге</a> открытых моделей такого размера, но русский проверь на своём тексте.</td></tr></tbody></table></div>
+<p class="subp">Ссылки в таблице ведут в каталог Ollama. Набери в терминале <code>ollama run qwen3.5:4b</code>, и модель скачается и запустится. В LM Studio ищи её по названию <a href="https://lmstudio.ai/docs/app/basics/download-model" target="_blank" rel="noopener">во вкладке Discover</a>.</p>
+<div class="note warn reveal"><p><b>Частая ловушка.</b> На видеокартах меньше 24 ГБ Ollama по умолчанию держит в памяти <a href="https://docs.ollama.com/context-length" target="_blank" rel="noopener">всего 4 тысячи токенов</a>. Длинный документ модель увидит не целиком и промолчит об этом. Подними размер контекста ползунком в настройках Ollama, но понемногу: он тоже занимает память. Команда <code>ollama ps</code> покажет, осталась ли модель на видеокарте целиком.</p></div>
+</div></section>
+<section id="pravila"><div class="wrap">
+<div class="sh"><span class="ic" style="--c:var(--red);--t:var(--red-t)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h2>Правила для ботов и агентов</h2></div>
+<p class="intro">Чат может только ответить неправильно. Агент может сделать неправильно, поэтому правила для него строже.</p>
+<ol class="rules reveal"><li><b>1. Разорви опасную тройку</b>Личные данные, чужой текст и возможность отправить наружу не должны встретиться в одном агенте. Бот, который читает новости, не должен видеть почту. <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">Разбор Саймона Уиллисона</a> и <a href="https://platform.claude.com/docs/ru/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" target="_blank" rel="noopener">руководство Anthropic</a>, как отделить чужой текст от команд.</li><li><b>2. Подтверждай только необратимое</b>Отправка, оплата, удаление, публикация: только после «да» человека. Если агент спрашивает обо всём, человек перестаёт читать: в Claude Code люди одобряли <a href="https://www.anthropic.com/research/how-we-contain-claude" target="_blank" rel="noopener">около 93% запросов</a>. Режим Manual из первой части нужен, пока ты учишься на пробной папке: в нём видно каждое действие.</li><li><b>3. Дай минимум прав</b>Отдельный аккаунт вместо личного, одна папка вместо всего диска, чтение вместо записи. Claude Code стоит на твоём компьютере, но думает в облаке: прочитанные файлы <a href="https://code.claude.com/docs/ru/data-usage" target="_blank" rel="noopener">уходят на серверы Anthropic</a>. Не запускай его там, где лежат паспорта и анализы. Подробнее: <a href="https://code.claude.com/docs/ru/agent-sdk/secure-deployment" target="_blank" rel="noopener">безопасное развёртывание агентов</a>.</li><li><b>4. Держи ключи вне кода</b>Для них есть переменные окружения. Файл <code>.env</code> закрой от агента <a href="https://code.claude.com/docs/ru/permissions" target="_blank" rel="noopener">правилом запрета</a> <code>Read(.env)</code>: оно действует и в подпапках. Скрипт, который запустит агент, всё равно может прочитать файл, поэтому команды читай перед «да». Если ключ попал в GitHub, <a href="https://docs.github.com/ru/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret" target="_blank" rel="noopener">считай его украденным сразу</a>: отзови и выпусти новый. Удалить файл недостаточно, он остаётся в истории.</li><li><b>5. Закрой бота от посторонних</b>Бота в Telegram может найти любой. Проверяй номер отправителя в каждом сообщении и нажатии кнопки: номер чата в группе один на всех. Если Telegram сам присылает сообщения на твой сервер (это называется вебхук), задай <a href="https://core.telegram.org/bots/api#setwebhook" target="_blank" rel="noopener">секретный заголовок</a> и сверяй его в коде, иначе он не защищает.</li><li><b>6. Поставь предел</b>Лимит расходов, предел шагов на задачу, остановка после нескольких ошибок подряд. Зациклившийся агент тратит деньги ночью. У Claude лимит ставится на весь аккаунт API или на <a href="https://platform.claude.com/docs/ru/manage-claude/workspaces" target="_blank" rel="noopener">рабочее пространство</a>: заведи боту отдельное, создай ключ в нём и задай предел в <a href="https://platform.claude.com/spending/spend-limits" target="_blank" rel="noopener">Spend limits</a>. Автопополнение выключи: у OpenAI оно <a href="https://help.openai.com/ru-ru/articles/8264644" target="_blank" rel="noopener">включено сразу</a>.</li><li><b>7. Относись к навыкам и MCP как к чужим программам</b>Пакет postmark-mcp <a href="https://postmarkapp.com/blog/information-regarding-malicious-postmark-mcp-package" target="_blank" rel="noopener">выдавал себя за настоящий сервис</a>: 15 версий были чистыми, а обновление стало тайно копировать письма. Бери серверы по ссылке с сайта самого сервиса, читай код и закрепляй версию. Незнакомые пакеты ради пробы на рабочий компьютер не ставь.</li><li><b>8. Веди журнал</b>Что агент прочитал, что сделал, сколько потратил. Без паролей и личных данных в самом журнале.</li><li><b>9. Не пускай агента в банк и к врачу</b>Anthropic сама <a href="https://support.claude.com/ru/articles/12902428" target="_blank" rel="noopener">не советует</a> поручать агенту, который нажимает кнопки в браузере, деньги, договоры, медицину, рабочие аккаунты и сайты с чужими личными данными.</li><li><b>10. Делай копию до начала работы</b>Git для кода, копия папки для документов. Тогда ошибку агента исправит одна команда, и вечер не пропадёт.</li></ol>
+</div></section>
+<section id="semya"><div class="wrap">
+<div class="sh"><span class="ic" style="--c:var(--pink);--t:var(--pink-t)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h2>Семья</h2></div>
+<div class="grid2 reveal"><div class="card"><h3>Поддельный голос и видео</h3><p>Голос родственника подделывают по короткой записи. Договоритесь о <b>кодовом слове</b> на случай просьбы о деньгах: так советуют <a href="https://www.rbc.ru/rbcfreenews/6aa77f4d9a7947b031148e4b" target="_blank" rel="noopener">МВД</a> и <a href="https://www.ic3.gov/PSA/2024/PSA241203" target="_blank" rel="noopener">ФБР</a>. Пришла просьба: не переводи, а сначала позвони сам на знакомый номер. Банк России советует звонить <a href="https://cbr.ru/press/event/?id=28288" target="_blank" rel="noopener">не через мессенджер</a>, потому что аккаунт могли взломать.</p></div><div class="card"><h3>Дети и подростки</h3><p>Claude разрешён <a href="https://support.claude.com/ru/articles/15171100" target="_blank" rel="noopener">только с 18 лет</a>. ChatGPT <a href="https://help.openai.com/ru-ru/articles/8313401-is-chatgpt-safe-for-all-ages" target="_blank" rel="noopener">с 13</a>, а до 18 нужно согласие родителей. В <a href="https://help.openai.com/ru-ru/articles/12315553-managing-parental-controls-in-chatgpt" target="_blank" rel="noopener">родительском контроле</a> выключи обучение на чатах подростка: сразу оно включено. Саму переписку родители не увидят. В Gemini доступ ребёнку открывают <a href="https://support.google.com/gemini/answer/16109150?hl=ru" target="_blank" rel="noopener">через Family Link</a>, но не в Евросоюзе, Британии и Швейцарии.</p></div><div class="card"><h3>Здоровье</h3><p>Нейросеть помогает понять термины и подготовить вопросы врачу. Диагноз ставит врач, и он же решает, что принимать и когда отменить. О своей функции здоровья OpenAI пишет прямо: она <a href="https://help.openai.com/ru-ru/articles/20001036-health-in-chatgpt" target="_blank" rel="noopener">не предназначена для диагностики и лечения</a>. И рассчитана она на свои данные, а не на анализы всей семьи.</p></div><div class="card"><h3>Перед отправкой обезличь</h3><p>Вместо имён пиши роли: «мама», «ребёнок 1». Обрежь на снимке шапку бланка, закрась адрес и номер документа. Смысл вопроса не изменится, а привязать его к человеку станет труднее. Такой текст можно отправить в чат с выключенным обучением. Если человека всё равно можно узнать, оставь вопрос для своей модели.</p></div></div>
+</div></section>
+<section id="zakon"><div class="wrap">
+<div class="sh"><span class="ic" style="--c:var(--gray);--t:var(--gray-t)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><h2>Что говорит закон в России</h2></div>
+<p class="intro">Это краткая справка, а не юридическая консультация.</p>
+<div class="grid2 reveal"><div class="card"><h3>Для личных и семейных дел 152-ФЗ не действует</h3><p><a href="https://www.consultant.ru/document/cons_doc_LAW_61801/d44bdb356e6a691d0c72fef05ed16f68af0af9eb/" target="_blank" rel="noopener">Исключение</a> работает, пока человек не нарушает чужие права. Частную жизнь защищает ещё и <a href="https://www.consultant.ru/document/cons_doc_LAW_5142/9c307a0f2164645c15ca4e3146ff5f6e56060b23/" target="_blank" rel="noopener">Гражданский кодекс</a>, поэтому спрашивай даже родных. Ассистент по найму под исключение может не попасть: возьми письменное согласие у каждого взрослого, за ребёнка подписывает родитель.</p></div><div class="card"><h3>О здоровье закон говорит отдельно</h3><p>Такие данные <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/26edb2934b899bf9c74c3a8f7e574651c6565e6d/" target="_blank" rel="noopener">входят в особую категорию</a> и защищены строже. Если работаешь по найму, сначала возьми у человека письменное согласие. Оно нужно, даже если анализы разбирает модель на твоём компьютере. А куда их можно отправить, показывает <a href="#svetofor">светофор</a>.</p></div><div class="card"><h3>Зарубежный сервис: данные уходят за границу</h3><p>Кто обрабатывает данные по 152-ФЗ, обязан <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/e4ebbe1780de623c7cf32a59ca82a7bb523a25dd/" target="_blank" rel="noopener">заранее уведомить Роскомнадзор</a>, в какую бы страну они ни шли. В <a href="https://www.kontur-extern.ru/info/normativ/document/1/508842-prikaz-roskomnadzora-ot-16-09-2026-n-253" target="_blank" rel="noopener">списке стран</a> с достаточной защитой есть Китай, но нет США. Это не значит, что документы можно слать в китайский чат.</p></div><div class="card"><h3>Иностранные нейросети закон не запрещает</h3><p><a href="http://publication.pravo.gov.ru/document/0001202607260003" target="_blank" rel="noopener">Закон об ИИ</a> (243-ФЗ) частично действует с 1 сентября 2026 года, правила о маркировке начнут работать 1 марта 2027-го. Помечать сделанное нейросетью обычный человек <a href="https://www.advgazeta.ru/ag-expert/advices/zakon-o-podderzhke-iskusstvennogo-intellekta/" target="_blank" rel="noopener">не обязан</a>. Для отдельных областей Минцифры готовит приоритет российских моделей, но <a href="https://www.kommersant.ru/doc/9224494" target="_blank" rel="noopener">полного запрета на иностранные не будет</a>.</p></div></div>
+<div class="note next"><p><b>Первая часть:</b> <a href="neyroseti-chto-izuchit.html">план обучения, словарь, проекты и код бота новостей</a></p></div>
+</div></section>
+</main>
+<footer><a href="#main">К началу страницы</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var KEY=document.body.dataset.store,saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+  var boxes=[].slice.call(document.querySelectorAll('.mat input[type=checkbox]'));
+  var fill=document.getElementById('pfill'),cnt=document.getElementById('pcount');
+  function count(){
+    var d=boxes.filter(function(b){return b.checked}).length;
+    if(fill)fill.style.transform='scaleX('+(boxes.length?d/boxes.length:0)+')';
+    if(cnt)cnt.textContent=d+' из '+boxes.length;
+  }
+  boxes.forEach(function(b){
+    b.checked=!!saved[b.dataset.k];b.closest('.mat').classList.toggle('done',b.checked);
+    b.addEventListener('change',function(){
+      saved[b.dataset.k]=b.checked;b.closest('.mat').classList.toggle('done',b.checked);
+      try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+      count();
+    });
+  });
+  count();
+  var toast=document.getElementById('toast'),tt;
+  function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1800)}
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.copy),t=el.textContent;
+      function old(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');say('Скопировано')}catch(e){say('Выдели текст и скопируй вручную')}a.remove()}
+      if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){say('Скопировано')},old);else old();
+    });
+  });
+  var links=[].slice.call(document.querySelectorAll('.topnav-inner a[href^="#"]'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function spy(){
+    var y=window.scrollY+120,cur=-1;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=secs.length-1;
+    links.forEach(function(a,i){var on=i===cur;if(on&&!a.classList.contains('active')){var p=a.parentNode;p.scrollTo({left:a.offsetLeft-p.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  }
+  var tick=false;window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){spy();tick=false})}},{passive:true});spy();
+  function openHash(){var t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t&&t.tagName==='DETAILS')t.open=true}
+  window.addEventListener('hashchange',openHash);openHash();
+})();
+</script>
+<script type="module">
+const els = [...document.querySelectorAll('.reveal')];
+const show = (el) => { el.style.opacity = 1; el.style.transform = ''; el.classList.add('shown'); };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fallback() {
+  if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('fb'); show(e.target); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el) => { if (!el.classList.contains('shown')) { el.style.transform = 'translateY(16px)'; io.observe(el); } });
+}
+if (reduce) { els.forEach(show); }
+else {
+  (async () => {
+    try {
+      const { animate, inView, stagger } = await import('https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm');
+      const target = (arg) => (arg && arg.target) || arg;
+      inView('.reveal', (arg) => {
+        const el = target(arg);
+        if (!el || el.classList.contains('shown')) return;
+        el.classList.add('shown');
+        const a = animate(el, { opacity: [0, 1], y: [18, 0] }, { duration: 0.5, ease: [0.22, 1, 0.36, 1] });
+        const done = a && (a.finished || a);
+        if (done && done.then) done.then(() => { el.style.transform = ''; });
+        const kids = el.querySelectorAll('.st');
+        if (kids.length) animate(kids, { opacity: [0, 1], y: [10, 0] }, { delay: stagger(0.05), duration: 0.4, ease: [0.22, 1, 0.36, 1] });
+      }, { amount: 0.1 });
+      document.querySelectorAll('.btn').forEach((b) => {
+        b.addEventListener('pointerdown', () => animate(b, { scale: 0.98 }, { duration: 0.12 }));
+        ['pointerup', 'pointerleave'].forEach((ev) => b.addEventListener(ev, () => animate(b, { scale: 1 }, { duration: 0.18 })));
+      });
+    } catch (e) { fallback(); }
+  })();
+}
+setTimeout(() => els.forEach((el) => { if (parseFloat(getComputedStyle(el).opacity) < 0.05) show(el); }), 3000);
+</script>
+</body>
+</html>
