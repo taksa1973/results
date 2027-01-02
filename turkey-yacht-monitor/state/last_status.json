@@ -1,5 +1,5 @@
 {
-  "ts": "2027-01-01T14:40:20.549252+00:00",
+  "ts": "2027-01-02T13:14:05.856363+00:00",
   "findings": {
     "Borrow A Boat Turkey": {
       "url": "https://www.borrowaboat.com/en-us/c/turkey/",
@@ -17,6 +17,8 @@
     "Rotaneta home": "http_502",
     "Boataround Turkey": "http_405",
     "Yacht-Rent Turkey": "http_403",
-    "GuletYacht.net": "http_403"
+    "GuletYacht.net": "http_403",
+    "Lumar Yachts (charter Turkey)": "request_error: ReadTimeout: HTTPSConnectionPool(host='www.lumar-yachts.com', port=443): Read timed out. (read timeout=30)",
+    "Lumar Yachts luxury sailing yachts": "request_error: ReadTimeout: HTTPSConnectionPool(host='www.lumar-yachts.com', port=443): Read timed out. (read timeout=30)"
   }
 }
